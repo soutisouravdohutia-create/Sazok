@@ -1053,6 +1053,15 @@ button{cursor:pointer;border:none;background:none;}
         <div class="fg"><label>GST %</label><select id="cpmGst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
         <div class="fg"><label>HSN Code</label><input type="text" id="cpmHsn"></div>
       </div>
+      <div style="background:#f7f2e8;border:1px solid var(--gold-bright);border-radius:11px;padding:10px;margin:9px 0;">
+        <b style="font-size:12px;color:var(--maroon-dark);">📦 Carton / Packet / Piece Details</b>
+        <div class="grid2" style="margin-top:7px;">
+          <div class="fg"><label>Packets in 1 Carton</label><input type="number" id="cpmCartonPacks" min="0" step="1" placeholder="e.g. 20" oninput="updatePackMathPreview()"></div>
+          <div class="fg"><label>Snack Pieces in 1 Packet</label><input type="number" id="cpmPiecesPerPack" min="0" step="1" placeholder="e.g. 10" oninput="updatePackMathPreview()"></div>
+        </div>
+        <div id="cpmPackMathPreview" style="font-size:11px;font-weight:800;line-height:1.7;color:var(--maroon);">Enter quantities and a pack price to see automatic calculation.</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px;">Calculation uses the selected variant price as the price of one packet/unit.</div>
+      </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:9px;">
         <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;cursor:pointer;"><input type="checkbox" id="cpmBest" style="width:16px;height:16px;accent-color:var(--maroon);"> 🔥 Best Seller</label>
         <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;cursor:pointer;"><input type="checkbox" id="cpmUp" style="width:16px;height:16px;accent-color:var(--purple);"> 🚀 Upcoming Item</label>
@@ -1655,6 +1664,22 @@ function enquireAd(title) {
   window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Hello ${cfg.storeName}, I want wholesale details about: ${title}`)}`, "_blank");
 }
 
+function getPackMath(p, variant) {
+  const price = Number(variant && variant.price != null ? variant.price : p.price) || 0;
+  const cartonPacks = Number(p.cartonPacks) || 0;
+  const piecesPerPack = Number(p.piecesPerPack) || 0;
+  return { price, cartonPacks, piecesPerPack, cartonPrice: cartonPacks > 0 ? price * cartonPacks : 0, perPiece: piecesPerPack > 0 ? price / piecesPerPack : 0 };
+}
+
+function updatePackMathPreview() {
+  const packs = Number(document.getElementById("cpmCartonPacks").value) || 0;
+  const pieces = Number(document.getElementById("cpmPiecesPerPack").value) || 0;
+  const price = Number(document.getElementById("cpmPrice").value) || 0;
+  const carton = packs > 0 ? `Carton: ₹${(price * packs).toFixed(2)} (${packs} packets)` : "Carton quantity not set";
+  const each = pieces > 0 ? `Per snack piece: ₹${(price / pieces).toFixed(2)} (${pieces} pieces/packet)` : "Pieces per packet not set";
+  document.getElementById("cpmPackMathPreview").textContent = carton + " • " + each;
+}
+
 function buildProductCardHtml(p, isCompactShowcase) {
   const t = I18N[lang] || I18N.en;
   const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ label: p.unit || "Pack", price: p.price, stock: p.status }];
@@ -1706,6 +1731,7 @@ function buildProductCardHtml(p, isCompactShowcase) {
           <div class="var-row">
             ${vars.map((v, i) => `<button class="vpill ${i === vIdx ? "active" : ""}" onclick="selectVariant('${p.id}',${i})">${v.label}</button>`).join("")}
           </div>
+          ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="font-size:10px;color:var(--muted);font-weight:800;margin:2px 0 4px;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} packets/carton • Carton ₹${m.cartonPrice.toFixed(2)}` : ""}${m.cartonPacks > 0 && m.piecesPerPack > 0 ? " • " : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} pcs/packet • ₹${m.perPiece.toFixed(2)}/piece` : ""}</div>` : ""; })()}
           <div class="price-row" style="margin:4px 0 6px;">
             <span class="p-price">₹${price.toLocaleString("en-IN")}</span>
             <span class="p-mrp">₹${mrp.toLocaleString("en-IN")}</span>
@@ -1806,6 +1832,7 @@ function openDetailModal(prodId) {
       <span class="p-gst-tag">HSN ${p.hsn || "—"} • ${t.incGst} ${p.gst}%</span>
     </div>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${p.details || ""}</p>
+    ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px;margin:7px 0;font-size:11px;font-weight:800;line-height:1.7;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} packets per carton • Carton price: ₹${m.cartonPrice.toFixed(2)}<br>` : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} pieces per packet • Price per piece: ₹${m.perPiece.toFixed(2)}` : ""}</div>` : ""; })()}
     <div style="font-size:11px;font-weight:800;margin-bottom:4px;">Available Wholesale Pack Sizes:</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
       ${vars.map((v, i) => `<div onclick="selectVariant('${p.id}',${i});openDetailModal('${p.id}')" style="padding:7px;border-radius:9px;border:1.5px solid ${i === vIdx ? "var(--maroon)" : "var(--border)"};background:${i === vIdx ? "var(--gold-pale)" : "#fff"};text-align:center;cursor:pointer;"><b>${v.label}</b><br><span style="color:var(--maroon);font-weight:900;">₹${v.price}</span></div>`).join("")}
@@ -2712,6 +2739,8 @@ function openCtrlProdModal(id) {
   document.getElementById("cpmStatus").value = p ? (p.status || "in") : "in";
   document.getElementById("cpmDetails").value = p ? (p.details || "") : "";
   document.getElementById("cpmPrice").value = p ? p.price : 100;
+  document.getElementById("cpmCartonPacks").value = p ? (p.cartonPacks || "") : "";
+  document.getElementById("cpmPiecesPerPack").value = p ? (p.piecesPerPack || "") : "";
   document.getElementById("cpmGst").value = String(p ? (p.gst || 0) : (cfg.defaultGst || 5));
   document.getElementById("cpmHsn").value = p ? (p.hsn || "") : "";
   document.getElementById("cpmBest").checked = !!(p && p.bestseller);
@@ -2726,6 +2755,7 @@ function openCtrlProdModal(id) {
   document.getElementById("cpmVideoUrl").value = p ? (p.videoUrl || "") : "";
   renderModalVars();
   renderModalPhotos();
+  updatePackMathPreview();
   document.getElementById("ctrlProdModal").classList.remove("hidden");
 }
 
@@ -2802,6 +2832,8 @@ async function saveCtrlProdModal() {
     status: document.getElementById("cpmStatus").value,
     details: document.getElementById("cpmDetails").value.trim(),
     price: Number(document.getElementById("cpmPrice").value) || 0,
+    cartonPacks: Math.max(0, Math.floor(Number(document.getElementById("cpmCartonPacks").value) || 0)),
+    piecesPerPack: Math.max(0, Math.floor(Number(document.getElementById("cpmPiecesPerPack").value) || 0)),
     gst: Number(document.getElementById("cpmGst").value) || 0,
     hsn: document.getElementById("cpmHsn").value.trim(),
     bestseller: document.getElementById("cpmBest").checked,
