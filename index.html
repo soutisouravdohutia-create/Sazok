@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,6 +230,8 @@ button{cursor:pointer;border:none;background:none;}
 .dock-ai{pointer-events:auto;margin-left:auto;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,var(--emerald),#15803d);color:#fff;border:2px solid #a7f3d0;box-shadow:0 6px 20px rgba(4,120,87,0.44);font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px;white-space:nowrap;}
 
 /* FOOTER WITH CUSTOMIZABLE OWNER VAULT PILL */
+/* Owner Vault footer entry intentionally removed from public storefront */
+#footerVaultPill{display:none!important;visibility:hidden!important;pointer-events:none!important;}
 .footer{text-align:center;padding:20px 12px 36px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:20px;}
 .footer-brand{font-weight:900;color:var(--maroon);font-size:13px;user-select:none;display:inline-block;padding:2px 8px;border-radius:6px;}
 .footer a{color:var(--green);font-weight:800;text-decoration:none;}
@@ -411,6 +414,7 @@ button{cursor:pointer;border:none;background:none;}
 </header>
 
 <div class="ticker" id="tickerBar">🚚 Wholesale Dispatch Active • Same-Rate GST Inclusive Billing • Direct Factory Rates</div>
+<div id="orderStatusBar" style="max-width:1240px;margin:8px auto 0;padding:8px 12px;text-align:center;border-radius:10px;background:#dcfce7;color:#166534;font-size:12px;font-weight:900;">🟢 Orders are open</div>
 
 <main class="container">
   <!-- DISMISSIBLE PWA APP INSTALL BANNER (CLEAN HEADING ONLY) -->
@@ -521,9 +525,15 @@ button{cursor:pointer;border:none;background:none;}
     <div class="footer-brand" id="footerBrandText" onclick="handleCopyrightTap()">© SAZOK FOODS &amp; SPICES</div>
     <div id="footerLocText" style="margin-top:3px;">Tinsukia, Assam • Wholesale &amp; Bulk Supply</div>
     <div id="footerDelText" style="margin-top:3px;color:var(--blue);font-weight:800;">🚚 Delivery: Only Nearest Area</div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11.5px;">
+      <a href="#" onclick="openPolicy('about');return false;">About Us</a>
+      <a href="#" onclick="openPolicy('privacy');return false;">Privacy Policy</a>
+      <a href="#" onclick="openPolicy('payment');return false;">Payment Process</a>
+      <a href="#" onclick="openPolicy('delivery');return false;">Delivery Process</a>
+    </div>
     <div style="margin-top:5px;"><span id="footerWaPrefix">Wholesale WhatsApp Order:</span> <a id="footerWaLink" href="https://wa.me/916026509939" target="_blank" rel="noopener">+91 6026509939</a></div>
     <div>
-      <button class="vault-trigger-pill" id="footerVaultPill">
+      <button class="vault-trigger-pill hidden" id="footerVaultPill" aria-hidden="true" tabindex="-1">
         <span class="vault-pill-fill" id="footerVaultFill"></span>
         <span class="vault-pill-txt" id="footerVaultText">🔐 Owner Vault</span>
       </button>
@@ -531,6 +541,11 @@ button{cursor:pointer;border:none;background:none;}
   </footer>
 </main>
 
+<div class="modal-bg hidden" id="policyModal" onclick="if(event.target===this)closeModal('policyModal')">
+  <div class="modal-box"><div class="modal-head"><h3 id="policyTitle">About Us</h3><button class="close-x" onclick="closeModal('policyModal')">×</button></div>
+    <div class="modal-body"><div id="policyContent" style="white-space:pre-wrap;font-size:13px;line-height:1.65;"></div></div>
+  </div>
+</div>
 <!-- FLOATING CART DOCK & SAFE AI ASSISTANT -->
 <div class="dock">
   <div class="dock-cart hidden" id="dockCart" onclick="openCart()">
@@ -709,6 +724,7 @@ button{cursor:pointer;border:none;background:none;}
         <button class="ctab" id="ctab-off" onclick="switchCtrlTab('off')">🏷️ Offers, Min &amp; GST</button>
         <button class="ctab" id="ctab-ads" onclick="switchCtrlTab('ads')">📢 Events &amp; Ads</button>
         <button class="ctab" id="ctab-ai" onclick="switchCtrlTab('ai')">🤖 AI Inbox</button>
+        <button class="ctab" id="ctab-pages" onclick="switchCtrlTab('pages')">🛍️ Orders &amp; Pages</button>
         <button class="ctab" id="ctab-sec" onclick="switchCtrlTab('sec')">🎨 Customize &amp; Store/Security</button>
       </div>
     </div>
@@ -831,6 +847,25 @@ button{cursor:pointer;border:none;background:none;}
         </div>
       </div>
 
+      <div id="cview-pages" class="hidden">
+        <div class="ccard"><h3>🛒 Customer Order Control &amp; Schedule</h3>
+          <div class="fg"><label>Order mode</label><select id="cfgOrderMode">
+            <option value="on">🟢 ON — Accept orders</option><option value="off">🔴 OFF — Stop orders</option><option value="schedule">⏰ AUTO — Daily timer</option>
+          </select></div>
+          <div class="grid2"><div class="fg"><label>Opening time</label><input type="time" id="cfgOrderOpen"></div><div class="fg"><label>Closing time</label><input type="time" id="cfgOrderClose"></div></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:9px;">AUTO mode follows this device's local time daily. ON/OFF mode overrides the timer.</div>
+          <div id="ctrlOrderStatus" class="rule-preview-badge">Current order status</div>
+          <button class="btn-block btn-wa" style="margin-bottom:8px;" onclick="toggleOrderQuick()">🔁 Quick ON / OFF</button>
+          <button class="btn-block btn-bos" onclick="saveOrderControls()">💾 Save Order Controls</button>
+        </div>
+        <div class="ccard"><h3>📄 Edit Public Website Pages</h3>
+          <div class="fg"><label>About Us</label><textarea id="cfgAboutUs" rows="4"></textarea></div>
+          <div class="fg"><label>Privacy Policy</label><textarea id="cfgPrivacy" rows="4"></textarea></div>
+          <div class="fg"><label>Payment Process</label><textarea id="cfgPayment" rows="4"></textarea></div>
+          <div class="fg"><label>Delivery Process</label><textarea id="cfgDeliveryProcess" rows="4"></textarea></div>
+          <button class="btn-block btn-bos" onclick="savePublicPages()">💾 Save Website Pages</button>
+        </div>
+      </div>
       <!-- TAB 5: CUSTOMIZE CONTROLLER + STORE, BRAND & SECURITY -->
       <div id="cview-sec" class="hidden">
         <div class="ccard" style="border:2px solid var(--gold-bright);">
@@ -1033,8 +1068,10 @@ button{cursor:pointer;border:none;background:none;}
       </div>
 
       <div style="margin-bottom:11px;">
-        <b style="font-size:11px;color:var(--maroon-dark);">📷 4-Photo Gallery (Auto-Compressed Max 600px JPEG)</b>
+        <b style="font-size:11px;color:var(--maroon-dark);">📷 Product Photos (Select multiple; auto-compressed)</b>
         <div class="photo-slots" id="cpmPhotoSlots"></div>
+        <button type="button" class="btn-soft" style="margin-top:6px;" onclick="pickMoreProductPhotos()">＋ Add multiple photos</button>
+        <div class="fg" style="margin-top:9px;"><label>🎬 Product Video URL (YouTube or MP4 link)</label><input type="url" id="cpmVideoUrl" placeholder="https://youtube.com/... or https://...mp4"></div>
       </div>
 
       <div style="display:flex;gap:7px;">
@@ -1049,6 +1086,7 @@ button{cursor:pointer;border:none;background:none;}
 
 <!-- STRICTLY HIDDEN FILE INPUTS AT BOTTOM OF BODY -->
 <input type="file" id="hiddenPhotoPicker" accept="image/*" style="display:none !important" onchange="handlePickedPhoto(event)">
+<input type="file" id="hiddenMultiPhotoPicker" accept="image/*" multiple style="display:none !important" onchange="handlePickedMultiplePhotos(event)">
 <input type="file" id="hiddenBackupPicker" accept=".json,application/json" style="display:none !important" onchange="handlePickedBackup(event)">
 
 <script>
@@ -1140,6 +1178,11 @@ const DEFAULT_CFG = {
   footerCopy: "© SAZOK FOODS & SPICES",
   customLogo: "",
   showMeaning: true,
+  orderMode: "on", orderOpenTime: "09:00", orderCloseTime: "18:00",
+  aboutUs: "SAZOK FOODS & SPICES supplies wholesale food and spice products.",
+  privacyPolicy: "We use customer details only to process orders and communicate about delivery. We do not sell customer information.",
+  paymentProcess: "Payment options: UPI / Online, Cash on Delivery (where available), and approved wholesale credit. Confirm payment details with us before transfer.",
+  deliveryProcess: "Delivery is currently available in the nearest service areas. Delivery timing and charges are confirmed after order review.",
   minAmt: 2000,
   minPacks: 5,
   enforceMin: true,
@@ -1165,109 +1208,84 @@ const DEFAULT_CFG = {
   }
 };
 
-/* COMPLETE 83-ITEM BILINGUAL CATALOG (48 MANUFACTURING + 35 REPACKING) */
+/* UPDATED 67-ITEM CATALOG — supplied by SAZOK owner */
 const RAW_ITEMS = [
-  ["m1","mfg","Crispy Masala Nimki","খৰখৰীয়া মছলা নিমকি",85,5,"2106","🥨",true,false,"Crispy spiced flour snack","Pack","500g",""],
-  ["m2","mfg","Homemade Pickle","ঘৰুৱা আচাৰ",150,12,"2001","🫙",true,false,"Traditional Assam homemade pickle","Jar","1kg",""],
-  ["m3","mfg","Salted Peanuts","লৱণযুক্ত বাদাম",160,5,"2008","🥜",false,false,"Crunchy roasted salted peanuts","Pack","1kg",""],
-  ["m4","mfg","Potato Chips","আলু চিপ্স",140,12,"2005","🥔",true,false,"Thin crispy salted & masala potato chips","Pack","500g",""],
-  ["m5","mfg","Banana Chips","কলৰ চিপ্স",170,12,"2008","🍌",false,false,"Golden crispy banana wafers","Pack","500g",""],
-  ["m6","mfg","Pure Dry Red Chilli Powder","বিশুদ্ধ শুকান ৰঙা জলকীয়া গুড়ি",280,5,"0904","🌶️",true,false,"100% pure sun-dried red chilli powder","Pack","1kg",""],
-  ["m7","mfg","Flavoured Masala Bhujia","স্বাদযুক্ত মছলা ভুজিয়া",155,12,"2106","🍜",false,false,"Spicy crispy besan bhujia","Pack","1kg",""],
-  ["m8","mfg","Puffed Rice Ladoo","মুড়ি লাৰু",110,5,"1904","⚪",false,false,"Traditional jaggery puffed rice ladoo","Pack","500g",""],
-  ["m9","mfg","Peanut Chikki","বাদাম চিক্কি",165,5,"1704","🟫",false,false,"Crunchy jaggery & roasted peanut chikki","Pack","1kg",""],
-  ["m10","mfg","Pure Turmeric Powder","বিশুদ্ধ হালধি গুড়ি",210,5,"0910","🟡",true,false,"High-curcumin pure turmeric powder","Pack","1kg",""],
-  ["m11","mfg","Popcorn","পপকৰ্ন",120,5,"1904","🍿",false,false,"Ready-to-eat salted & caramel popcorn","Pack","500g",""],
-  ["m12","mfg","Dried Jujube","শুকান বগৰী",130,5,"0813","🍒",false,false,"Tangy sweet sun-dried bogori","Pack","1kg",""],
-  ["m13","mfg","Mixed Spices","মিহলি মছলা",240,5,"0910","🍛",false,false,"Aromatic blended garam & curry masala","Pack","500g",""],
-  ["m14","mfg","Jhal Muri","জালমুৰি",115,5,"2106","🥣",false,false,"Spicy Assamese street-style jhal muri mix","Pack","500g",""],
-  ["m15","mfg","Dried Ash Gourd","শুকান কোমোৰা",180,5,"0813","🍈",false,false,"Traditional dried kumura slices","Pack","500g",""],
-  ["m16","mfg","Roasted Gram","ভজা চানা",135,5,"2008","🫘",false,false,"Crunchy roasted Bengal gram","Pack","1kg",""],
-  ["m17","mfg","Pure Amla Powder","বিশুদ্ধ আমলখি গুড়ি",220,5,"0813","🟢",false,false,"100% natural dried gooseberry powder","Pack","500g",""],
-  ["m18","mfg","Pure Beetroot Powder","বিশুদ্ধ বিট গুৰি",260,5,"0712","🟣",false,true,"Dehydrated pure beetroot powder","Pack","500g","Launching Soon • Pre-Book Now"],
-  ["m19","mfg","Magic Rice","কোমল চাউল",130,5,"1006","🍚",true,false,"Authentic Assam Komal Chaul (no-cook rice)","Pack","1kg",""],
-  ["m20","mfg","Pure Dry Green Chilli Powder","বিশুদ্ধ শুকান সেউজীয়া জলকীয়া গুড়ি",290,5,"0904","🫑",false,false,"100% pure dried green chilli powder","Pack","500g",""],
-  ["m21","mfg","Roasted Peas","ভজা মটৰ",145,5,"2005","🫛",false,false,"Salted crunchy roasted green peas","Pack","1kg",""],
-  ["m22","mfg","Papad","পাপৰ",160,0,"1905","🫓",false,false,"Handmade crispy masala & plain papad","Pack","1kg",""],
-  ["m23","mfg","Coriander Powder","সেউজীয়া ধনীয়া গুৰি",190,5,"0909","🌿",false,false,"Freshly ground aromatic dhaniya powder","Pack","1kg",""],
-  ["m24","mfg","Ginger Garlic Powder","আদা নহৰু গুৰি",275,5,"0910","🧄",false,false,"Pure dehydrated ginger-garlic powder","Pack","500g",""],
-  ["m25","mfg","Bamboo Salt","বাঁহৰ নিমখ",320,5,"2501","🎋",false,true,"Mineral-rich roasted bamboo salt","Jar","250g","New Harvest Batch • Pre-Book"],
-  ["m26","mfg","Chocolate","চকলেট",210,18,"1806","🍫",false,false,"Rich homemade & wholesale chocolate pack","Box","500g",""],
-  ["m27","mfg","Onion Powder","পিয়াঁজৰ গুৰি",240,5,"0712","🧅",false,false,"Dehydrated pure white/red onion powder","Pack","500g",""],
-  ["m28","mfg","Pasta","পাস্তা",95,12,"1902","🍝",false,false,"Durum wheat macaroni & penne pasta","Pack","1kg",""],
-  ["m29","mfg","Chowmein (Sawmin)","চাওমিন",85,12,"1902","🥡",true,false,"Wholesale Hakka & street chowmein noodles","Pack","1kg",""],
-  ["m30","mfg","Mixture (Namkeen)","মিক্সাৰ",150,12,"2106","🥨",true,false,"Special khatta-meetha & spicy namkeen mix","Pack","1kg",""],
-  ["m31","mfg","Masala Peanuts","মছলা বাদাম",175,12,"2008","🥜",false,false,"Spiced besan-coated crunchy peanuts","Pack","1kg",""],
-  ["m32","mfg","Jeng Pitha","জেং পিঠা",160,5,"1905","🥞",false,false,"Traditional Assamese Jeng Pitha","Pack","500g",""],
-  ["m33","mfg","Khurma","খুৰমা",155,5,"1905","🍪",false,false,"Sweet glazed crispy khurma","Pack","1kg",""],
-  ["m34","mfg","Chips (Premium Suji, Premium Potato)","প্ৰিমিয়াম চুজি আৰু আলু চিপ্স",165,12,"1905","🍟",false,true,"Crispy semolina & kettle potato chips","Pack","500g","Launching Next Week • Pre-Book"],
-  ["m35","mfg","Masala Peanuts with Egg","কণীযুক্ত মছলা বাদাম",195,12,"2008","🥚",false,false,"Crunchy egg-coated spiced masala peanuts","Pack","1kg",""],
-  ["m36","mfg","Ghost Pepper","ভোট জলকীয়া",450,5,"0904","🔥",true,false,"Authentic Assam Bhut Jolokia (dry/powder)","Pack","250g",""],
-  ["m37","mfg","Cookies","কুকিজ",160,18,"1905","🍪",false,false,"Bakery-style butter & jeera cookies","Box","500g",""],
-  ["m38","mfg","Rose Cookies","ৰোজ কুকিজ",170,18,"1905","🌺",false,false,"Traditional crispy floral rose cookies","Box","500g",""],
-  ["m39","mfg","Kurkuri","কুৰকুৰি",130,12,"2106","🌽",false,false,"Crunchy spicy corn & rice kurkuri","Pack","500g",""],
-  ["m40","mfg","Khurma Sweet Crunchy","মিঠা খুৰমা",175,5,"1905","🥮",false,false,"Rich cardamom-glazed shahi khurma","Pack","1kg",""],
-  ["m41","mfg","Ring","ৰিং স্নেক্স",125,12,"2106","⭕",false,false,"Crispy masala ring snacks","Pack","500g",""],
-  ["m42","mfg","Chana Jor Garam","চানা জোৰ গৰম",145,12,"2106","🫘",false,false,"Tangy flattened spiced black chana","Pack","500g",""],
-  ["m43","mfg","Moong Dal","মুগ দাইল নমকিন",175,12,"2106","🟡",false,false,"Crispy salted fried moong dal namkeen","Pack","1kg",""],
-  ["m44","mfg","Potato Papad","আলু পাপৰ",185,5,"1905","🥔",false,false,"Sun-dried handmade potato papad","Pack","500g",""],
-  ["m45","mfg","Khaja","খাজা",180,5,"1905","🥐",false,false,"Layered crispy sweet khaja","Pack","1kg",""],
-  ["m46","mfg","Mysore Pak","মাইচোৰ পাক",240,5,"1704","🟨",false,true,"Rich ghee & gram flour Mysore Pak","Box","1kg","Festive Special • Pre-Book"],
-  ["m47","mfg","Suji Chips","চুজি চিপ্স",150,12,"1905","🥨",false,false,"Crispy semolina suji chips","Pack","500g",""],
-  ["m48","mfg","Dry Fruit","ড্ৰাই ফ্ৰুইট",480,5,"0813","🌰",false,true,"Assorted premium dry fruits & nuts","Box","500g","Premium Gift Pack • Pre-Book"],
-
-  ["r1","rep","Wheat Flour (Atta)","আটা",38,0,"1101","🌾",false,false,"Chakki fresh whole wheat atta","Kg","1kg",""],
-  ["r2","rep","Refined Wheat Flour (Maida)","ময়দা",35,0,"1101","🥖",false,false,"Superfine bakery & kitchen maida","Kg","1kg",""],
-  ["r3","rep","Masala Tea","মছলা চাহ",220,5,"0902","☕",true,false,"Assam CTC tea blended with aromatic spices","Pack","500g",""],
-  ["r4","rep","Bay Leaves","তেজপাত",120,5,"0910","🍃",false,false,"Fragrant whole dried Assam bay leaves","Pack","500g",""],
-  ["r5","rep","Black Pepper","জালুক",560,5,"0904","⚫",false,false,"Bold whole black peppercorns","Pack","500g",""],
-  ["r6","rep","Cloves","লৱং",780,5,"0907","🤎",false,false,"Handpicked oil-rich whole cloves","Pack","250g",""],
-  ["r7","rep","Cardamom","ইলাচি",1650,5,"0908","💚",false,false,"Aromatic green cardamom pods","Pack","250g",""],
-  ["r8","rep","Cinnamon","দালচেনি",340,5,"0906","🪵",false,false,"Sweet fragrant rolled cinnamon sticks","Pack","500g",""],
-  ["r9","rep","Cumin Seeds","জীৰা",360,5,"0909","🌱",true,false,"Machine-cleaned whole cumin seeds","Pack","1kg",""],
-  ["r10","rep","Dried Red Chillies","শুকান ৰঙা জলকীয়া",250,5,"0904","??️",false,false,"Whole sun-dried hot red chillies","Pack","1kg",""],
-  ["r11","rep","Ring Papad","ৰিং পাপড়",140,0,"1905","⭕",false,false,"Fryums crunchy ring papad","Pack","1kg",""],
-  ["r12","rep","Flattened Rice (Poha)","চিৰা",58,0,"1104","🍚",false,false,"Clean medium & thick flattened rice","Pack","1kg",""],
-  ["r13","rep","Red Lentils (Masoor Dal)","মচুৰ দাইল",108,0,"0713","🟠",false,false,"Unpolished split red masoor dal","Kg","1kg",""],
-  ["r14","rep","Chickpeas","চানা",98,0,"0713","🟡",false,false,"Bold Kabuli & Desi chickpeas","Kg","1kg",""],
-  ["r15","rep","Dried Peas","শুকান মটৰ",82,0,"0713","🟢",false,false,"Whole white & green dried matar","Kg","1kg",""],
-  ["r16","rep","Sugar","চেনি",46,5,"1701","⬜",false,false,"Pure white crystal sulphur-free sugar","Kg","1kg",""],
-  ["r17","rep","Carom Seeds (Ajwain)","আজৱাইন",210,5,"0910","🌿",false,false,"Aromatic cleaned carom seeds","Pack","500g",""],
-  ["r18","rep","Fenugreek Seeds (Methi)","মেথি গুটি",115,5,"0910","🟨",false,false,"Golden bitter-sweet fenugreek seeds","Pack","500g",""],
-  ["r19","rep","White Mustard Seeds","বগা সৰিয়হ",125,5,"1207","🟡",false,false,"Bold yellow/white mustard seeds","Pack","1kg",""],
-  ["r20","rep","Black Sesame Seeds","ক'লা তিল",195,5,"1207","⚫",false,false,"Cleaned natural black til seeds","Pack","1kg",""],
-  ["r21","rep","White Sesame Seeds","বগা তিল",210,5,"1207","⚪",false,false,"Hulled pure white sesame seeds","Pack","1kg",""],
-  ["r22","rep","Nigella Seeds (Kalonji)","কালজিৰা",240,5,"0909","🖤",false,false,"Pure aromatic black kalonji seeds","Pack","500g",""],
-  ["r23","rep","Split Bengal Gram (Chana Dal)","চানা দাইল",96,0,"0713","🟡",false,false,"Premium split chana dal","Kg","1kg",""],
-  ["r24","rep","Black Gram (Urad Dal)","মাটিমাহ",135,0,"0713","⚫",false,false,"Whole & split Assam matimah dal","Kg","1kg",""],
-  ["r25","rep","Fennel Seeds (Saunf)","চফ গুটি",220,5,"0909","🌿",false,false,"Sweet green aromatic fennel seeds","Pack","500g",""],
-  ["r26","rep","Black Sticky Rice","ক'লা বৰা চাউল",155,5,"1006","🟣",true,false,"Authentic Assam Kola Bora sticky rice","Pack","1kg",""],
-  ["r27","rep","White Sticky Rice","বগা বৰা চাউল",125,5,"1006","🍚",false,false,"Traditional Boga Bora sticky rice","Pack","1kg",""],
-  ["r28","rep","Joha Rice (Aromatic Rice)","জহা চাউল",115,5,"1006","🌾",true,false,"Fragrant short-grain Assam Joha rice","Pack","1kg",""],
-  ["r29","rep","Soybean","ছয়াবিন",118,5,"2106","🟤",false,false,"High-protein soya chunks / bari","Pack","1kg",""],
-  ["r30","rep","Pigeon Peas (Toor Dal)","ৰহৰ দাইল",155,0,"0713","🟠",false,false,"Clean unpolished arhar/toor dal","Kg","1kg",""],
-  ["r31","rep","Raisins","শুকান আঙুৰ",290,5,"0806","🍇",false,false,"Sweet golden seedless kishmish","Pack","1kg",""],
-  ["r32","rep","Puffed Rice","মুড়ি",72,0,"1904","⚪",false,false,"Crispy fresh wholesale muri","Pack","1kg",""],
-  ["r33","rep","Cashew Nuts","কাজু",760,5,"0801","🥜",true,false,"Whole W320 crunchy cashew nuts","Pack","1kg",""],
-  ["r34","rep","Red Cherry","ৰঙা চেৰী",210,12,"2006","🍒",false,true,"Sweet glazed red bakery cherries","Jar","500g",""],
-  ["r35","rep","Fruit Jelly","ফ্ৰুইট জেলী",160,18,"1704","🍬",false,true,"Assorted fruity jelly cubes","Jar","500g",""]
+  ["m1", "mfg", "Crispy Masala Nimki", "খৰখৰীয়া মছলা নিমকি", 0, 0, "", "📦", false, false, "Chai Kahan?", "Pack", "1kg", ""],
+  ["m2", "mfg", "DESI Pickle", "আচাৰ", 0, 0, "", "📦", false, false, "Thoda Chatka!", "Pack", "1kg", ""],
+  ["m3", "mfg", "Salted Peanuts", "লৱণযুক্ত বাদাম", 0, 0, "", "📦", false, false, "Timepass Shuru!", "Pack", "1kg", ""],
+  ["m4", "mfg", "Potato Chips", "আলু চিপ্স", 0, 0, "", "📦", false, false, "Abhi Khole?", "Pack", "1kg", ""],
+  ["m5", "mfg", "Banana Chips", "কলৰ চিপ্স", 0, 0, "", "📦", false, false, "Khatam Kya?", "Pack", "1kg", ""],
+  ["m6", "mfg", "Dry Red Chilli Powder", "শুকান ৰঙা জলকীয়া গুড়ি", 0, 0, "", "📦", false, false, "Bas Thoda!", "Pack", "1kg", ""],
+  ["m7", "mfg", "Flavoured Masala Bhujia", "স্বাদযুক্ত মছলা ভুজিয়া", 0, 0, "", "📦", false, false, "Haath Roko!", "Pack", "1kg", ""],
+  ["m8", "mfg", "Puffed Rice Ladoo", "মুড়ি লাৰু", 0, 0, "", "📦", false, false, "Gol Masti!", "Pack", "1kg", ""],
+  ["m9", "mfg", "Peanut Chikki", "বাদাম চিক্কি", 0, 0, "", "📦", false, false, "Kadak Pyaar!", "Pack", "1kg", ""],
+  ["m10", "mfg", "Turmeric Powder", "হালধি গুড়ি", 0, 0, "", "📦", false, false, "Peela Jaadu!", "Pack", "1kg", ""],
+  ["m11", "mfg", "Popcorn", "পপকৰ্ন", 0, 0, "", "📦", false, false, "Movie Ready?", "Pack", "1kg", ""],
+  ["m12", "mfg", "Dried Jujube", "শুকান বগৰী", 0, 0, "", "📦", false, false, "Khatta Blast!", "Pack", "1kg", ""],
+  ["m13", "mfg", "Mixed Spices", "মিহলি মছলা", 0, 0, "", "📦", false, false, "Sab Milaa!", "Pack", "1kg", ""],
+  ["m14", "mfg", "Jhal Muri", "জালমুৰি", 0, 0, "", "📦", false, false, "Teekha Twist!", "Pack", "1kg", ""],
+  ["m15", "mfg", "Dried Ash Gourd", "শুকান কোমোৰা", 0, 0, "", "📦", false, false, "Desi Tadka!", "Pack", "1kg", ""],
+  ["m16", "mfg", "Roasted Gram", "ভজা চানা", 0, 0, "", "📦", false, false, "Chana Power!", "Pack", "1kg", ""],
+  ["m17", "mfg", "Roasted Peas", "ভজা মটৰ", 0, 0, "", "📦", false, false, "Matar Masti!", "Pack", "1kg", ""],
+  ["m18", "mfg", "Papad", "পাপৰ", 0, 0, "", "📦", false, false, "Sekh Do!", "Pack", "1kg", ""],
+  ["m19", "mfg", "Coriander Powder", "ধনীয়া গুৰি", 0, 0, "", "📦", false, false, "Khushboo Lo!", "Pack", "1kg", ""],
+  ["m20", "mfg", "Ginger Garlic Powder", "আদা নহৰু গুৰি", 0, 0, "", "📦", false, false, "Asli Josh!", "Pack", "1kg", ""],
+  ["m21", "mfg", "Onion Powder", "পিয়াঁজৰ গুৰি", 0, 0, "", "📦", false, false, "Bina Rona!", "Pack", "1kg", ""],
+  ["m22", "mfg", "Pasta", "পাস্তা", 0, 0, "", "📦", false, false, "Ghoom Jao!", "Pack", "1kg", ""],
+  ["m23", "mfg", "Chowmein (Sawmin)", "চাওমিন", 0, 0, "", "📦", false, false, "Fatafat Khao!", "Pack", "1kg", ""],
+  ["m24", "mfg", "Mixture (Namkeen)", "মিক্সাৰ", 0, 0, "", "📦", false, false, "Sabka Boss!", "Pack", "1kg", ""],
+  ["m25", "mfg", "Masala Peanuts", "মছলা বাদাম", 0, 0, "", "📦", false, false, "Masala Maar!", "Pack", "1kg", ""],
+  ["m26", "mfg", "Khurma", "খুৰমা", 0, 0, "", "📦", false, false, "Meetha Bite!", "Pack", "1kg", ""],
+  ["m27", "mfg", "Ghost Pepper Powder", "ভোট জলকীয়া গুড়ি", 0, 0, "", "📦", false, false, "Darr Gaye?", "Pack", "1kg", ""],
+  ["m28", "mfg", "Cookies", "কুকিজ", 0, 0, "", "📦", false, false, "Chupke Dip!", "Pack", "1kg", ""],
+  ["m29", "mfg", "Rose Cookies", "ৰোজ কুকিজ", 0, 0, "", "📦", false, false, "Phool Crunch!", "Pack", "1kg", ""],
+  ["m30", "mfg", "Crunchy Twist Mix", "ক্ৰাঞ্চি টুইষ্ট মিক্স", 0, 0, "", "📦", false, false, "Tedha Mera!", "Pack", "1kg", ""],
+  ["m31", "mfg", "Chana Jor Garam", "চানা জোৰ গৰম", 0, 0, "", "📦", false, false, "Babu Maange!", "Pack", "1kg", ""],
+  ["m32", "mfg", "Moong Dal", "মুগ দাইল", 0, 0, "", "📦", false, false, "Halka Phulka!", "Pack", "1kg", ""],
+  ["m33", "mfg", "Potato Papad", "আলু পাপৰ", 0, 0, "", "📦", false, false, "Phool Gaya!", "Pack", "1kg", ""],
+  ["m34", "mfg", "Mysore Pak", "মাইচোৰ পাক", 0, 0, "", "📦", false, false, "Ghul Gaya!", "Pack", "1kg", ""],
+  ["m35", "mfg", "Suji & Potato Chips", "চুজি আৰু আলু চিপ্স", 0, 0, "", "📦", false, false, "Naya Crunch!", "Pack", "1kg", ""],
+  ["m36", "mfg", "Cotton Candy", "কটন কেণ্ডি", 0, 0, "", "📦", false, false, "Baadal Khao!", "Pack", "1kg", ""],
+  ["r1", "rep", "Wheat Flour (Atta)", "আটা", 0, 0, "", "📦", false, false, "Garam Roti!", "Pack", "1kg", ""],
+  ["r2", "rep", "Refined Wheat Flour (Maida)", "ময়দা", 0, 0, "", "📦", false, false, "Soft Magic!", "Pack", "1kg", ""],
+  ["r3", "rep", "Cardamom Tea", "ইলাচি চাহ", 0, 0, "", "📦", false, false, "Chai Banao?", "Pack", "1kg", ""],
+  ["r4", "rep", "Bay Leaves", "তেজপাত", 0, 0, "", "📦", false, false, "Shahi Patta!", "Pack", "1kg", ""],
+  ["r5", "rep", "Black Pepper", "জালুক", 0, 0, "", "📦", false, false, "Kaali Taaqat!", "Pack", "1kg", ""],
+  ["r6", "rep", "Cloves", "লৱং", 0, 0, "", "📦", false, false, "Chhota Teekha!", "Pack", "1kg", ""],
+  ["r7", "rep", "Cardamom", "ইলাচি", 0, 0, "", "📦", false, false, "Meethi Mehak!", "Pack", "1kg", ""],
+  ["r8", "rep", "Cinnamon", "দালচেনি", 0, 0, "", "📦", false, false, "Khaas Khushboo!", "Pack", "1kg", ""],
+  ["r9", "rep", "Cumin Seeds", "জীৰা", 0, 0, "", "📦", false, false, "Tadka King!", "Pack", "1kg", ""],
+  ["r10", "rep", "Dried Red Chillies", "শুকান ৰঙা জলকীয়া", 0, 0, "", "📦", false, false, "Full Garmi!", "Pack", "1kg", ""],
+  ["r11", "rep", "Flattened Rice (Poha)", "চিৰা", 0, 0, "", "📦", false, false, "Subah Ready?", "Pack", "1kg", ""],
+  ["r12", "rep", "Red Lentils (Masoor Dal)", "মচুৰ দাইল", 0, 0, "", "📦", false, false, "Ghar Wali!", "Pack", "1kg", ""],
+  ["r13", "rep", "Chickpeas / Kabuli Chana", "চানা", 0, 0, "", "📦", false, false, "Bade Chole!", "Pack", "1kg", ""],
+  ["r14", "rep", "Dried Peas", "শুকান মটৰ", 0, 0, "", "📦", false, false, "Garam Ghugni!", "Pack", "1kg", ""],
+  ["r15", "rep", "Sugar", "চেনি", 0, 0, "", "📦", false, false, "Meetha Mood!", "Pack", "1kg", ""],
+  ["r16", "rep", "Carom Seeds (Ajwain)", "আজৱাইন", 0, 0, "", "📦", false, false, "Pet Set!", "Pack", "1kg", ""],
+  ["r17", "rep", "Fenugreek Seeds (Methi)", "মেথি গুটি", 0, 0, "", "📦", false, false, "Asli Swad!", "Pack", "1kg", ""],
+  ["r18", "rep", "White Mustard Seeds", "বগা সৰিয়হ", 0, 0, "", "📦", false, false, "Sarson Spark!", "Pack", "1kg", ""],
+  ["r19", "rep", "Black Sesame Seeds", "ক'লা তিল", 0, 0, "", "📦", false, false, "Til Dhamaka!", "Pack", "1kg", ""],
+  ["r20", "rep", "White Sesame Seeds", "বগা তিল", 0, 0, "", "📦", false, false, "Safed Chamak!", "Pack", "1kg", ""],
+  ["r21", "rep", "Nigella Seeds (Kalonji)", "কালজিৰা", 0, 0, "", "📦", false, false, "Jadui Beej!", "Pack", "1kg", ""],
+  ["r22", "rep", "Split Bengal Gram (Chana Dal)", "চানা দাইল", 0, 0, "", "📦", false, false, "Mast Dal!", "Pack", "1kg", ""],
+  ["r23", "rep", "Black Gram (Urad Dal)", "মাটিমাহ", 0, 0, "", "📦", false, false, "Asli Matimah!", "Pack", "1kg", ""],
+  ["r24", "rep", "Fennel Seeds (Saunf)", "চফ গুটি", 0, 0, "", "📦", false, false, "Thandi Saunf!", "Pack", "1kg", ""],
+  ["r25", "rep", "Soya Chunks (Soya Wadi)", "ছয়াবিন", 0, 0, "", "📦", false, false, "Protein Punch!", "Pack", "1kg", ""],
+  ["r26", "rep", "Pigeon Peas (Toor Dal)", "ৰহৰ দাইল", 0, 0, "", "📦", false, false, "Rozana Dal!", "Pack", "1kg", ""],
+  ["r27", "rep", "Raisins", "শুকান আঙুৰ", 0, 0, "", "📦", false, false, "Meethi Moti!", "Pack", "1kg", ""],
+  ["r28", "rep", "Puffed Rice", "মুড়ি", 0, 0, "", "📦", false, false, "Halka Muri!", "Pack", "1kg", ""],
+  ["r29", "rep", "Cashew Nuts", "কাজু", 0, 0, "", "📦", false, false, "Rich Crunch!", "Pack", "1kg", ""],
+  ["r30", "rep", "Mix Fryums", "মিক্স ফ্ৰাইমছ", 0, 0, "", "📦", false, false, "Mix Masti!", "Pack", "1kg", ""],
+  ["r31", "rep", "Desi / Kala Chana", "দেশী / ক’লা চানা", 0, 0, "", "📦", false, false, "Desi Power!", "Pack", "1kg", ""]
 ];
 
 function buildDefaultProducts() {
-  return RAW_ITEMS.map(r => {
-    const p = r[4], sz = r[12];
-    const variants = sz === "1kg"
-      ? [{ label: "500g", price: Math.round(p * 0.52), stock: "in" }, { label: "1kg", price: p, stock: "in" }, { label: "5kg Bulk", price: Math.round(p * 4.85), stock: "in" }]
-      : sz === "500g"
-      ? [{ label: "250g", price: Math.round(p * 0.53), stock: "in" }, { label: "500g", price: p, stock: "in" }, { label: "1kg", price: Math.round(p * 1.94), stock: "in" }]
-      : [{ label: "100g", price: Math.round(p * 0.42), stock: "in" }, { label: "250g", price: p, stock: "in" }, { label: "500g", price: Math.round(p * 1.95), stock: "in" }];
-    return {
-      id: r[0], cat: r[1], enName: r[2], asName: r[3], price: p, mrp: Math.round(p * 1.15),
-      gst: r[5], hsn: r[6], emoji: r[7], bestseller: r[8], upcoming: r[9],
-      details: r[10], unit: r[11], status: "in", upcomingNote: r[13] || "",
-      images: [], variants
-    };
-  });
+  return RAW_ITEMS.map(r => ({
+    id: r[0], cat: r[1], enName: r[2], asName: r[3], price: 0, mrp: 0,
+    gst: 0, hsn: "", emoji: r[7], bestseller: false, upcoming: false,
+    details: r[10], unit: "Pack", status: "in", upcomingNote: "",
+    images: [], videoUrl: "", variants: [{ label: "Pack", price: 0, stock: "in" }]
+  }));
 }
 
 let cfg = Object.assign({}, DEFAULT_CFG);
@@ -1433,6 +1451,7 @@ function mergeCatalog(savedList) {
     savedList.forEach(item => {
       if (!item || !item.id) return;
       const base = map.get(item.id) || {};
+      if (!map.has(item.id) && !String(item.id).startsWith("custom_")) return;
       const merged = Object.assign({}, base, item);
       if (item.badge === "bestseller") merged.bestseller = true;
       if (!Array.isArray(merged.variants) || !merged.variants.length) {
@@ -1535,6 +1554,7 @@ function formatInvoiceId(num) {
 }
 
 function renderAllStorefront() {
+  updateOrderStatusUI();
   const t = I18N[lang] || I18N.en;
   document.getElementById("topBrandTitle").textContent = cfg.storeName;
   document.getElementById("topTagline").textContent = cfg.tagline;
@@ -1778,6 +1798,7 @@ function openDetailModal(prodId) {
         ? `<img id="lbMainImg" src="${imgs[0]}" style="max-height:220px;border-radius:10px;margin:0 auto;display:block;">`
         : `<div style="font-size:64px;padding:24px 0;">${p.emoji || "📦"}</div>`}
       ${imgs.length > 1 ? `<div style="display:flex;gap:6px;justify-content:center;margin-top:8px;">${imgs.map(src => `<img src="${src}" onclick="document.getElementById('lbMainImg').src=this.src" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--gold-bright);cursor:pointer;">`).join("")}</div>` : ""}
+      ${p.videoUrl ? `<div style="margin-top:9px;"><a href="${p.videoUrl}" target="_blank" rel="noopener" class="btn-soft">▶ Watch Product Video</a></div>` : ""}
     </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
       ${p.bestseller ? `<span class="rib rib-best">🔥 BEST SELLER</span>` : ""}
@@ -1818,6 +1839,7 @@ function openMeaningModal() {
 
 /* ==================== CART, SAME-RATE GST & S-001 BILL OF SUPPLY ==================== */
 function changeQty(prodId, vIdx, delta) {
+  if (delta > 0 && !isOrderingOpen()) { showToast("🔴 Orders are currently closed"); return; }
   const p = products.find(x => x.id === prodId);
   if (!p) return;
   const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ label: p.unit || "Pack", price: p.price }];
@@ -2092,6 +2114,7 @@ function downloadBillPng() {
 }
 
 function sendWhatsAppOrder() {
+  if (!isOrderingOpen()) { showToast("🔴 Orders are currently closed"); return; }
   if (!cart.length) { showToast("⚠️ Cart is empty"); return; }
   const t = calcCartTotals();
   if (cfg.enforceMin && (t.finalPayable < Number(cfg.minAmt) || t.totalPacks < Number(cfg.minPacks))) {
@@ -2170,7 +2193,7 @@ function generateSafeAiReply(q) {
     const vars = (hit.variants || []).map(v => `${v.label}: ₹${v.price}`).join(" | ");
     return `📦 *${hit.enName}* (${hit.asName})\nStatus: ${hit.upcoming ? "Upcoming" : hit.status === "out" ? "Out of Stock (Tap WhatsApp Notify)" : "In Stock"}\nPack Rates: ${vars}\nGST ${hit.gst}% Included (Same Rate).`;
   }
-  return `We supply 83 wholesale Manufacturing & Repacking items across Tinsukia & nearest areas. Tap any item for pack rates, or ask about GST, Minimum Order (₹${cfg.minAmt}), or Best Sellers!`;
+  return `We supply 67 wholesale Manufacturing & Repacking items across Tinsukia & nearest areas. Tap any item for pack rates, or ask about GST, Minimum Order (₹${cfg.minAmt}), or Best Sellers!`;
 }
 
 async function sendAiMsg() {
@@ -2597,7 +2620,7 @@ function applyControllerTheme() {
 let ctrlCatF = "all", ctrlStockF = "all", editProdId = null, editVars = [], editPhotos = ["", "", "", ""], photoPickCtx = null, pendingAdImg = "";
 
 function switchCtrlTab(t) {
-  ["inv", "off", "ads", "ai", "sec"].forEach(k => {
+  ["inv", "off", "ads", "ai", "pages", "sec"].forEach(k => {
     document.getElementById("ctab-" + k).classList.toggle("active", k === t);
     document.getElementById("cview-" + k).classList.toggle("hidden", k !== t);
   });
@@ -2699,7 +2722,8 @@ function openCtrlProdModal(id) {
 
   editVars = p && Array.isArray(p.variants) && p.variants.length ? p.variants.map(v => Object.assign({}, v)) : [{ label: "500g", price: 100, stock: "in" }];
   const imgs = p && Array.isArray(p.images) ? p.images : [];
-  editPhotos = [imgs[0] || "", imgs[1] || "", imgs[2] || "", imgs[3] || ""];
+  editPhotos = imgs.filter(Boolean);
+  document.getElementById("cpmVideoUrl").value = p ? (p.videoUrl || "") : "";
   renderModalVars();
   renderModalPhotos();
   document.getElementById("ctrlProdModal").classList.remove("hidden");
@@ -2721,10 +2745,14 @@ function addModalVariant() {
 }
 
 function renderModalPhotos() {
-  document.getElementById("cpmPhotoSlots").innerHTML = editPhotos.map((src, i) => src
-    ? `<div class="pslot"><img src="${src}"><button class="pdel" onclick="event.stopPropagation();editPhotos[${i}]='';renderModalPhotos()">✕</button></div>`
-    : `<div class="pslot" onclick="photoPickCtx={kind:'prod',idx:${i}};document.getElementById('hiddenPhotoPicker').click()"><span style="font-size:17px;">📷</span><span>Photo ${i + 1}</span></div>`
-  ).join("");
+  document.getElementById("cpmPhotoSlots").innerHTML = editPhotos.map((src, i) => `<div class="pslot"><img src="${src}"><button class="pdel" onclick="event.stopPropagation();editPhotos.splice(${i},1);renderModalPhotos()">✕</button></div>`).join("") + `<div class="pslot" onclick="pickMoreProductPhotos()"><span style="font-size:17px;">＋</span><span>Add Photos</span></div>`;
+}
+
+function pickMoreProductPhotos() { document.getElementById("hiddenMultiPhotoPicker").click(); }
+async function handlePickedMultiplePhotos(e) {
+  const files = Array.from(e.target.files || []); e.target.value = "";
+  for (const file of files) { if (!file.type.startsWith("image/")) continue; editPhotos.push(await compressImage(file)); }
+  renderModalPhotos();
 }
 
 function pickAdPhoto() { photoPickCtx = { kind: "ad" }; document.getElementById("hiddenPhotoPicker").click(); }
@@ -2781,6 +2809,7 @@ async function saveCtrlProdModal() {
     upcomingNote: document.getElementById("cpmUpNote").value.trim(),
     variants: editVars.filter(v => v.label.trim()),
     images: editPhotos.filter(Boolean),
+    videoUrl: document.getElementById("cpmVideoUrl").value.trim(),
     emoji: "📦"
   };
   if (editProdId) {
@@ -2989,6 +3018,63 @@ async function sendInboxReply(i) {
   showToast("💬 Owner reply sent!");
 }
 
+
+/* ORDER OPEN/CLOSE TIMER AND EDITABLE PUBLIC PAGES */
+function isOrderingOpen(now = new Date()) {
+  if ((cfg.orderMode || "on") === "off") return false;
+  if ((cfg.orderMode || "on") === "on") return true;
+  const mins=v=>{const m=String(v||"").match(/^(\d{2}):(\d{2})$/);return m?+m[1]*60 + +m[2]:0;};
+  const n=now.getHours()*60+now.getMinutes(), a=mins(cfg.orderOpenTime||"09:00"), b=mins(cfg.orderCloseTime||"18:00");
+  if(a===b) return true;
+  return a<b ? n>=a && n<b : n>=a || n<b;
+}
+function nextOrderChange(now=new Date()) {
+  if(cfg.orderMode!=="schedule") return null;
+  const mins=v=>{const m=String(v||"").match(/^(\d{2}):(\d{2})$/);return m?+m[1]*60+ +m[2]:0;};
+  const a=mins(cfg.orderOpenTime||"09:00"), b=mins(cfg.orderCloseTime||"18:00");
+  if(a===b) return null;
+  const open=isOrderingOpen(now), target=open?b:a, cur=now.getHours()*60+now.getMinutes();
+  const d=new Date(now); if(target<=cur) d.setDate(d.getDate()+1); d.setHours(Math.floor(target/60),target%60,0,0); return d;
+}
+function updateOrderStatusUI() {
+  const open=isOrderingOpen(), bar=document.getElementById("orderStatusBar");
+  if(bar) {
+    const next=nextOrderChange(), remain=next?Math.max(0,Math.floor((next-Date.now())/1000)):0;
+    const timer=next?` • ${open?"Closes":"Opens"} in ${Math.floor(remain/3600)}h ${Math.floor(remain%3600/60)}m ${remain%60}s`:(cfg.orderMode==="off"?" • Paused by owner":"");
+    bar.style.background=open?"#dcfce7":"#fee2e2"; bar.style.color=open?"#166534":"#991b1b";
+    bar.textContent=(open?"🟢 ORDERS OPEN":"🔴 ORDERS CLOSED")+timer;
+  }
+  const ctrl=document.getElementById("ctrlOrderStatus");
+  if(ctrl) ctrl.textContent=`Current status: ${open?"OPEN — customer orders accepted":"CLOSED — checkout blocked"}${cfg.orderMode==="schedule"?` • ${cfg.orderOpenTime||"09:00"} to ${cfg.orderCloseTime||"18:00"}`:""}`;
+}
+async function toggleOrderQuick() {
+  cfg.orderMode = isOrderingOpen() ? "off" : "on";
+  document.getElementById("cfgOrderMode").value = cfg.orderMode;
+  updateOrderStatusUI(); await saveAndBroadcast(true);
+  showToast(cfg.orderMode === "on" ? "🟢 Orders turned ON" : "🔴 Orders turned OFF");
+}
+async function saveOrderControls() {
+  cfg.orderMode=document.getElementById("cfgOrderMode").value;
+  cfg.orderOpenTime=document.getElementById("cfgOrderOpen").value||"09:00";
+  cfg.orderCloseTime=document.getElementById("cfgOrderClose").value||"18:00";
+  renderAllStorefront(); updateOrderStatusUI(); await saveAndBroadcast(true); showToast("🛒 Order mode and timer saved!");
+}
+async function savePublicPages() {
+  cfg.aboutUs=document.getElementById("cfgAboutUs").value.trim();
+  cfg.privacyPolicy=document.getElementById("cfgPrivacy").value.trim();
+  cfg.paymentProcess=document.getElementById("cfgPayment").value.trim();
+  cfg.deliveryProcess=document.getElementById("cfgDeliveryProcess").value.trim();
+  await saveAndBroadcast(true); showToast("📄 Website pages saved!");
+}
+function openPolicy(which) {
+  const pages={about:["About Us",cfg.aboutUs||DEFAULT_CFG.aboutUs],privacy:["Privacy Policy",cfg.privacyPolicy||DEFAULT_CFG.privacyPolicy],payment:["Payment Process",cfg.paymentProcess||DEFAULT_CFG.paymentProcess],delivery:["Delivery Process",cfg.deliveryProcess||DEFAULT_CFG.deliveryProcess]};
+  const page=pages[which]||pages.about;
+  document.getElementById("policyTitle").textContent=page[0];
+  document.getElementById("policyContent").textContent=page[1];
+  document.getElementById("policyModal").classList.remove("hidden");
+}
+setInterval(updateOrderStatusUI,1000);
+
 /* ==================== CUSTOMIZE CONTROLLER OPEN TRIGGER & TIMING ==================== */
 function setHoldDurationPreset(msVal) {
   const ms = Math.max(400, Math.min(4000, Number(msVal) || 1400));
@@ -3075,6 +3161,13 @@ async function saveControllerCustomization() {
 }
 
 function populateCtrlForms() {
+  document.getElementById("cfgOrderMode").value = cfg.orderMode || "on";
+  document.getElementById("cfgOrderOpen").value = cfg.orderOpenTime || "09:00";
+  document.getElementById("cfgOrderClose").value = cfg.orderCloseTime || "18:00";
+  document.getElementById("cfgAboutUs").value = cfg.aboutUs || DEFAULT_CFG.aboutUs;
+  document.getElementById("cfgPrivacy").value = cfg.privacyPolicy || DEFAULT_CFG.privacyPolicy;
+  document.getElementById("cfgPayment").value = cfg.paymentProcess || DEFAULT_CFG.paymentProcess;
+  document.getElementById("cfgDeliveryProcess").value = cfg.deliveryProcess || DEFAULT_CFG.deliveryProcess;
   document.getElementById("cfgMinAmt").value = cfg.minAmt;
   document.getElementById("cfgMinPacks").value = cfg.minPacks;
   document.getElementById("cfgEnforceMin").checked = cfg.enforceMin !== false;
