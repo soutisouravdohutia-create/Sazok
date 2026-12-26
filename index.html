@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SAZOK">
-<title>SAZOK FOODS &amp; SPICES — B2B Wholesale Store &amp; Owner Vault</title>
+<title>SAZOK FOODS &amp; SPICES — B2B Wholesale Store</title>
 <link id="pwaIconLink" rel="icon" type="image/png" href="">
 <link id="pwaAppleLink" rel="apple-touch-icon" href="">
 <link id="pwaManifestLink" rel="manifest" href="">
@@ -202,10 +201,14 @@ button{cursor:pointer;border:none;background:none;}
 
 .pbody{padding:9px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:5px;}
 .p-as{font-size:12.2px;font-weight:900;color:var(--maroon-dark);line-height:1.25;}
+.p-hi{font-size:11.3px;font-weight:800;color:#7c2d12;line-height:1.25;}
+.p-hi-top{font-size:12.2px;font-weight:900;color:var(--maroon-dark);line-height:1.25;}
 .p-en{font-size:11px;font-weight:700;color:var(--ink);line-height:1.25;}
 .p-det{font-size:9.8px;color:var(--muted);line-height:1.25;}
 .p-upnote{font-size:9.5px;font-weight:800;color:var(--purple);background:var(--purple-bg);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:2px;}
 .p-hint{font-size:9.2px;font-weight:800;color:var(--gold);}
+.p-subcat{display:inline-flex;align-items:center;gap:4px;margin:3px 0 2px;padding:2px 7px;border-radius:999px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:9px;font-weight:900;}
+.p-tagline{margin-top:4px;padding:4px 7px;border-left:3px solid var(--gold-bright);border-radius:0 7px 7px 0;background:#fffbeb;color:#92400e;font-size:10px;font-weight:900;font-style:italic;line-height:1.25;}
 
 .var-row{display:flex;flex-wrap:wrap;gap:3.5px;margin:2px 0;}
 .vpill{padding:2.5px 6.5px;border-radius:6px;font-size:9.8px;font-weight:800;background:var(--bg);color:var(--ink);border:1px solid var(--border);}
@@ -300,27 +303,19 @@ button{cursor:pointer;border:none;background:none;}
 .vault-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;}
 .vault-card{width:100%;max-width:410px;background:rgba(36,6,11,0.92);border:2px solid var(--v-accent,#f59e0b);border-radius:24px;padding:20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.65),0 0 28px rgba(245,158,11,0.2);text-align:center;}
 .vault-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid var(--v-accent,#f59e0b);color:#fde68a;font-size:10.5px;font-weight:900;letter-spacing:.6px;margin:6px 0 12px;}
-.vauth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,0.08);padding:4px;border-radius:12px;margin-bottom:12px;}
-.vatab{padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:900;color:#fca5a5;}
-.vatab.active{background:var(--v-accent,#f59e0b);color:var(--maroon-dark);}
-.pin-dots{display:flex;justify-content:center;gap:8px;margin:10px 0 6px;}
-.pdot{width:13px;height:13px;border-radius:50%;border:2px solid var(--v-accent,#f59e0b);background:transparent;}
-.pdot.filled{background:var(--v-accent,#f59e0b);box-shadow:0 0 8px var(--v-accent,#f59e0b);}
-.pin-preview{font-size:13px;font-weight:900;letter-spacing:4px;color:#fde68a;min-height:20px;margin-bottom:8px;}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:270px;margin:0 auto;}
-.kbtn{height:48px;border-radius:13px;background:rgba(255,255,255,0.09);border:1px solid rgba(253,230,138,0.3);color:#fff;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;}
-.kbtn:active:not(:disabled){background:var(--v-accent,#f59e0b);color:var(--maroon-dark);}
-.kbtn:disabled{opacity:0.35;cursor:not-allowed;}
-.kbtn-fn{font-size:12px;background:rgba(245,158,11,0.18);color:#fde68a;}
-.lock-tools{display:flex;justify-content:center;gap:14px;margin-top:11px;}
-.ltool{font-size:11px;font-weight:800;color:#fde68a;text-decoration:underline;}
-#patternCanvas{background:rgba(255,255,255,0.05);border:1.5px solid rgba(245,158,11,0.5);border-radius:16px;touch-action:none;cursor:crosshair;}
-
-/* LOCKOUT COUNTDOWN TIMER BANNER */
-.lockout-timer-box{background:rgba(185,28,28,0.28);border:1.5px solid #f87171;border-radius:14px;padding:10px 12px;margin:10px 0 4px;text-align:center;}
-.lockout-timer-num{font-size:22px;font-weight:900;color:#fef08a;letter-spacing:2px;font-variant-numeric:tabular-nums;}
-.lockout-bar-track{height:6px;background:rgba(255,255,255,0.15);border-radius:999px;overflow:hidden;margin-top:6px;}
-.lockout-bar-fill{height:100%;background:linear-gradient(90deg,#f87171,#f59e0b);transition:width .25s linear;}
+.vault-form{text-align:left;margin-top:6px;}
+.v-fg{margin-bottom:10px;}
+.v-fg label{display:block;font-size:11px;font-weight:800;color:#fde68a;margin-bottom:4px;}
+.v-inp{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid rgba(245,158,11,0.45);background:rgba(255,255,255,0.09);color:#fff;font-size:13.5px;outline:none;}
+.v-inp::placeholder{color:rgba(254,243,199,0.55);}
+.v-inp:focus{border-color:var(--v-accent,#f59e0b);background:rgba(255,255,255,0.14);}
+.v-pass-wrap{position:relative;}
+.v-pass-wrap .v-inp{padding-right:42px;}
+.v-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#fde68a;font-size:14px;padding:4px 6px;}
+.v-submit{width:100%;padding:11px;border-radius:12px;background:linear-gradient(135deg,#fbbf24,#d97706);color:var(--maroon-dark);font-size:13px;font-weight:900;border:none;margin-top:4px;}
+.v-submit:disabled{opacity:0.6;cursor:not-allowed;}
+.v-link{font-size:11px;font-weight:800;color:#fde68a;text-decoration:underline;}
+.v-auth-info{background:#f8fafc;border:1.5px solid var(--border);border-radius:11px;padding:10px;font-size:12px;line-height:1.6;margin-bottom:9px;word-break:break-all;}
 
 /* UNLOCKED CONTROLLER DASHBOARD (RESPONSIVE MOBILE + DESKTOP) */
 .ctrl-shell{background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:70px;}
@@ -381,7 +376,7 @@ button{cursor:pointer;border:none;background:none;}
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-wrap">
-      <div class="monogram-hold" id="monogramHold" title="Owner Vault Trigger">
+      <div class="monogram-hold" id="monogramHold" title="SAZOK FOODS &amp; SPICES">
         <svg class="hold-ring-svg" viewBox="0 0 48 48"><circle class="hold-ring-circle" id="holdRingCircle" cx="24" cy="24" r="22"/></svg>
         <div class="monogram-box" id="topMonogramBox">
           <svg viewBox="0 0 40 40" width="32" height="32">
@@ -507,13 +502,14 @@ button{cursor:pointer;border:none;background:none;}
   <!-- SEARCH, 2-GRID / 1-LIST TOGGLE, CATEGORY & STOCK CHIPS -->
   <section class="filter-box" id="catalogFilterAnchor">
     <div class="search-row">
-      <input type="search" class="search-inp" id="searchInput" placeholder="Search Assamese or English item..." oninput="renderCatalog()">
+      <input type="search" class="search-inp" id="searchInput" placeholder="Search English, Hindi or Assamese item..." oninput="renderCatalog()">
       <div class="grid-tog">
         <button class="gtbtn active" id="gt-2" onclick="setGridMode(2)">2-Grid</button>
         <button class="gtbtn" id="gt-1" onclick="setGridMode(1)">1-List</button>
       </div>
     </div>
     <div class="chip-row" id="catChipsRow" style="margin-bottom:6px;"></div>
+    <div class="chip-row" id="subCatChipsRow" style="margin-bottom:6px;"></div>
     <div class="chip-row" id="stockChipsRow"></div>
   </section>
 
@@ -668,39 +664,27 @@ button{cursor:pointer;border:none;background:none;}
         <rect x="58" y="59" width="184" height="19" rx="4" fill="#6b0f1a" stroke="#f59e0b" stroke-width="1.2"/>
         <text x="150" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10" letter-spacing="2" fill="#fde68a">FOODS &amp; SPICES</text>
       </svg>
-      <div class="vault-badge">🔐 SAZOK OWNER VAULT</div>
+      <div class="vault-badge">🔐 AUTHORIZED OWNER SIGN-IN</div>
 
-      <div class="vauth-tabs">
-        <button class="vatab active" id="vatab-pin" onclick="switchVaultAuth('pin')">🔢 8-Digit PIN</button>
-        <button class="vatab" id="vatab-pat" onclick="switchVaultAuth('pat')">⚡ 3×3 Pattern</button>
-      </div>
-
-      <div class="lockout-timer-box hidden" id="lockoutTimerBox">
-        <div style="font-size:11px;font-weight:900;color:#fecaca;">🚨 Too Many Wrong Attempts — Vault Locked</div>
-        <div class="lockout-timer-num" id="lockoutTimerText">01:00</div>
-        <div style="font-size:10px;color:#fde68a;">Wait for countdown to finish before trying again</div>
-        <div class="lockout-bar-track"><div class="lockout-bar-fill" id="lockoutBarFill" style="width:100%;"></div></div>
-      </div>
-
-      <div id="vauth-pin">
-        <div class="pin-dots" id="pinDots"></div>
-        <div class="pin-preview" id="pinPreview"></div>
-        <div class="keypad" id="keypadGrid"></div>
-        <div class="lock-tools">
-          <button class="ltool" onclick="toggleScramble()" id="btnScramble">🔀 Scramble: OFF</button>
-          <button class="ltool" onclick="toggleShowPin()" id="btnShowPin">👁️ Show PIN</button>
+      <form class="vault-form" id="ownerLoginForm" onsubmit="handleOwnerLogin(event)" autocomplete="on">
+        <div class="v-fg">
+          <label for="ownerEmailInp">Owner Email</label>
+          <input type="email" id="ownerEmailInp" class="v-inp" placeholder="owner@example.com" autocomplete="username" required>
         </div>
-      </div>
+        <div class="v-fg">
+          <label for="ownerPassInp">Password</label>
+          <div class="v-pass-wrap">
+            <input type="password" id="ownerPassInp" class="v-inp" placeholder="Enter Firebase password" autocomplete="current-password" required>
+            <button type="button" class="v-eye" id="btnToggleOwnerPass" onclick="toggleOwnerPassVis()" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="v-submit" id="btnOwnerSignIn">🔐 Sign In with Firebase Auth</button>
+      </form>
 
-      <div id="vauth-pat" class="hidden" style="display:flex;flex-direction:column;align-items:center;">
-        <canvas id="patternCanvas" width="230" height="230"></canvas>
-        <div style="font-size:11px;color:#fde68a;margin-top:7px;">Draw pattern (default: 1 → 2 → 5 → 8)</div>
-      </div>
-
-      <div id="vaultMsg" style="font-size:11.5px;font-weight:800;color:#fca5a5;min-height:18px;margin-top:8px;"></div>
-      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.14);padding-top:9px;">
-        <span style="font-size:10px;color:#fcd34d;">PIN: <b>12345678</b> • Pat: <b>1-2-5-8</b></span>
-        <button onclick="closeOwnerVault()" style="font-size:11px;font-weight:900;color:#fff;background:rgba(255,255,255,0.14);padding:5px 11px;border-radius:8px;">← Back to Store</button>
+      <div id="vaultMsg" style="font-size:11.5px;font-weight:800;color:#fca5a5;min-height:18px;margin-top:9px;"></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.14);padding-top:9px;gap:8px;">
+        <button type="button" class="v-link" onclick="sendOwnerPasswordReset(false)">Forgot Password?</button>
+        <button type="button" onclick="closeOwnerVault()" style="font-size:11px;font-weight:900;color:#fff;background:rgba(255,255,255,0.14);padding:5px 11px;border-radius:8px;">← Back to Store</button>
       </div>
     </div>
   </div>
@@ -711,11 +695,11 @@ button{cursor:pointer;border:none;background:none;}
       <div class="ctop-row">
         <div>
           <div style="font-size:14.5px;font-weight:900;color:#fde68a;">🛡️ SAZOK Owner Vault Controller</div>
-          <div style="font-size:10px;color:#fce7f3;" id="ctrlSyncLabel">Local + Cloud Live Sync</div>
+          <div style="font-size:10px;color:#fce7f3;" id="ctrlSyncLabel">Firebase Auth + Cloud Live Sync</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
           <button onclick="switchCtrlTab('sec')" style="background:rgba(255,255,255,0.16);color:#fde68a;border:1px solid var(--v-accent,#f59e0b);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:900;">🎨 Customize</button>
-          <button onclick="lockVault()" style="background:#dc2626;color:#fff;padding:6px 10px;border-radius:9px;font-size:11px;font-weight:900;">🔒 Lock</button>
+          <button onclick="lockVault()" style="background:#dc2626;color:#fff;padding:6px 10px;border-radius:9px;font-size:11px;font-weight:900;">🚪 Sign Out</button>
           <button onclick="closeOwnerVault()" style="background:var(--v-accent,#f59e0b);color:var(--maroon-dark);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:900;">← Storefront</button>
         </div>
       </div>
@@ -734,7 +718,7 @@ button{cursor:pointer;border:none;background:none;}
       <div id="cview-inv">
         <div class="ccard">
           <div style="display:flex;gap:6px;margin-bottom:8px;">
-            <input type="search" id="ctrlSearch" placeholder="Search 83 items..." oninput="renderCtrlInventory()" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;">
+            <input type="search" id="ctrlSearch" placeholder="Search English, Hindi or Assamese item..." oninput="renderCtrlInventory()" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;">
             <button onclick="openCtrlProdModal(null)" style="background:var(--maroon);color:#fde68a;border:1px solid var(--gold-bright);padding:8px 13px;border-radius:9px;font-size:11.5px;font-weight:900;">+ Add Product</button>
           </div>
           <div class="chip-row" id="ctrlCatChips" style="margin-bottom:5px;"></div>
@@ -904,31 +888,25 @@ button{cursor:pointer;border:none;background:none;}
 
           <div class="grid2">
             <div class="fg">
-              <label>Footer Vault Button Mode</label>
+              <label>Footer Trigger Mode (Button stays hidden on storefront)</label>
               <select id="cfgFooterVaultMode" onchange="updateTriggerConfigUI()">
-                <option value="tap">👆 Single Tap Button (Default)</option>
-                <option value="hold">⏱️ Press &amp; Hold Button (Anti-Accidental)</option>
+                <option value="off">🚫 Hidden (Recommended)</option>
                 <option value="copyright5">🕵️ Stealth 5-Tap on © SAZOK</option>
-                <option value="off">🚫 Hidden (Off)</option>
               </select>
             </div>
             <div class="fg" id="fgVaultBtnLabelWrap">
-              <label>Footer Button Text</label>
-              <input type="text" id="cfgVaultBtnLabel" placeholder="🔐 Owner Vault" oninput="updateRulePreviewText()">
+              <label>Custom Secret URL Hash (Direct Link Access)</label>
+              <input type="text" id="cfgCustomHash" placeholder="#sazok-owner" oninput="updateRulePreviewText()">
             </div>
           </div>
+          <div style="font-size:10.5px;color:var(--muted);margin-bottom:7px;">Note: On GitHub Pages, hiding triggers only keeps the storefront clean — actual security comes from Firebase Auth and Firestore Security Rules.</div>
 
-          <div class="fg">
-            <label>Custom Secret URL Hash (Direct Link Access)</label>
-            <input type="text" id="cfgCustomHash" placeholder="#admin" oninput="updateRulePreviewText()">
-          </div>
-
-          <div class="rule-preview-badge" id="rulePreviewBadge">Active Rule: Hold top-left logo for 1.4s OR single-tap footer button.</div>
+          <div class="rule-preview-badge" id="rulePreviewBadge">Active Rule: Hold top-left logo for 1.4s • Direct URL: #sazok-owner</div>
           <button class="btn-block btn-bos" onclick="saveTriggerCustomization()">💾 Save Open Trigger &amp; Timing</button>
         </div>
 
         <div class="ccard">
-          <h3>🎨 Controller Theme, Density &amp; Lockout Timer</h3>
+          <h3>🎨 Controller Theme &amp; Density</h3>
           <div class="fg">
             <label>Controller Theme Palette</label>
             <div class="theme-swatch-grid" id="ctrlThemeGrid"></div>
@@ -950,23 +928,8 @@ button{cursor:pointer;border:none;background:none;}
               </select>
             </div>
           </div>
-          <div class="grid2">
-            <div class="fg"><label>Max Wrong Attempts Before Lock</label>
-              <select id="cfgMaxWrongAttempts">
-                <option value="3">3 Wrong Attempts (Recommended)</option>
-                <option value="5">5 Wrong Attempts</option>
-              </select>
-            </div>
-            <div class="fg"><label>Wrong-Attempt Lockout Timer</label>
-              <select id="cfgLockoutSeconds">
-                <option value="30">30 Seconds</option>
-                <option value="60">60 Seconds (1 Minute)</option>
-                <option value="120">2 Minutes</option>
-                <option value="300">5 Minutes</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn-block btn-bos" onclick="saveControllerCustomization()">💾 Save Theme &amp; Lockout Settings</button>
+          <div style="font-size:11px;color:var(--muted);background:var(--cream);border:1px solid var(--border);border-radius:9px;padding:7px 9px;margin-bottom:9px;">🛡️ Brute-force protection and session lockout are handled by Firebase Authentication (client-side PIN/pattern lockouts removed).</div>
+          <button class="btn-block btn-bos" onclick="saveControllerCustomization()">💾 Save Theme &amp; Layout Settings</button>
         </div>
 
         <div class="ccard">
@@ -1015,17 +978,16 @@ button{cursor:pointer;border:none;background:none;}
         </div>
 
         <div class="ccard">
-          <h3>🔐 Vault PIN &amp; 3×3 Pattern Lock (No Fingerprint)</h3>
-          <div class="grid2">
-            <div class="fg"><label>New 8-Digit PIN</label><input type="password" inputmode="numeric" maxlength="8" id="newPinInp" placeholder="8 digits"></div>
-            <div class="fg"><label>&nbsp;</label><button class="btn-block btn-bos" style="padding:8.5px;" onclick="updateVaultPin()">Update PIN</button></div>
+          <h3>🔐 Firebase Owner Authentication (`sazok-f6ba3`)</h3>
+          <div class="v-auth-info">
+            <div><b>Signed-in Email:</b> <span id="authOwnerEmail">—</span></div>
+            <div><b>Authorized UID:</b> <span id="authOwnerUid">—</span></div>
+            <div><b>Provider:</b> Email / Password (Verified)</div>
           </div>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
-            <canvas id="setPatternCanvas" width="150" height="150" style="background:#2d0409;border:1.5px solid var(--gold-bright);border-radius:12px;touch-action:none;"></canvas>
-            <div style="flex:1;">
-              <div id="newPatHint" style="font-size:11px;color:var(--muted);margin-bottom:7px;">Draw new 3×3 pattern (4+ dots)</div>
-              <button class="btn-block btn-bos" onclick="saveNewVaultPattern()">💾 Save Pattern Lock</button>
-            </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:9px;">Client-side PIN and 3×3 pattern locks have been removed. Only the authorized Owner UID can modify Firestore data once strict Security Rules are deployed and tested.</div>
+          <div class="grid2">
+            <button type="button" class="btn-block btn-bos" onclick="sendOwnerPasswordReset(true)">📧 Reset Password</button>
+            <button type="button" class="btn-block" style="background:#dc2626;color:#fff;" onclick="lockVault()">🚪 Sign Out &amp; Lock</button>
           </div>
         </div>
       </div>
@@ -1042,12 +1004,13 @@ button{cursor:pointer;border:none;background:none;}
         <div class="fg"><label>English Name</label><input type="text" id="cpmEn"></div>
         <div class="fg"><label>Assamese Name (অসমীয়া)</label><input type="text" id="cpmAs"></div>
       </div>
+      <div class="fg"><label>Hindi Name (हिन्दी)</label><input type="text" id="cpmHi" placeholder="e.g. कुरकुरी मसाला निमकी"></div>
       <div class="grid3">
         <div class="fg"><label>Category</label><select id="cpmCat"><option value="mfg">Manufacturing</option><option value="rep">Repacking</option></select></div>
         <div class="fg"><label>Unit</label><select id="cpmUnit"><option value="Pack">Pack</option><option value="Jar">Jar</option><option value="Kg">Kg</option><option value="Box">Box</option><option value="Sack">Sack</option></select></div>
         <div class="fg"><label>Stock Status</label><select id="cpmStatus"><option value="in">In Stock</option><option value="low">Low Stock</option><option value="out">Out of Stock</option></select></div>
       </div>
-      <div class="fg"><label>Item Details / Pack Description</label><input type="text" id="cpmDetails"></div>
+      <div class="fg"><label>Funny Name / Tagline (shown on product card)</label><input type="text" id="cpmDetails" placeholder="e.g. Chai Kahan?"></div>
       <div class="grid3">
         <div class="fg"><label>Base Rate (₹)</label><input type="number" id="cpmPrice" min="0"></div>
         <div class="fg"><label>GST %</label><select id="cpmGst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
@@ -1111,10 +1074,29 @@ const FIREBASE_CONFIG = {
 
 const STORAGE_KEY = "sazok_catalog_v1";
 const DB_NAME = "SazokFoodsDB";
-const SEC_KEY = "sazok_vault_sec_v1";
-const LOCK_KEY = "sazok_vault_lock";
+const OWNER_UID = "jDGULlYueZfeNQob5twyQM0cH2L2";
 const BUYER_BOOK_KEY = "sazok_buyer_book_v1";
 const DELETED_CHATS_KEY = "sazok_deleted_chats";
+const MY_CHAT_KEY = "sazok_my_chat_v1";
+const CUST_BILL_SEQ_KEY = "sazok_cust_bill_seq";
+
+function escHtml(val) {
+  return String(val == null ? "" : val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) return s;
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith("./") || (s.startsWith("/") && !s.startsWith("//"))) return s;
+  return "";
+}
 
 const CTRL_THEMES = [
   { id: "maroon", name: "Velvet Maroon & Gold", bg1: "#5c0b16", bg2: "#1a0307", accent: "#f59e0b" },
@@ -1131,7 +1113,8 @@ const I18N = {
     meaningBtn: "✨ Meaning of SAZOK", eventsTitle: "📢 Live Events & Wholesale Offers",
     offersBar: "🏷️ Wholesale Offers — Buy More, Save More", details: "Details ▾", hide: "Hide ▴",
     bestShowcase: "🔥 Best Sellers — Fast Moving Wholesale", upShowcase: "🚀 Upcoming Items — Pre-Book Launch",
-    viewAll: "View All →", searchPh: "Search Assamese or English item...",
+    viewAll: "View All →", searchPh: "Search English, Hindi or Assamese item...",
+    allSubcats: "All Subcategories", allStatus: "All Status", tapHint: "Tap photo for 4-angle gallery", packSizesLbl: "Available Wholesale Pack Sizes:",
     all: "All", bestSellers: "🔥 Best Sellers", upcoming: "🚀 Upcoming",
     mfg: "Manufacturing", rep: "Repacking",
     inStock: "In Stock", lowStock: "Low Stock", outStock: "Out of Stock", upcomingTag: "Upcoming",
@@ -1146,7 +1129,8 @@ const I18N = {
     meaningBtn: "✨ SAZOK का अर्थ", eventsTitle: "📢 लाइव इवेंट और होलसेल ऑफ़र",
     offersBar: "🏷️ होलसेल ऑफ़र — ज़्यादा खरीदें, ज़्यादा बचाएं", details: "विवरण ▾", hide: "छुपाएं ▴",
     bestShowcase: "🔥 बेस्ट सेलर्स — सबसे ज़्यादा बिकने वाले", upShowcase: "🚀 आने वाले आइटम (Upcoming)",
-    viewAll: "सभी देखें →", searchPh: "असमिया या अंग्रेज़ी नाम खोजें...",
+    viewAll: "सभी देखें →", searchPh: "अंग्रेज़ी, हिंदी या असमिया नाम खोजें...",
+    allSubcats: "सभी सब-कैटेगरी", allStatus: "सभी स्टेटस", tapHint: "4-फोटो गैलरी के लिए फोटो पर टैप करें", packSizesLbl: "उपलब्ध होलसेल पैक साइज:",
     all: "सभी", bestSellers: "🔥 बेस्ट सेलर्स", upcoming: "🚀 अपकमिंग",
     mfg: "उत्पादन (Mfg)", rep: "रीपैकिंग (Repack)",
     inStock: "उपलब्ध", lowStock: "कम स्टॉक", outStock: "स्टॉक खत्म", upcomingTag: "जल्द आ रहा है",
@@ -1161,7 +1145,8 @@ const I18N = {
     meaningBtn: "✨ SAZOK-ৰ অৰ্থ", eventsTitle: "📢 লাইভ ইভেণ্ট আৰু পাইকাৰী অফাৰ",
     offersBar: "🏷️ পাইকাৰী অফাৰ — বেছিকৈ কিনক, বেছিকৈ বচাওক", details: "বিৱৰণ ▾", hide: "লুকুৱাওক ▴",
     bestShowcase: "🔥 বেষ্ট চেলাৰ — সৰ্বাধিক বিক্ৰী হোৱা সামগ্ৰী", upShowcase: "🚀 আহিবলগীয়া সামগ্ৰী (Upcoming)",
-    viewAll: "সকলো চাওক →", searchPh: "অসমীয়া বা ইংৰাজী নাম বিচাৰক...",
+    viewAll: "সকলো চাওক →", searchPh: "ইংৰাজী, হিন্দী বা অসমীয়া নাম বিচাৰক...",
+    allSubcats: "সকলো ছাব-কেটেগৰী", allStatus: "সকলো ষ্টেটাছ", tapHint: "4-ফটো গেলাৰীৰ বাবে ফটোত টেপ কৰক", packSizesLbl: "উপলব্ধ পাইকাৰী পেক চাইজ:",
     all: "সকলো", bestSellers: "🔥 বেষ্ট চেলাৰ", upcoming: "🚀 আহিবলগীয়া",
     mfg: "উৎপাদন সামগ্ৰী", rep: "পুনৰ পেকিং সামগ্ৰী",
     inStock: "উপলব্ধ", lowStock: "কম ষ্টক", outStock: "ষ্টক শেষ", upcomingTag: "শীঘ্ৰেই আহি আছে",
@@ -1203,11 +1188,9 @@ const DEFAULT_CFG = {
   logoOpenMode: "hold",
   holdDurationMs: 1400,
   logoTapCount: 5,
-  footerVaultMode: "tap",
+  footerVaultMode: "off",
   vaultBtnLabel: "🔐 Owner Vault",
-  customHash: "#admin",
-  maxWrongAttempts: 3,
-  lockoutSeconds: 60,
+  customHash: "#sazok-owner",
   bulkSlabs: [{ min: 10, pct: 5 }, { min: 25, pct: 10 }, { min: 50, pct: 15 }],
   billSlabs: [{ min: 5000, pct: 3 }, { min: 10000, pct: 6 }, { min: 25000, pct: 10 }],
   meaning: {
@@ -1288,9 +1271,79 @@ const RAW_ITEMS = [
   ["r31", "rep", "Desi / Kala Chana", "দেশী / ক’লা চানা", 0, 0, "", "📦", false, false, "Desi Power!", "Pack", "1kg", ""]
 ];
 
+const HINDI_PRODUCT_NAMES = {
+  m1: "कुरकुरी मसाला निमकी",
+  m2: "देसी अचार",
+  m3: "नमकीन मूंगफली",
+  m4: "आलू चिप्स",
+  m5: "केले के चिप्स",
+  m6: "सूखी लाल मिर्च पाउडर",
+  m7: "फ्लेवर्ड मसाला भुजिया",
+  m8: "मुरमुरे लड्डू",
+  m9: "मूंगफली चिक्की",
+  m10: "हल्दी पाउडर",
+  m11: "पॉपकॉर्न",
+  m12: "सूखे बेर",
+  m13: "मिक्स मसाला",
+  m14: "झाल मुड़ी",
+  m15: "सूखा पेठा / कुम्हड़ा",
+  m16: "भुना चना",
+  m17: "भुने मटर",
+  m18: "पापड़",
+  m19: "धनिया पाउडर",
+  m20: "अदरक लहसुन पाउडर",
+  m21: "प्याज़ पाउडर",
+  m22: "पास्ता",
+  m23: "चाउमीन",
+  m24: "मिक्सचर (नमकीन)",
+  m25: "मसाला मूंगफली",
+  m26: "खुरमा",
+  m27: "भूत झोलकिया मिर्च पाउडर",
+  m28: "कुकीज़",
+  m29: "रोज़ कुकीज़",
+  m30: "क्रंची ट्विस्ट मिक्स",
+  m31: "चना जोर गरम",
+  m32: "मूंग दाल",
+  m33: "आलू पापड़",
+  m34: "मैसूर पाक",
+  m35: "सूजी और आलू चिप्स",
+  m36: "कॉटन कैंडी",
+  r1: "गेहूं का आटा",
+  r2: "मैदा",
+  r3: "इलायची चाय",
+  r4: "तेजपत्ता",
+  r5: "काली मिर्च",
+  r6: "लौंग",
+  r7: "इलायची",
+  r8: "दालचीनी",
+  r9: "जीरा",
+  r10: "सूखी लाल मिर्च",
+  r11: "पोहा (चूड़ा)",
+  r12: "मसूर दाल",
+  r13: "काबुली चना",
+  r14: "सूखे मटर",
+  r15: "चीनी",
+  r16: "अजवाइन",
+  r17: "मेथी दाना",
+  r18: "सफ़ेद सरसों",
+  r19: "काले तिल",
+  r20: "सफ़ेद तिल",
+  r21: "कलौंजी",
+  r22: "चना दाल",
+  r23: "उड़द दाल",
+  r24: "सौंफ",
+  r25: "सोयाबीन बड़ी",
+  r26: "अरहर (तूर) दाल",
+  r27: "किशमिश",
+  r28: "मुरमुरा",
+  r29: "काजू",
+  r30: "मिक्स फ्रायम्स",
+  r31: "देसी / काला चना"
+};
+
 function buildDefaultProducts() {
   return RAW_ITEMS.map(r => ({
-    id: r[0], cat: r[1], enName: r[2], asName: r[3], price: 0, mrp: 0,
+    id: r[0], cat: r[1], enName: r[2], hiName: HINDI_PRODUCT_NAMES[r[0]] || r[2], asName: r[3], price: 0, mrp: 0,
     gst: 0, hsn: "", emoji: r[7], bestseller: false, upcoming: false,
     details: r[10], unit: "Pack", status: "in", upcomingNote: "",
     images: [], videoUrl: "", variants: [{ label: "Pack", price: 0, stock: "in" }]
@@ -1307,11 +1360,19 @@ let ads = [
 let lang = "en";
 let gridCols = 2;
 let catFilter = "all";
+let subCatFilter = "all";
 let stockFilter = "all";
 let selectedVarIdx = {};
 let cart = [];
 let withGst = false;
 let fbDb = null;
+let fbAuth = null;
+let fbSdkLoading = false;
+let fbAuthReady = false;
+let activeVisitorChatUid = null;
+let visitorChatUnsub = null;
+let catalogUnsub = null;
+let currentDraftBillRef = "";
 let bc = null;
 let deferredPwaPrompt = null;
 let pwaIconDataUrl = "";
@@ -1449,8 +1510,8 @@ function normalizeConfig(c) {
   if (!c.logoOpenMode) c.logoOpenMode = c.enableHoldTrigger === false ? "off" : "hold";
   if (!c.holdDurationMs || c.holdDurationMs < 200) c.holdDurationMs = 1400;
   if (!c.logoTapCount) c.logoTapCount = 5;
-  if (!c.footerVaultMode) c.footerVaultMode = c.showFooterVault === false ? "off" : "tap";
-  if (!c.customHash) c.customHash = "#admin";
+  if (!c.footerVaultMode || c.footerVaultMode === "tap" || c.footerVaultMode === "hold") c.footerVaultMode = "off";
+  if (!c.customHash) c.customHash = "#sazok-owner";
   document.documentElement.style.setProperty("--hold-ms", c.holdDurationMs + "ms");
 }
 
@@ -1462,6 +1523,7 @@ function mergeCatalog(savedList) {
       const base = map.get(item.id) || {};
       if (!map.has(item.id) && !String(item.id).startsWith("custom_")) return;
       const merged = Object.assign({}, base, item);
+      if (!merged.hiName || !String(merged.hiName).trim()) merged.hiName = base.hiName || HINDI_PRODUCT_NAMES[item.id] || merged.enName || "";
       if (item.badge === "bestseller") merged.bestseller = true;
       if (!Array.isArray(merged.variants) || !merged.variants.length) {
         merged.variants = base.variants || [{ label: merged.unit || "Pack", price: merged.price, stock: merged.status || "in" }];
@@ -1509,11 +1571,18 @@ async function saveAndBroadcast(pushCloud = true) {
   } catch (_) {}
 
   if (pushCloud && fbDb) {
+    const syncLbl = document.getElementById("ctrlSyncLabel");
+    if (!isOwnerAuthenticated()) {
+      if (syncLbl) syncLbl.textContent = "Local Only (Owner Login Required)";
+      return;
+    }
     try {
       await fbDb.collection("sazok_store").doc("catalog").set(payload, { merge: true });
-      document.getElementById("ctrlSyncLabel").textContent = "Firebase Live Synced ✓";
-    } catch (_) {
-      document.getElementById("ctrlSyncLabel").textContent = "Local Saved (Offline)";
+      if (syncLbl) syncLbl.textContent = "Firebase Live Synced ✓";
+    } catch (err) {
+      if (syncLbl) syncLbl.textContent = "Sync Failed (Check Rules / Network)";
+      console.error("Firestore catalog write failed:", err);
+      showToast("⚠️ Cloud save failed — check Firestore Rules / connection");
     }
   }
 }
@@ -1578,8 +1647,9 @@ function renderAllStorefront() {
   tk.classList.toggle("hidden", cfg.tickerEnabled === false || !cfg.announcement);
   tk.textContent = cfg.announcement;
 
-  if (cfg.customLogo) {
-    document.getElementById("heroLogoContainer").innerHTML = `<img src="${cfg.customLogo}" alt="${cfg.storeName}" style="max-height:110px;border-radius:12px;margin:0 auto;">`;
+  const safeCustomLogo = safeUrl(cfg.customLogo);
+  if (safeCustomLogo) {
+    document.getElementById("heroLogoContainer").innerHTML = `<img src="${escHtml(safeCustomLogo)}" alt="${escHtml(cfg.storeName)}" style="max-height:110px;border-radius:12px;margin:0 auto;">`;
   } else {
     const svgTl = document.getElementById("svgTagline");
     if (svgTl) svgTl.textContent = cfg.tagline;
@@ -1617,11 +1687,8 @@ function renderAllStorefront() {
   fLink.href = `https://wa.me/${waClean}`;
   fLink.textContent = waFmt;
 
-  const fMode = cfg.footerVaultMode || "tap";
   const fVaultPill = document.getElementById("footerVaultPill");
-  const baseLabel = cfg.vaultBtnLabel || "🔐 Owner Vault";
-  document.getElementById("footerVaultText").textContent = fMode === "hold" ? `${baseLabel} (Hold)` : baseLabel;
-  fVaultPill.classList.toggle("hidden", fMode === "off" || fMode === "copyright5");
+  if (fVaultPill) fVaultPill.classList.add("hidden");
 
   document.getElementById("bulkSlabUl").innerHTML = (cfg.bulkSlabs || []).map(s => `<li>• Buy <b>${s.min}+ Packs</b> of same item → <b>${s.pct}% OFF</b></li>`).join("");
   document.getElementById("billSlabUl").innerHTML = (cfg.billSlabs || []).map(s => `<li>• Mix Order <b>₹${Number(s.min).toLocaleString("en-IN")}+</b> → <b>${s.pct}% OFF</b></li>`).join("");
@@ -1636,29 +1703,35 @@ function renderAdsStrip() {
   const activeAds = (ads || []).filter(a => a.active !== false);
   const sec = document.getElementById("adsSection");
   sec.classList.toggle("hidden", !activeAds.length);
-  document.getElementById("adsStrip").innerHTML = activeAds.map(a => {
+  window._activeAdsCache = activeAds;
+  document.getElementById("adsStrip").innerHTML = activeAds.map((a, idx) => {
     const badgeCls = a.type === "event" ? "at-event" : a.type === "video" ? "at-video" : "at-photo";
     const badgeTxt = a.type === "event" ? "🔴 LIVE EVENT" : a.type === "video" ? "🎬 PROMO VIDEO" : "📸 OFFER BANNER";
-    const isMp4 = a.url && /\.(mp4|webm|ogg)(\?|$)/i.test(a.url);
-    const mediaHtml = a.url && isMp4
-      ? `<video src="${a.url}" muted playsinline loop autoplay></video><span class="play-ico">▶</span>`
-      : a.url
-      ? `<img src="${a.url}" alt="${a.title}" onerror="this.style.display='none'">`
+    const cleanUrl = safeUrl(a.url);
+    const isMp4 = cleanUrl && /\.(mp4|webm|ogg)(\?|$)/i.test(cleanUrl);
+    const mediaHtml = cleanUrl && isMp4
+      ? `<video src="${escHtml(cleanUrl)}" muted playsinline loop autoplay></video><span class="play-ico">▶</span>`
+      : cleanUrl
+      ? `<img src="${escHtml(cleanUrl)}" alt="${escHtml(a.title)}" onerror="this.style.display='none'">`
       : `<div style="font-size:34px;">${a.type === "event" ? "🎪" : a.type === "video" ? "🎬" : "🎁"}</div>`;
     return `
       <div class="ad-card">
-        <div class="ad-media" onclick="enquireAd('${a.title.replace(/'/g, "")}')">
+        <div class="ad-media" onclick="enquireAdByIdx(${idx})">
           ${mediaHtml}
           <span class="ad-tag ${badgeCls}">${badgeTxt}</span>
         </div>
         <div class="ad-info">
-          <div><h4>${a.title}</h4><p>${a.desc || ""}</p></div>
-          <button class="ad-btn" onclick="enquireAd('${a.title.replace(/'/g, "")}')">💬 Enquire on WhatsApp</button>
+          <div><h4>${escHtml(a.title)}</h4><p>${escHtml(a.desc || "")}</p></div>
+          <button class="ad-btn" onclick="enquireAdByIdx(${idx})">💬 Enquire on WhatsApp</button>
         </div>
       </div>`;
   }).join("");
 }
 
+function enquireAdByIdx(idx) {
+  const a = (window._activeAdsCache || [])[idx];
+  if (a) enquireAd(a.title || "");
+}
 function enquireAd(title) {
   const wa = String(cfg.whatsapp || "916026509939").replace(/\D/g, "");
   window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Hello ${cfg.storeName}, I want wholesale details about: ${title}`)}`, "_blank");
@@ -1698,40 +1771,47 @@ function buildProductCardHtml(p, isCompactShowcase) {
   const inCart = cart.find(c => c.key === key);
   const qty = inCart ? inCart.qty : 0;
 
+  const safePid = escHtml(p.id);
+  const hiLabel = p.hiName || HINDI_PRODUCT_NAMES[p.id] || "";
+  const firstImg = imgs.length ? safeUrl(imgs[0]) : "";
   let actionHtml = "";
   if (isUp) {
-    actionHtml = `<button class="btn-prebook" onclick="preBookOrNotify('${p.id}','${curVar.label}',true)">${t.preBookBtn}</button>`;
+    actionHtml = `<button class="btn-prebook" onclick="preBookOrNotify('${safePid}',${vIdx},true)">${t.preBookBtn}</button>`;
   } else if (isOut) {
-    actionHtml = `<button class="btn-out-wa" onclick="preBookOrNotify('${p.id}','${curVar.label}',false)">${t.outWaBtn}</button>`;
+    actionHtml = `<button class="btn-out-wa" onclick="preBookOrNotify('${safePid}',${vIdx},false)">${t.outWaBtn}</button>`;
   } else if (qty > 0) {
-    actionHtml = `<div class="stepper"><button class="sbtn" onclick="changeQty('${p.id}',${vIdx},-1)">−</button><span class="snum">${qty}</span><button class="sbtn" onclick="changeQty('${p.id}',${vIdx},1)">+</button></div>`;
+    actionHtml = `<div class="stepper"><button class="sbtn" onclick="changeQty('${safePid}',${vIdx},-1)">−</button><span class="snum">${qty}</span><button class="sbtn" onclick="changeQty('${safePid}',${vIdx},1)">+</button></div>`;
   } else {
-    actionHtml = `<button class="btn-add" onclick="changeQty('${p.id}',${vIdx},1)">${t.addBtn}</button>`;
+    actionHtml = `<button class="btn-add" onclick="changeQty('${safePid}',${vIdx},1)">${t.addBtn}</button>`;
   }
+
+  const namesHtml = lang === "hi"
+    ? `${hiLabel ? `<div class="p-hi-top">${escHtml(hiLabel)}</div>` : ""}<div class="p-en">${escHtml(p.enName)}</div><div class="p-as" style="font-size:11px;font-weight:700;color:var(--muted);">${escHtml(p.asName)}</div>`
+    : `<div class="p-as">${escHtml(p.asName)}</div>${hiLabel ? `<div class="p-hi">${escHtml(hiLabel)}</div>` : ""}<div class="p-en">${escHtml(p.enName)}</div>`;
 
   return `
     <article class="${isCompactShowcase ? "sc-card" : "pcard"}">
-      <div class="pmedia" onclick="openDetailModal('${p.id}')">
+      <div class="pmedia" onclick="openDetailModal('${safePid}')">
         <div class="p-ribbons">
           ${p.bestseller ? `<span class="rib rib-best">🔥 BEST SELLER</span>` : ""}
           ${isUp ? `<span class="rib rib-up">🚀 UPCOMING</span>` : ""}
         </div>
         <span class="st-pill ${stCls}">${stTxt}</span>
-        ${imgs.length ? `<img src="${imgs[0]}" alt="${p.enName}" loading="lazy"><span class="cam-tag">📷 ${imgs.length}</span>` : `<div class="p-fallback"><div style="font-size:32px;">${p.emoji || "📦"}</div></div>`}
+        ${firstImg ? `<img src="${escHtml(firstImg)}" alt="${escHtml(p.enName)}" loading="lazy"><span class="cam-tag">📷 ${imgs.length}</span>` : `<div class="p-fallback"><div style="font-size:32px;">${escHtml(p.emoji || "📦")}</div></div>`}
       </div>
       <div class="pbody">
         <div>
-          <div class="p-as">${p.asName}</div>
-          <div class="p-en">${p.enName}</div>
-          ${p.details && !isCompactShowcase ? `<div class="p-det">${p.details}</div>` : ""}
-          ${isUp && p.upcomingNote ? `<div class="p-upnote">⏳ ${p.upcomingNote}</div>` : ""}
-          ${!isCompactShowcase ? `<div class="p-hint">Tap photo for 4-angle gallery</div>` : ""}
+          ${namesHtml}
+          ${!isCompactShowcase ? `<span class="p-subcat">${escHtml(getSubcategoryLabel(p))}</span>` : ""}
+          ${p.details ? `<div class="p-tagline">💬 ${escHtml(p.details)}</div>` : ""}
+          ${isUp && p.upcomingNote ? `<div class="p-upnote">⏳ ${escHtml(p.upcomingNote)}</div>` : ""}
+          ${!isCompactShowcase ? `<div class="p-hint">${t.tapHint || "Tap photo for 4-angle gallery"}</div>` : ""}
         </div>
         <div>
           <div class="var-row">
-            ${vars.map((v, i) => `<button class="vpill ${i === vIdx ? "active" : ""}" onclick="selectVariant('${p.id}',${i})">${v.label}</button>`).join("")}
+            ${vars.map((v, i) => `<button class="vpill ${i === vIdx ? "active" : ""}" onclick="selectVariant('${safePid}',${i})">${escHtml(v.label)}</button>`).join("")}
           </div>
-          ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="font-size:10px;color:var(--muted);font-weight:800;margin:2px 0 4px;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} packets/carton • Carton ₹${m.cartonPrice.toFixed(2)}` : ""}${m.cartonPacks > 0 && m.piecesPerPack > 0 ? " • " : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} pcs/packet • ₹${m.perPiece.toFixed(2)}/piece` : ""}</div>` : ""; })()}
+          ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="font-size:10px;color:var(--muted);font-weight:800;margin:2px 0 4px;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} ${lang === "hi" ? "पैकेट/कार्टन • कार्टन" : "packets/carton • Carton"} ₹${m.cartonPrice.toFixed(2)}` : ""}${m.cartonPacks > 0 && m.piecesPerPack > 0 ? " • " : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} ${lang === "hi" ? "पीस/पैकेट" : "pcs/packet"} • ₹${m.perPiece.toFixed(2)}/${lang === "hi" ? "पीस" : "piece"}` : ""}</div>` : ""; })()}
           <div class="price-row" style="margin:4px 0 6px;">
             <span class="p-price">₹${price.toLocaleString("en-IN")}</span>
             <span class="p-mrp">₹${mrp.toLocaleString("en-IN")}</span>
@@ -1752,6 +1832,41 @@ function renderShowcases() {
   document.getElementById("upcomingTrack").innerHTML = upItems.map(p => buildProductCardHtml(p, true)).join("");
 }
 
+const SUBCATEGORY_META = {
+  snacks: { label: "Namkeen & Snacks", hiLabel: "नमकीन और स्नैक्स", icon: "🥨", group: "mfg" },
+  chips: { label: "Chips & Crisps", hiLabel: "चिप्स और क्रिस्प्स", icon: "🍟", group: "mfg" },
+  sweets: { label: "Sweets & Traditional Mithai", hiLabel: "मिठाइयाँ और पारंपरिक मिठाई", icon: "🍬", group: "mfg" },
+  spices: { label: "Powders & Masalas", hiLabel: "पाउडर और पिसे मसाले", icon: "🌶️", group: "mfg" },
+  traditional: { label: "Pickle, Papad & Traditional", hiLabel: "अचार, पापड़ और पारंपरिक", icon: "🥭", group: "mfg" },
+  bakery: { label: "Cookies & Bakery", hiLabel: "कुकीज़ और बेकरी", icon: "🍪", group: "mfg" },
+  noodles: { label: "Pasta & Noodles", hiLabel: "पास्ता और नूडल्स", icon: "🍜", group: "mfg" },
+  flour: { label: "Flour & Atta", hiLabel: "आटा और मैदा", icon: "🌾", group: "rep" },
+  wholeSpices: { label: "Whole Spices & Seeds", hiLabel: "साबुत मसाले और बीज", icon: "🌿", group: "rep" },
+  pulses: { label: "Pulses & Legumes", hiLabel: "दालें और चने", icon: "🫘", group: "rep" },
+  grains: { label: "Rice & Flattened Rice", hiLabel: "पोहा और मुरमुरा", icon: "🍚", group: "rep" },
+  dryfruits: { label: "Dry Fruits & Nuts", hiLabel: "सूखे मेवे (ड्राई फ्रूट्स)", icon: "🥜", group: "rep" },
+  grocery: { label: "Tea, Sugar & Grocery", hiLabel: "चाय, चीनी और किराना", icon: "🛒", group: "rep" },
+  fryums: { label: "Fryums & Frying Snacks", hiLabel: "फ्रायम्स और तलने वाले स्नैक्स", icon: "🍥", group: "rep" }
+};
+const PRODUCT_SUBCATEGORY = {
+  m1:"snacks",m11:"snacks",m3:"snacks",m7:"snacks",m14:"snacks",m16:"snacks",m17:"snacks",m24:"snacks",m25:"snacks",m30:"snacks",m31:"snacks",m32:"snacks",
+  m4:"chips",m5:"chips",m35:"chips",
+  m8:"sweets",m9:"sweets",m26:"sweets",m34:"sweets",m36:"sweets",
+  m6:"spices",m10:"spices",m13:"spices",m19:"spices",m20:"spices",m21:"spices",m27:"spices",
+  m2:"traditional",m12:"traditional",m15:"traditional",m18:"traditional",m33:"traditional",
+  m28:"bakery",m29:"bakery",
+  m22:"noodles",m23:"noodles",
+  r1:"flour",r2:"flour",
+  r4:"wholeSpices",r5:"wholeSpices",r6:"wholeSpices",r7:"wholeSpices",r8:"wholeSpices",r9:"wholeSpices",r10:"wholeSpices",r16:"wholeSpices",r17:"wholeSpices",r18:"wholeSpices",r19:"wholeSpices",r20:"wholeSpices",r21:"wholeSpices",r24:"wholeSpices",
+  r12:"pulses",r13:"pulses",r14:"pulses",r22:"pulses",r23:"pulses",r25:"pulses",r26:"pulses",r31:"pulses",
+  r11:"grains",r28:"grains",
+  r27:"dryfruits",r29:"dryfruits",
+  r3:"grocery",r15:"grocery",
+  r30:"fryums"
+};
+function getSubcategoryKey(p) { return PRODUCT_SUBCATEGORY[p.id] || (p.cat === "mfg" ? "snacks" : "grocery"); }
+function getSubcategoryLabel(p) { const m = SUBCATEGORY_META[getSubcategoryKey(p)]; return `${m.icon} ${lang === "hi" && m.hiLabel ? m.hiLabel : m.label}`; }
+function setMainCategoryFilter(id) { catFilter = id; subCatFilter = "all"; renderCatalog(); }
 function renderCatalog() {
   const t = I18N[lang] || I18N.en;
   const bestCnt = products.filter(p => p.bestseller).length;
@@ -1765,10 +1880,17 @@ function renderCatalog() {
     { id: "upcoming", lbl: `${t.upcoming} (${upCnt})` },
     { id: "mfg", lbl: `${t.mfg} (${mfgCnt})` },
     { id: "rep", lbl: `${t.rep} (${repCnt})` }
-  ].map(c => `<button class="chip ${catFilter === c.id ? "active" : ""}" onclick="catFilter='${c.id}';renderCatalog()">${c.lbl}</button>`).join("");
+  ].map(c => `<button class="chip ${catFilter === c.id ? "active" : ""}" onclick="setMainCategoryFilter('${c.id}')">${c.lbl}</button>`).join("");
+
+  const availableSubcats = Object.entries(SUBCATEGORY_META).filter(([key, meta]) => catFilter === "mfg" || catFilter === "rep" ? meta.group === catFilter : true);
+  const subRow = document.getElementById("subCatChipsRow");
+  subRow.innerHTML = `<button class="chip ${subCatFilter === "all" ? "active" : ""}" onclick="subCatFilter='all';renderCatalog()">${t.allSubcats || "All Subcategories"}</button>` + availableSubcats.map(([key, meta]) => {
+    const count = products.filter(p => getSubcategoryKey(p) === key && (catFilter === "mfg" || catFilter === "rep" ? p.cat === catFilter : true)).length;
+    return `<button class="chip ${subCatFilter === key ? "active" : ""}" onclick="subCatFilter='${key}';renderCatalog()">${meta.icon} ${lang === "hi" && meta.hiLabel ? meta.hiLabel : meta.label} (${count})</button>`;
+  }).join("");
 
   document.getElementById("stockChipsRow").innerHTML = [
-    { id: "all", lbl: "All Status" },
+    { id: "all", lbl: t.allStatus || "All Status" },
     { id: "in", lbl: t.inStock },
     { id: "low", lbl: t.lowStock },
     { id: "out", lbl: t.outStock }
@@ -1780,8 +1902,9 @@ function renderCatalog() {
     if (catFilter === "upcoming" && !p.upcoming) return false;
     if (catFilter === "mfg" && p.cat !== "mfg") return false;
     if (catFilter === "rep" && p.cat !== "rep") return false;
+    if (subCatFilter !== "all" && getSubcategoryKey(p) !== subCatFilter) return false;
     if (stockFilter !== "all" && p.status !== stockFilter) return false;
-    if (q && !(p.enName.toLowerCase().includes(q) || p.asName.toLowerCase().includes(q) || (p.details || "").toLowerCase().includes(q))) return false;
+    if (q && !(p.enName.toLowerCase().includes(q) || (p.hiName || HINDI_PRODUCT_NAMES[p.id] || "").toLowerCase().includes(q) || p.asName.toLowerCase().includes(q) || (p.details || "").toLowerCase().includes(q) || getSubcategoryLabel(p).toLowerCase().includes(q) || (SUBCATEGORY_META[getSubcategoryKey(p)]?.label || "").toLowerCase().includes(q))) return false;
     return true;
   });
 
@@ -1796,13 +1919,17 @@ function selectVariant(prodId, idx) {
   renderCatalog();
 }
 
-function preBookOrNotify(prodId, sizeLbl, isUpcoming) {
+function preBookOrNotify(prodId, sizeOrIdx, isUpcoming) {
   const p = products.find(x => x.id === prodId);
   if (!p) return;
+  const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ label: p.unit || "Pack", price: p.price }];
+  const sizeLbl = typeof sizeOrIdx === "number" ? ((vars[sizeOrIdx] || vars[0]).label || p.unit || "Pack") : String(sizeOrIdx || "");
+  const hiLabel = p.hiName || HINDI_PRODUCT_NAMES[p.id] || "";
+  const fullName = `${p.enName}${hiLabel ? " / " + hiLabel : ""} (${p.asName})`;
   const wa = String(cfg.whatsapp || "916026509939").replace(/\D/g, "");
   const msg = isUpcoming
-    ? `Hello ${cfg.storeName}, I want to Pre-Book / get launch alert for UPCOMING item:\n• ${p.enName} (${p.asName}) — Pack: ${sizeLbl}\nPlease notify me as soon as it is ready for wholesale order!`
-    : `Hello ${cfg.storeName}, please notify me on WhatsApp when this item is back in stock:\n• ${p.enName} (${p.asName}) — Pack: ${sizeLbl}`;
+    ? `Hello ${cfg.storeName}, I want to Pre-Book / get launch alert for UPCOMING item:\n• ${fullName} — Pack: ${sizeLbl}\nPlease notify me as soon as it is ready for wholesale order!`
+    : `Hello ${cfg.storeName}, please notify me on WhatsApp when this item is back in stock:\n• ${fullName} — Pack: ${sizeLbl}`;
   window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
@@ -1817,31 +1944,40 @@ function openDetailModal(prodId) {
   const isUp = !!p.upcoming;
   const isOut = !isUp && (p.status === "out" || curVar.stock === "out");
 
-  document.getElementById("detTitle").textContent = `${p.enName} (${p.asName})`;
+  const hiLabel = p.hiName || HINDI_PRODUCT_NAMES[p.id] || "";
+  const safePid = escHtml(p.id);
+  const safeImgs = imgs.map(safeUrl).filter(Boolean);
+  const safeVid = safeUrl(p.videoUrl);
+  document.getElementById("detTitle").textContent = `${p.enName}${hiLabel ? " • " + hiLabel : ""} (${p.asName})`;
   document.getElementById("detBody").innerHTML = `
     <div style="text-align:center;background:var(--cream);border:1.5px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;">
-      ${imgs.length
-        ? `<img id="lbMainImg" src="${imgs[0]}" style="max-height:220px;border-radius:10px;margin:0 auto;display:block;">`
-        : `<div style="font-size:64px;padding:24px 0;">${p.emoji || "📦"}</div>`}
-      ${imgs.length > 1 ? `<div style="display:flex;gap:6px;justify-content:center;margin-top:8px;">${imgs.map(src => `<img src="${src}" onclick="document.getElementById('lbMainImg').src=this.src" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--gold-bright);cursor:pointer;">`).join("")}</div>` : ""}
-      ${p.videoUrl ? `<div style="margin-top:9px;"><a href="${p.videoUrl}" target="_blank" rel="noopener" class="btn-soft">▶ Watch Product Video</a></div>` : ""}
+      ${safeImgs.length
+        ? `<img id="lbMainImg" src="${escHtml(safeImgs[0])}" style="max-height:220px;border-radius:10px;margin:0 auto;display:block;">`
+        : `<div style="font-size:64px;padding:24px 0;">${escHtml(p.emoji || "📦")}</div>`}
+      ${safeImgs.length > 1 ? `<div style="display:flex;gap:6px;justify-content:center;margin-top:8px;">${safeImgs.map(src => `<img src="${escHtml(src)}" onclick="document.getElementById('lbMainImg').src=this.src" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--gold-bright);cursor:pointer;">`).join("")}</div>` : ""}
+      ${safeVid ? `<div style="margin-top:9px;"><a href="${escHtml(safeVid)}" target="_blank" rel="noopener" class="btn-soft">▶ Watch Product Video</a></div>` : ""}
+    </div>
+    <div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12px;line-height:1.55;">
+      <div><b>English:</b> ${escHtml(p.enName)}</div>
+      ${hiLabel ? `<div><b>हिन्दी:</b> ${escHtml(hiLabel)}</div>` : ""}
+      <div><b>অসমীয়া:</b> ${escHtml(p.asName)}</div>
     </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
       ${p.bestseller ? `<span class="rib rib-best">🔥 BEST SELLER</span>` : ""}
       ${isUp ? `<span class="rib rib-up">🚀 UPCOMING</span>` : ""}
-      <span class="p-gst-tag">HSN ${p.hsn || "—"} • ${t.incGst} ${p.gst}%</span>
+      <span class="p-gst-tag">HSN ${escHtml(p.hsn || "—")} • ${t.incGst} ${Number(p.gst) || 0}%</span>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${p.details || ""}</p>
-    ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px;margin:7px 0;font-size:11px;font-weight:800;line-height:1.7;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} packets per carton • Carton price: ₹${m.cartonPrice.toFixed(2)}<br>` : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} pieces per packet • Price per piece: ₹${m.perPiece.toFixed(2)}` : ""}</div>` : ""; })()}
-    <div style="font-size:11px;font-weight:800;margin-bottom:4px;">Available Wholesale Pack Sizes:</div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${escHtml(p.details || "")}</p>
+    ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px;margin:7px 0;font-size:11px;font-weight:800;line-height:1.7;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} ${lang === "hi" ? "पैकेट प्रति कार्टन • कार्टन रेट" : "packets per carton • Carton price"}: ₹${m.cartonPrice.toFixed(2)}<br>` : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} ${lang === "hi" ? "पीस प्रति पैकेट • प्रति पीस रेट" : "pieces per packet • Price per piece"}: ₹${m.perPiece.toFixed(2)}` : ""}</div>` : ""; })()}
+    <div style="font-size:11px;font-weight:800;margin-bottom:4px;">${t.packSizesLbl || "Available Wholesale Pack Sizes:"}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
-      ${vars.map((v, i) => `<div onclick="selectVariant('${p.id}',${i});openDetailModal('${p.id}')" style="padding:7px;border-radius:9px;border:1.5px solid ${i === vIdx ? "var(--maroon)" : "var(--border)"};background:${i === vIdx ? "var(--gold-pale)" : "#fff"};text-align:center;cursor:pointer;"><b>${v.label}</b><br><span style="color:var(--maroon);font-weight:900;">₹${v.price}</span></div>`).join("")}
+      ${vars.map((v, i) => `<div onclick="selectVariant('${safePid}',${i});openDetailModal('${safePid}')" style="padding:7px;border-radius:9px;border:1.5px solid ${i === vIdx ? "var(--maroon)" : "var(--border)"};background:${i === vIdx ? "var(--gold-pale)" : "#fff"};text-align:center;cursor:pointer;"><b>${escHtml(v.label)}</b><br><span style="color:var(--maroon);font-weight:900;">₹${Number(v.price) || 0}</span></div>`).join("")}
     </div>
     ${isUp
-      ? `<button class="btn-block btn-bos" onclick="preBookOrNotify('${p.id}','${curVar.label}',true)">${t.preBookBtn}</button>`
+      ? `<button class="btn-block btn-bos" onclick="preBookOrNotify('${safePid}',${vIdx},true)">${t.preBookBtn}</button>`
       : isOut
-      ? `<button class="btn-block btn-wa" onclick="preBookOrNotify('${p.id}','${curVar.label}',false)">${t.outWaBtn}</button>`
-      : `<button class="btn-block btn-bos" onclick="changeQty('${p.id}',${vIdx},1);closeModal('detailModal');showToast('Added ${p.enName} (${curVar.label})')">+ Add ${curVar.label} to Wholesale Cart (₹${curVar.price})</button>`}
+      ? `<button class="btn-block btn-wa" onclick="preBookOrNotify('${safePid}',${vIdx},false)">${t.outWaBtn}</button>`
+      : `<button class="btn-block btn-bos" onclick="changeQty('${safePid}',${vIdx},1);closeModal('detailModal');showToast('Added to cart')">+ Add ${escHtml(curVar.label)} to Wholesale Cart (₹${Number(curVar.price) || 0})</button>`}
   `;
   document.getElementById("detailModal").classList.remove("hidden");
 }
@@ -1879,7 +2015,7 @@ function changeQty(prodId, vIdx, delta) {
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
   } else if (delta > 0) {
     cart.push({
-      key, id: p.id, enName: p.enName, asName: p.asName, size: v.label,
+      key, id: p.id, enName: p.enName, hiName: p.hiName || HINDI_PRODUCT_NAMES[p.id] || "", asName: p.asName, size: v.label,
       price: Number(v.price || p.price), gst: Number(p.gst || 0), hsn: p.hsn || "", qty: 1, note: ""
     });
   }
@@ -1982,9 +2118,9 @@ function renderCartModal() {
   wrap.innerHTML = cart.map((c, i) => `
     <div class="c-item">
       <div style="flex:1;min-width:0;">
-        <div style="font-size:12px;font-weight:900;color:var(--maroon-dark);">${c.enName} (${c.size})</div>
-        <div style="font-size:10.5px;color:var(--muted);">${c.asName} • ₹${c.price} × ${c.qty} = ₹${(c.price * c.qty).toLocaleString("en-IN")}</div>
-        <input type="text" value="${c.note || ""}" placeholder="Pack note (optional)..." oninput="cart[${i}].note=this.value" style="margin-top:4px;width:100%;padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:10.5px;">
+        <div style="font-size:12px;font-weight:900;color:var(--maroon-dark);">${escHtml(c.enName)} (${escHtml(c.size)})</div>
+        <div style="font-size:10.5px;color:var(--muted);">${c.hiName ? escHtml(c.hiName) + " • " : ""}${escHtml(c.asName)} • ₹${Number(c.price) || 0} × ${c.qty} = ₹${(c.price * c.qty).toLocaleString("en-IN")}</div>
+        <input type="text" value="${escHtml(c.note || "")}" placeholder="Pack note (optional)..." oninput="cart[${i}].note=this.value" style="margin-top:4px;width:100%;padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:10.5px;">
       </div>
       <div class="stepper" style="width:84px;align-self:center;">
         <button class="sbtn" onclick="changeQty('${c.id}',${Math.max(0,(products.find(x=>x.id===c.id)?.variants||[]).findIndex(v=>v.label===c.size))},-1)">−</button>
@@ -2013,11 +2149,34 @@ function renderCartModal() {
     : `<div class="min-warn">⚠️ Minimum Order: ₹${Number(cfg.minAmt).toLocaleString("en-IN")} &amp; ${cfg.minPacks}+ Packs required</div>`;
 }
 
+function getDisplayInvoiceRef() {
+  if (isOwnerAuthenticated()) return formatInvoiceId(cfg.nextInvoiceNum);
+  if (!currentDraftBillRef) {
+    const now = new Date();
+    const dPart = String(now.getDate()).padStart(2, "0") + String(now.getMonth() + 1).padStart(2, "0");
+    const pref = cfg.invoicePrefix || "S-";
+    const rnd = String(Math.floor(1000 + Math.random() * 9000));
+    currentDraftBillRef = `${pref}${dPart}-${rnd}`;
+  }
+  return currentDraftBillRef;
+}
+
 function advanceInvoiceSequence() {
-  const curId = formatInvoiceId(cfg.nextInvoiceNum);
-  cfg.nextInvoiceNum = (Number(cfg.nextInvoiceNum) || 1) + 1;
-  saveAndBroadcast(true);
-  return curId;
+  if (isOwnerAuthenticated()) {
+    const curId = formatInvoiceId(cfg.nextInvoiceNum);
+    cfg.nextInvoiceNum = (Number(cfg.nextInvoiceNum) || 1) + 1;
+    saveAndBroadcast(true);
+    return curId;
+  }
+  // Customer checkout: never attempt Firestore write to Owner-only catalog doc
+  const ref = getDisplayInvoiceRef();
+  let localSeq = 1;
+  try {
+    localSeq = (Number(localStorage.getItem(CUST_BILL_SEQ_KEY)) || 0) + 1;
+    localStorage.setItem(CUST_BILL_SEQ_KEY, String(localSeq));
+  } catch (_) {}
+  currentDraftBillRef = "";
+  return `${ref}-${String(localSeq).padStart(2, "0")}`;
 }
 
 function drawMiniQrSvg(text) {
@@ -2038,7 +2197,7 @@ function openBillOfSupply() {
   if (!cart.length) { showToast("⚠️ Cart is empty"); return; }
   saveBuyerProfile();
   const t = calcCartTotals();
-  const invNo = formatInvoiceId(cfg.nextInvoiceNum);
+  const invNo = getDisplayInvoiceRef();
   const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
   const shop = document.getElementById("custShop").value.trim() || "Wholesale Customer";
   const phone = document.getElementById("custPhone").value.trim() || "—";
@@ -2051,25 +2210,25 @@ function openBillOfSupply() {
     <div class="bos-doc" id="bosPrintable">
       <div class="bos-hdr">
         <div>
-          <div style="font-size:14px;font-weight:900;color:#6b0f1a;">${cfg.storeName}</div>
-          <div>${cfg.address}</div>
-          <div>WhatsApp: +${cfg.whatsapp} • ${cfg.deliveryNotice}</div>
-          ${withGst ? `<div><b>Seller GSTIN:</b> ${cfg.sellerGstin}</div>` : ""}
+          <div style="font-size:14px;font-weight:900;color:#6b0f1a;">${escHtml(cfg.storeName)}</div>
+          <div>${escHtml(cfg.address)}</div>
+          <div>WhatsApp: +${escHtml(cfg.whatsapp)} • ${escHtml(cfg.deliveryNotice)}</div>
+          ${withGst ? `<div><b>Seller GSTIN:</b> ${escHtml(cfg.sellerGstin)}</div>` : ""}
         </div>
         <div style="text-align:right;">
           <div style="font-weight:900;background:#0f172a;color:#fff;padding:2px 7px;border-radius:4px;display:inline-block;">${withGst ? "TAX INVOICE / BILL OF SUPPLY" : "BILL OF SUPPLY"}</div>
-          <div style="margin-top:4px;"><b>Bill No:</b> ${invNo}</div>
-          <div><b>Date:</b> ${dateStr}</div>
+          <div style="margin-top:4px;"><b>Bill No:</b> ${escHtml(invNo)}</div>
+          <div><b>Date:</b> ${escHtml(dateStr)}</div>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;background:#f8fafc;padding:6px 8px;border:1px solid #cbd5e1;border-radius:4px;margin-bottom:6px;">
-        <div><b>Billed To:</b> ${shop} (${phone})<br><span>${addr}</span>${withGst && buyerGstin ? `<br><b>Buyer GSTIN:</b> ${buyerGstin}` : ""}</div>
-        <div style="align-self:center;"><span class="pay-stamp ${payMode.includes("Credit") ? "credit" : ""}">${payMode}</span></div>
+        <div><b>Billed To:</b> ${escHtml(shop)} (${escHtml(phone)})<br><span>${escHtml(addr)}</span>${withGst && buyerGstin ? `<br><b>Buyer GSTIN:</b> ${escHtml(buyerGstin)}` : ""}</div>
+        <div style="align-self:center;"><span class="pay-stamp ${payMode.includes("Credit") ? "credit" : ""}">${escHtml(payMode)}</span></div>
       </div>
       <table class="bos-table">
         <thead><tr><th>#</th><th>Item &amp; Pack</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Total</th></tr></thead>
         <tbody>
-          ${t.lines.map((l, idx) => `<tr><td>${idx + 1}</td><td><b>${l.enName}</b> (${l.size})${l.note ? `<br><i>Note: ${l.note}</i>` : ""}</td><td class="num">${l.qty}</td><td class="num">₹${l.price}</td><td class="num">₹${l.finalLine.toFixed(2)}</td></tr>`).join("")}
+          ${t.lines.map((l, idx) => `<tr><td>${idx + 1}</td><td><b>${escHtml(l.enName)}</b> (${escHtml(l.size)})${l.note ? `<br><i>Note: ${escHtml(l.note)}</i>` : ""}</td><td class="num">${l.qty}</td><td class="num">₹${Number(l.price) || 0}</td><td class="num">₹${l.finalLine.toFixed(2)}</td></tr>`).join("")}
         </tbody>
       </table>
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;">
@@ -2137,7 +2296,7 @@ function downloadBillPng() {
   a.href = c.toDataURL("image/png");
   a.download = `${invNo}_${shop.replace(/\s+/g, "_")}.png`;
   a.click();
-  showToast(`📥 Downloaded ${invNo} PNG! Next bill: ${formatInvoiceId(cfg.nextInvoiceNum)}`);
+  showToast(isOwnerAuthenticated() ? `📥 Downloaded ${invNo} PNG! Next bill: ${formatInvoiceId(cfg.nextInvoiceNum)}` : `📥 Downloaded Bill Ref: ${invNo} PNG!`);
 }
 
 function sendWhatsAppOrder() {
@@ -2169,25 +2328,61 @@ function sendWhatsAppOrder() {
   window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-/* ==================== SAFE LIVE AI WHOLESALE ASSISTANT ==================== */
-const CHAT_SESSION_ID = localStorage.getItem("sazok_chat_sid") || (() => {
-  const sid = "chat_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
-  localStorage.setItem("sazok_chat_sid", sid);
-  return sid;
+/* ==================== SAFE LIVE AI WHOLESALE ASSISTANT (PRIVATE PER-USER CHAT) ==================== */
+let chatMessages = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MY_CHAT_KEY) || "null");
+    if (Array.isArray(saved) && saved.length) return saved.slice(-100);
+  } catch (_) {}
+  return [{ sender: "bot", text: "Namaste! 🙏 Welcome to SAZOK FOODS & SPICES Wholesale Assistant. Ask me about product rates, Best Sellers, Upcoming items, Same-Rate GST billing, or delivery!" }];
 })();
 
-let chatMessages = [
-  { sender: "bot", text: "Namaste! 🙏 Welcome to SAZOK FOODS & SPICES Wholesale Assistant. Ask me about product rates, Best Sellers, Upcoming items, Same-Rate GST billing, or delivery!" }
-];
+function saveMyLocalChat() {
+  try { localStorage.setItem(MY_CHAT_KEY, JSON.stringify(chatMessages.slice(-100))); } catch (_) {}
+}
+
+function subscribeVisitorChat(uid) {
+  if (!fbDb || !uid || activeVisitorChatUid === uid) return;
+  if (visitorChatUnsub) { try { visitorChatUnsub(); } catch (_) {} visitorChatUnsub = null; }
+  activeVisitorChatUid = uid;
+  try {
+    visitorChatUnsub = fbDb.collection("sazok_chats").doc(uid).onSnapshot(doc => {
+      if (doc.exists && Array.isArray(doc.data().messages)) {
+        chatMessages = doc.data().messages.slice(-100);
+        saveMyLocalChat();
+        if (!document.getElementById("aiModal").classList.contains("hidden")) renderChatFeed();
+      }
+    }, () => {});
+  } catch (_) {}
+}
+
+async function ensureVisitorChatAuth() {
+  if (!fbAuth) return null;
+  if (fbAuth.currentUser) {
+    if (!isOwnerUser(fbAuth.currentUser)) subscribeVisitorChat(fbAuth.currentUser.uid);
+    return fbAuth.currentUser.uid;
+  }
+  try {
+    const cred = await fbAuth.signInAnonymously();
+    if (cred && cred.user) {
+      subscribeVisitorChat(cred.user.uid);
+      return cred.user.uid;
+    }
+  } catch (err) {
+    console.warn("Anonymous chat auth unavailable:", err && err.code ? err.code : err);
+  }
+  return null;
+}
 
 function openAiChat() {
   renderChatFeed();
   document.getElementById("aiModal").classList.remove("hidden");
+  ensureVisitorChatAuth();
 }
 
 function renderChatFeed() {
   const feed = document.getElementById("chatFeed");
-  feed.innerHTML = chatMessages.map(m => `<div class="bubble ${m.sender === "user" ? "b-user" : m.sender === "owner" ? "b-owner" : "b-bot"}">${m.sender === "owner" ? "🛡️ Owner Reply:\n" : ""}${m.text}</div>`).join("");
+  feed.innerHTML = chatMessages.map(m => `<div class="bubble ${m.sender === "user" ? "b-user" : m.sender === "owner" ? "b-owner" : "b-bot"}">${m.sender === "owner" ? "🛡️ Owner Reply:\n" : ""}${escHtml(m.text)}</div>`).join("");
   feed.scrollTop = feed.scrollHeight;
 }
 
@@ -2205,54 +2400,59 @@ function generateSafeAiReply(q) {
     return `✅ Same-Rate GST Inclusive Billing: Whether you choose 'Without GST Bill' or 'With GST Bill', your final price stays 100% identical (₹0 extra tax). Seller GSTIN: ${cfg.sellerGstin}.`;
   }
   if (low.includes("upcoming") || low.includes("new")) {
-    const up = products.filter(p => p.upcoming).map(p => `• ${p.enName} (${p.asName}) — ₹${p.price}`).join("\n");
+    const up = products.filter(p => p.upcoming).map(p => `• ${p.enName}${p.hiName ? " / " + p.hiName : ""} (${p.asName}) — ₹${p.price}`).join("\n");
     return `🚀 Upcoming Launch Items (Pre-Book available):\n${up || "New items launching soon!"}`;
   }
   if (low.includes("best") || low.includes("popular")) {
-    const bs = products.filter(p => p.bestseller).slice(0, 6).map(p => `• ${p.enName} — ₹${p.price}/${p.unit}`).join("\n");
+    const bs = products.filter(p => p.bestseller).slice(0, 6).map(p => `• ${p.enName}${p.hiName ? " / " + p.hiName : ""} — ₹${p.price}/${p.unit}`).join("\n");
     return `🔥 Top Fast-Moving Best Sellers:\n${bs}`;
   }
   if (low.includes("min") || low.includes("delivery") || low.includes("order")) {
     return `📦 Minimum Wholesale Order: ₹${cfg.minAmt} & ${cfg.minPacks}+ Packs.\n🚚 ${cfg.deliveryNotice}.\n💬 Direct WhatsApp Order: +${cfg.whatsapp}`;
   }
-  const hit = products.find(p => low.includes(p.enName.toLowerCase()) || low.includes(p.asName.toLowerCase()));
+  const hit = products.find(p => low.includes(p.enName.toLowerCase()) || low.includes((p.hiName || HINDI_PRODUCT_NAMES[p.id] || "").toLowerCase()) || low.includes(p.asName.toLowerCase()));
   if (hit) {
+    const hiLabel = hit.hiName || HINDI_PRODUCT_NAMES[hit.id] || "";
     const vars = (hit.variants || []).map(v => `${v.label}: ₹${v.price}`).join(" | ");
-    return `📦 *${hit.enName}* (${hit.asName})\nStatus: ${hit.upcoming ? "Upcoming" : hit.status === "out" ? "Out of Stock (Tap WhatsApp Notify)" : "In Stock"}\nPack Rates: ${vars}\nGST ${hit.gst}% Included (Same Rate).`;
+    return `📦 *${hit.enName}*${hiLabel ? " • " + hiLabel : ""} (${hit.asName})\nStatus: ${hit.upcoming ? "Upcoming" : hit.status === "out" ? "Out of Stock (Tap WhatsApp Notify)" : "In Stock"}\nPack Rates: ${vars}\nGST ${hit.gst}% Included (Same Rate).`;
   }
-  return `We supply 67 wholesale Manufacturing & Repacking items across Tinsukia & nearest areas. Tap any item for pack rates, or ask about GST, Minimum Order (₹${cfg.minAmt}), or Best Sellers!`;
+  return `We supply ${products.length} wholesale Manufacturing & Repacking items across Tinsukia & nearest areas. Tap any item for pack rates, or ask about GST, Minimum Order (₹${cfg.minAmt}), or Best Sellers!`;
 }
 
 async function sendAiMsg() {
   const inp = document.getElementById("aiInput");
-  const txt = (inp.value || "").trim();
+  const txt = (inp.value || "").trim().slice(0, 1500);
   if (!txt) return;
   inp.value = "";
   chatMessages.push({ sender: "user", text: txt, ts: Date.now() });
   const reply = generateSafeAiReply(txt);
   chatMessages.push({ sender: "bot", text: reply, ts: Date.now() });
+  chatMessages = chatMessages.slice(-100);
+  saveMyLocalChat();
   renderChatFeed();
 
+  if (!fbDb || !fbAuth) return;
+  const uid = await ensureVisitorChatAuth();
+  if (!uid) return;
+  if (isOwnerAuthenticated()) return;
+
   const threadObj = {
-    sessionId: CHAT_SESSION_ID,
-    shopName: (document.getElementById("custShop")?.value || "").trim() || "Store Visitor",
-    phoneNo: (document.getElementById("custPhone")?.value || "").trim() || "",
-    messages: chatMessages,
+    sessionId: uid,
+    visitorUid: uid,
+    shopName: String((document.getElementById("custShop")?.value || "").trim() || "Store Visitor").slice(0, 100),
+    phoneNo: String((document.getElementById("custPhone")?.value || "").trim() || "").slice(0, 20),
+    messages: chatMessages.map(m => ({
+      sender: (m.sender === "user" || m.sender === "bot" || m.sender === "owner") ? m.sender : "user",
+      text: String(m.text || "").slice(0, 2000),
+      ts: Number(m.ts) || Date.now()
+    })),
     updatedAt: Date.now()
   };
 
   try {
-    const deletedIds = JSON.parse(localStorage.getItem(DELETED_CHATS_KEY) || "[]").filter(id => id !== CHAT_SESSION_ID);
-    localStorage.setItem(DELETED_CHATS_KEY, JSON.stringify(deletedIds));
-
-    const all = JSON.parse(localStorage.getItem("sazok_all_chats_v1") || "[]");
-    const idx = all.findIndex(x => x.sessionId === CHAT_SESSION_ID);
-    if (idx >= 0) all[idx] = threadObj; else all.unshift(threadObj);
-    localStorage.setItem("sazok_all_chats_v1", JSON.stringify(all.slice(0, 30)));
-  } catch (_) {}
-
-  if (fbDb) {
-    try { await fbDb.collection("sazok_chats").doc(CHAT_SESSION_ID).set(threadObj, { merge: true }); } catch (_) {}
+    await fbDb.collection("sazok_chats").doc(uid).set(threadObj, { merge: true });
+  } catch (err) {
+    console.warn("Chat sync skipped:", err && err.code ? err.code : err);
   }
 }
 
@@ -2278,7 +2478,9 @@ function setupVaultTriggers() {
       clearInterval(logoHoldAnim);
       clearTimeout(logoHoldTimer);
       logoHoldAnim = setInterval(() => {
-        const pct = Math.min(1, (Date.now() - t0) / dur);
+        const elapsed = Date.now() - t0;
+        if (elapsed < 350) { circle.style.strokeDashoffset = "138"; return; }
+        const pct = Math.min(1, (elapsed - 350) / Math.max(100, dur - 350));
         circle.style.strokeDashoffset = String(138 * (1 - pct));
       }, 25);
       logoHoldTimer = setTimeout(() => {
@@ -2382,9 +2584,9 @@ function handleCopyrightTap() {
 
 function checkHashMatchesVault() {
   const h = (window.location.hash || "").toLowerCase();
-  const customH = (cfg.customHash || "#admin").toLowerCase().trim();
+  const customH = (cfg.customHash || "#sazok-owner").toLowerCase().trim();
   const normalizedCustom = customH.startsWith("#") ? customH : "#" + customH;
-  return h === "#admin" || h === "#vault" || (normalizedCustom.length > 1 && h === normalizedCustom);
+  return normalizedCustom.length > 1 && h === normalizedCustom;
 }
 
 window.addEventListener("hashchange", () => {
@@ -2395,14 +2597,70 @@ window.addEventListener("keydown", e => {
   if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") openOwnerVault();
 });
 
-function openOwnerVault() {
+function isPasswordProviderUser(user) {
+  if (!user || user.isAnonymous) return false;
+  return Array.isArray(user.providerData) && user.providerData.some(p => p && p.providerId === "password");
+}
+
+function isOwnerUser(user) {
+  return !!(user && user.uid === OWNER_UID && isPasswordProviderUser(user));
+}
+
+function isOwnerAuthenticated() {
+  return !!(fbAuth && isOwnerUser(fbAuth.currentUser));
+}
+
+function requireOwnerAuth() {
+  if (isOwnerAuthenticated()) return true;
+  document.getElementById("ctrlShell").classList.add("hidden");
   document.getElementById("vaultOverlay").classList.remove("hidden");
   document.getElementById("vaultGate").classList.remove("hidden");
-  document.getElementById("ctrlShell").classList.add("hidden");
-  pinEntry = "";
+  setVaultMessage("🔒 Owner Email/Password sign-in required.", "#fca5a5");
+  showToast("🔒 Owner sign-in required");
+  return false;
+}
+
+function setVaultMessage(msg, color) {
+  const el = document.getElementById("vaultMsg");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.style.color = color || "#fca5a5";
+}
+
+function toggleOwnerPassVis() {
+  const inp = document.getElementById("ownerPassInp");
+  const btn = document.getElementById("btnToggleOwnerPass");
+  if (!inp) return;
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  if (btn) btn.textContent = show ? "🙈" : "👁️";
+}
+
+function updateOwnerAuthInfoUI() {
+  const user = fbAuth ? fbAuth.currentUser : null;
+  const emailEl = document.getElementById("authOwnerEmail");
+  const uidEl = document.getElementById("authOwnerUid");
+  if (emailEl) emailEl.textContent = isOwnerUser(user) ? (user.email || "—") : "—";
+  if (uidEl) uidEl.textContent = isOwnerUser(user) ? user.uid : "—";
+}
+
+function openOwnerVault() {
+  document.getElementById("vaultOverlay").classList.remove("hidden");
   applyControllerTheme();
-  renderVaultPinPad();
-  updateLockoutUI();
+  if (isOwnerAuthenticated()) {
+    showOwnerDashboardIfAuthorized();
+  } else {
+    document.getElementById("vaultGate").classList.remove("hidden");
+    document.getElementById("ctrlShell").classList.add("hidden");
+    const pass = document.getElementById("ownerPassInp");
+    if (pass) pass.value = "";
+    if (!fbAuth) {
+      setVaultMessage("⏳ Loading Firebase Authentication...", "#fde68a");
+      loadFirebaseInBackground();
+    } else {
+      setVaultMessage("", "#fca5a5");
+    }
+  }
 }
 
 function closeOwnerVault() {
@@ -2412,221 +2670,114 @@ function closeOwnerVault() {
   }
 }
 
-function lockVault() {
+function clearPrivateOwnerMemory() {
+  inboxThreads = [];
+  try { localStorage.removeItem("sazok_all_chats_v1"); } catch (_) {}
+  const box = document.getElementById("ctrlChatInbox");
+  if (box) box.innerHTML = "";
+}
+
+async function lockVault() {
+  clearPrivateOwnerMemory();
+  if (fbAuth && fbAuth.currentUser) {
+    try { await fbAuth.signOut(); } catch (_) {}
+  }
+  activeVisitorChatUid = null;
+  if (visitorChatUnsub) { try { visitorChatUnsub(); } catch (_) {} visitorChatUnsub = null; }
   document.getElementById("ctrlShell").classList.add("hidden");
   document.getElementById("vaultGate").classList.remove("hidden");
-  pinEntry = "";
-  renderVaultPinPad();
-  updateLockoutUI();
+  const pass = document.getElementById("ownerPassInp");
+  if (pass) pass.value = "";
+  updateOwnerAuthInfoUI();
+  setVaultMessage("🔒 Signed out safely.", "#86efac");
+  showToast("🔒 Owner signed out");
 }
 
-/* ==================== PERSISTENT 3-WRONG-ATTEMPT COUNTDOWN TIMER (PIN + PATTERN) ==================== */
-let secCreds = JSON.parse(localStorage.getItem(SEC_KEY) || "null") || { pin: "12345678", pattern: "1-2-5-8" };
-let lockState = JSON.parse(localStorage.getItem(LOCK_KEY) || "null") || { fails: 0, lockUntil: 0, lockTotalMs: 60000 };
-let pinEntry = "";
-let scrambleOn = false;
-let showPinOn = false;
-let lockoutTickInterval = null;
+async function handleOwnerLogin(event) {
+  event.preventDefault();
+  const email = (document.getElementById("ownerEmailInp").value || "").trim();
+  const password = document.getElementById("ownerPassInp").value || "";
+  const btn = document.getElementById("btnOwnerSignIn");
 
-function saveLockState() {
-  try { localStorage.setItem(LOCK_KEY, JSON.stringify(lockState)); } catch (_) {}
-}
-
-function isVaultLockedOut() {
-  if (lockState.lockUntil && Date.now() < lockState.lockUntil) return true;
-  if (lockState.lockUntil && Date.now() >= lockState.lockUntil) {
-    lockState.lockUntil = 0;
-    lockState.fails = 0;
-    saveLockState();
+  if (!email || !password) {
+    setVaultMessage("⚠️ Enter both Owner email and password.", "#fca5a5");
+    return;
   }
-  return false;
-}
-
-function registerFailedAttempt(modeLabel) {
-  const maxTries = Number(cfg.maxWrongAttempts) || 3;
-  const lockDurSec = Number(cfg.lockoutSeconds) || 60;
-  lockState.fails = (Number(lockState.fails) || 0) + 1;
-
-  if (lockState.fails >= maxTries) {
-    lockState.lockTotalMs = lockDurSec * 1000;
-    lockState.lockUntil = Date.now() + lockState.lockTotalMs;
-    lockState.fails = 0;
-    saveLockState();
-    document.getElementById("vaultMsg").textContent = "";
-    updateLockoutUI();
-  } else {
-    saveLockState();
-    const left = maxTries - lockState.fails;
-    document.getElementById("vaultMsg").textContent = `❌ Wrong ${modeLabel} (${left} attempt${left > 1 ? "s" : ""} left before ${lockDurSec}s lockout)`;
+  if (!fbAuth) {
+    loadFirebaseInBackground();
+    setVaultMessage("⏳ Connecting to Firebase Auth — please try again in 2 seconds.", "#fde68a");
+    return;
   }
-}
 
-function clearLockoutOnSuccess() {
-  lockState = { fails: 0, lockUntil: 0, lockTotalMs: 60000 };
-  saveLockState();
-  if (lockoutTickInterval) clearInterval(lockoutTickInterval);
-  document.getElementById("lockoutTimerBox").classList.add("hidden");
-  document.getElementById("vaultMsg").textContent = "";
-}
+  btn.disabled = true;
+  btn.textContent = "Verifying...";
+  setVaultMessage("", "#fca5a5");
 
-function updateLockoutUI() {
-  const box = document.getElementById("lockoutTimerBox");
-  const locked = isVaultLockedOut();
-  box.classList.toggle("hidden", !locked);
-  renderVaultPinPad();
-
-  if (locked) {
-    const tick = () => {
-      const remMs = lockState.lockUntil - Date.now();
-      if (remMs <= 0) {
-        clearInterval(lockoutTickInterval);
-        lockState.lockUntil = 0;
-        lockState.fails = 0;
-        saveLockState();
-        box.classList.add("hidden");
-        document.getElementById("vaultMsg").textContent = "✅ Lockout timer finished. You may try again.";
-        renderVaultPinPad();
-        return;
-      }
-      const totalSec = Math.ceil(remMs / 1000);
-      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
-      const secs = String(totalSec % 60).padStart(2, "0");
-      document.getElementById("lockoutTimerText").textContent = `${mins}:${secs}`;
-      const pct = Math.max(0, Math.min(100, (remMs / (lockState.lockTotalMs || 60000)) * 100));
-      document.getElementById("lockoutBarFill").style.width = `${pct}%`;
-    };
-    tick();
-    clearInterval(lockoutTickInterval);
-    lockoutTickInterval = setInterval(tick, 250);
-  }
-}
-
-function switchVaultAuth(m) {
-  document.getElementById("vatab-pin").classList.toggle("active", m === "pin");
-  document.getElementById("vatab-pat").classList.toggle("active", m === "pat");
-  document.getElementById("vauth-pin").classList.toggle("hidden", m !== "pin");
-  document.getElementById("vauth-pat").classList.toggle("hidden", m !== "pat");
-  document.getElementById("vaultMsg").textContent = "";
-  if (m === "pat") initPatternCanvas("patternCanvas", false);
-}
-
-function renderVaultPinPad() {
-  const locked = isVaultLockedOut();
-  let dots = "";
-  for (let i = 0; i < 8; i++) dots += `<span class="pdot ${i < pinEntry.length ? "filled" : ""}"></span>`;
-  document.getElementById("pinDots").innerHTML = dots;
-  document.getElementById("pinPreview").textContent = showPinOn ? pinEntry : (pinEntry.length ? "•".repeat(pinEntry.length) : "");
-
-  const nums = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-  if (scrambleOn && !locked) {
-    for (let i = nums.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [nums[i], nums[j]] = [nums[j], nums[i]];
+  try {
+    const cred = await fbAuth.signInWithEmailAndPassword(email, password);
+    document.getElementById("ownerPassInp").value = "";
+    if (!cred || !isOwnerUser(cred.user)) {
+      await fbAuth.signOut();
+      setVaultMessage("❌ Access denied: Unauthorized account.", "#fca5a5");
+      return;
     }
-  }
-  const disAttr = locked ? "disabled" : "";
-  document.getElementById("keypadGrid").innerHTML =
-    nums.map(d => `<button class="kbtn" ${disAttr} onclick="enterPinDigit('${d}')">${d}</button>`).join("") +
-    `<button class="kbtn kbtn-fn" ${disAttr} onclick="pinEntry='';renderVaultPinPad()">CLR</button>` +
-    `<button class="kbtn" ${disAttr} onclick="enterPinDigit('0')">0</button>` +
-    `<button class="kbtn kbtn-fn" ${disAttr} onclick="pinEntry=pinEntry.slice(0,-1);renderVaultPinPad()">⌫</button>`;
-}
-
-function enterPinDigit(d) {
-  if (isVaultLockedOut()) { updateLockoutUI(); return; }
-  if (pinEntry.length >= 8) return;
-  pinEntry += d;
-  renderVaultPinPad();
-  if (pinEntry.length === 8) {
-    if (pinEntry === secCreds.pin) {
-      unlockVaultSuccess();
+    showOwnerDashboardIfAuthorized();
+    showToast("✓ Owner authenticated");
+  } catch (err) {
+    document.getElementById("ownerPassInp").value = "";
+    const code = (err && err.code) || "";
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+      setVaultMessage("❌ Invalid email or password.", "#fca5a5");
+    } else if (code === "auth/too-many-requests") {
+      setVaultMessage("🚨 Too many attempts. Please wait and try again later.", "#fca5a5");
+    } else if (code === "auth/invalid-email") {
+      setVaultMessage("⚠️ Enter a valid email address.", "#fca5a5");
+    } else if (code === "auth/operation-not-allowed") {
+      setVaultMessage("⚠️ Enable Email/Password sign-in in Firebase Console.", "#fde68a");
+    } else if (code === "auth/network-request-failed") {
+      setVaultMessage("⚠️ Network error. Check your internet connection.", "#fca5a5");
     } else {
-      pinEntry = "";
-      renderVaultPinPad();
-      registerFailedAttempt("PIN");
+      setVaultMessage("❌ Sign-in failed. Please try again.", "#fca5a5");
     }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔐 Sign In with Firebase Auth";
   }
 }
 
-function toggleScramble() {
-  scrambleOn = !scrambleOn;
-  document.getElementById("btnScramble").textContent = `🔀 Scramble: ${scrambleOn ? "ON" : "OFF"}`;
-  renderVaultPinPad();
-}
-function toggleShowPin() {
-  showPinOn = !showPinOn;
-  document.getElementById("btnShowPin").textContent = showPinOn ? "🙈 Hide PIN" : "👁️ Show PIN";
-  renderVaultPinPad();
-}
-
-let capturedNewPattern = "";
-function initPatternCanvas(canvasId, isSettingMode) {
-  const cv = document.getElementById(canvasId);
-  if (!cv) return;
-  const ctx = cv.getContext("2d");
-  const W = cv.width, H = cv.height, step = W / 3, off = step / 2;
-  const pts = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) pts.push({ id: r * 3 + c + 1, x: c * step + off, y: r * step + off });
-
-  let seq = [], dragging = false, cur = null;
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    if (seq.length) {
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
-      ctx.beginPath();
-      seq.forEach((id, i) => { const p = pts[id - 1]; i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); });
-      if (dragging && cur) ctx.lineTo(cur.x, cur.y);
-      ctx.stroke();
-    }
-    pts.forEach(p => {
-      const on = seq.includes(p.id);
-      ctx.beginPath(); ctx.arc(p.x, p.y, on ? 14 : 10, 0, Math.PI * 2);
-      ctx.fillStyle = on ? "rgba(245,158,11,0.3)" : "rgba(255,255,255,0.12)"; ctx.fill();
-      ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = on ? "#fde68a" : "#fca5a5"; ctx.fill();
-    });
+async function sendOwnerPasswordReset(fromDashboard) {
+  if (!fbAuth) {
+    setVaultMessage("⏳ Firebase Auth is still loading. Try again in a moment.", "#fde68a");
+    return;
   }
-  function pos(e) {
-    const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
-    return { x: (t.clientX - r.left) * (W / r.width), y: (t.clientY - r.top) * (H / r.height) };
+  const email = fromDashboard && isOwnerAuthenticated()
+    ? (fbAuth.currentUser.email || "")
+    : (document.getElementById("ownerEmailInp")?.value || "").trim();
+  if (!email) {
+    const msg = "⚠️ Enter your Owner email address first.";
+    if (fromDashboard) showToast(msg); else setVaultMessage(msg, "#fde68a");
+    return;
   }
-  function hit(pt) { pts.forEach(p => { if (!seq.includes(p.id) && Math.hypot(pt.x - p.x, pt.y - p.y) < step * 0.34) seq.push(p.id); }); }
-
-  cv.onmousedown = cv.ontouchstart = e => {
-    e.preventDefault();
-    if (!isSettingMode && isVaultLockedOut()) { updateLockoutUI(); return; }
-    dragging = true; seq = []; cur = pos(e); hit(cur); draw();
-  };
-  cv.onmousemove = cv.ontouchmove = e => {
-    if (!dragging) return;
-    e.preventDefault();
-    cur = pos(e); hit(cur); draw();
-  };
-  cv.onmouseup = cv.ontouchend = () => {
-    if (!dragging) return;
-    dragging = false; cur = null; draw();
-    const s = seq.join("-");
-    if (isSettingMode) {
-      if (seq.length >= 4) { capturedNewPattern = s; document.getElementById("newPatHint").textContent = `✓ Pattern captured (${seq.length} dots)`; }
-      else document.getElementById("newPatHint").textContent = "⚠️ Connect at least 4 dots";
-    } else if (seq.length) {
-      if (isVaultLockedOut()) { seq = []; draw(); updateLockoutUI(); return; }
-      if (s === secCreds.pattern) {
-        unlockVaultSuccess();
-      } else {
-        setTimeout(() => { seq = []; draw(); }, 400);
-        registerFailedAttempt("Pattern");
-      }
-    }
-  };
-  draw();
+  try {
+    await fbAuth.sendPasswordResetEmail(email);
+    const msg = "✅ Password reset link sent (if this account exists).";
+    if (fromDashboard) showToast(msg); else setVaultMessage(msg, "#86efac");
+  } catch (_) {
+    const msg = "⚠️ Could not send reset email. Verify email & network.";
+    if (fromDashboard) showToast(msg); else setVaultMessage(msg, "#fca5a5");
+  }
 }
 
-function unlockVaultSuccess() {
-  pinEntry = "";
-  clearLockoutOnSuccess();
+function showOwnerDashboardIfAuthorized() {
+  if (!isOwnerAuthenticated()) {
+    document.getElementById("ctrlShell").classList.add("hidden");
+    document.getElementById("vaultGate").classList.remove("hidden");
+    return;
+  }
   document.getElementById("vaultGate").classList.add("hidden");
   document.getElementById("ctrlShell").classList.remove("hidden");
+  setVaultMessage("", "#fca5a5");
+  updateOwnerAuthInfoUI();
   applyControllerTheme();
   renderCtrlAll();
   switchCtrlTab(cfg.ctrlDefaultTab || "inv");
@@ -2647,12 +2798,13 @@ function applyControllerTheme() {
 let ctrlCatF = "all", ctrlStockF = "all", editProdId = null, editVars = [], editPhotos = ["", "", "", ""], photoPickCtx = null, pendingAdImg = "";
 
 function switchCtrlTab(t) {
+  if (!requireOwnerAuth()) return;
   ["inv", "off", "ads", "ai", "pages", "sec"].forEach(k => {
     document.getElementById("ctab-" + k).classList.toggle("active", k === t);
     document.getElementById("cview-" + k).classList.toggle("hidden", k !== t);
   });
   if (t === "ai") loadChatInbox();
-  if (t === "sec") initPatternCanvas("setPatternCanvas", true);
+  if (t === "sec") updateOwnerAuthInfoUI();
 }
 
 function renderCtrlAll() {
@@ -2682,32 +2834,37 @@ function renderCtrlInventory() {
     if (ctrlCatF === "mfg" && p.cat !== "mfg") return false;
     if (ctrlCatF === "rep" && p.cat !== "rep") return false;
     if (ctrlStockF !== "all" && p.status !== ctrlStockF) return false;
-    if (q && !(p.enName.toLowerCase().includes(q) || p.asName.toLowerCase().includes(q))) return false;
+    if (q && !(p.enName.toLowerCase().includes(q) || (p.hiName || HINDI_PRODUCT_NAMES[p.id] || "").toLowerCase().includes(q) || p.asName.toLowerCase().includes(q))) return false;
     return true;
   });
 
   document.getElementById("ctrlInvList").innerHTML = list.map(p => {
     const imgs = Array.isArray(p.images) ? p.images : [];
+    const firstImg = imgs.length ? safeUrl(imgs[0]) : "";
+    const safePid = escHtml(p.id);
+    const hiLabel = p.hiName || HINDI_PRODUCT_NAMES[p.id] || "";
     return `
       <div class="inv-item">
-        <div class="inv-thumb">${imgs.length ? `<img src="${imgs[0]}">` : (p.emoji || "📦")}</div>
+        <div class="inv-thumb">${firstImg ? `<img src="${escHtml(firstImg)}">` : escHtml(p.emoji || "📦")}</div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:12px;font-weight:900;color:var(--maroon-dark);">${p.asName}</div>
-          <div style="font-size:11px;font-weight:700;">${p.enName} • ₹${p.price}</div>
+          <div style="font-size:12px;font-weight:900;color:var(--maroon-dark);">${escHtml(p.asName)}</div>
+          ${hiLabel ? `<div style="font-size:11px;font-weight:800;color:#7c2d12;">${escHtml(hiLabel)}</div>` : ""}
+          <div style="font-size:11px;font-weight:700;">${escHtml(p.enName)} • ₹${Number(p.price) || 0}</div>
           <div style="display:flex;gap:3px;margin-top:4px;flex-wrap:wrap;">
-            <button class="st-mini ${!p.upcoming && p.status === "in" ? "in" : ""}" onclick="quickProdToggle('${p.id}','in')">In</button>
-            <button class="st-mini ${!p.upcoming && p.status === "low" ? "low" : ""}" onclick="quickProdToggle('${p.id}','low')">Low</button>
-            <button class="st-mini ${!p.upcoming && p.status === "out" ? "out" : ""}" onclick="quickProdToggle('${p.id}','out')">Out</button>
-            <button class="st-mini ${p.bestseller ? "low" : ""}" onclick="quickProdFlag('${p.id}','bestseller')">🔥Best</button>
-            <button class="st-mini ${p.upcoming ? "up" : ""}" onclick="quickProdFlag('${p.id}','upcoming')">🚀Up</button>
+            <button class="st-mini ${!p.upcoming && p.status === "in" ? "in" : ""}" onclick="quickProdToggle('${safePid}','in')">In</button>
+            <button class="st-mini ${!p.upcoming && p.status === "low" ? "low" : ""}" onclick="quickProdToggle('${safePid}','low')">Low</button>
+            <button class="st-mini ${!p.upcoming && p.status === "out" ? "out" : ""}" onclick="quickProdToggle('${safePid}','out')">Out</button>
+            <button class="st-mini ${p.bestseller ? "low" : ""}" onclick="quickProdFlag('${safePid}','bestseller')">🔥Best</button>
+            <button class="st-mini ${p.upcoming ? "up" : ""}" onclick="quickProdFlag('${safePid}','upcoming')">🚀Up</button>
           </div>
         </div>
-        <button class="btn-soft" style="padding:6px 9px;border-radius:9px;font-size:11px;font-weight:800;" onclick="openCtrlProdModal('${p.id}')">✏️ Edit</button>
+        <button class="btn-soft" style="padding:6px 9px;border-radius:9px;font-size:11px;font-weight:800;" onclick="openCtrlProdModal('${safePid}')">✏️ Edit</button>
       </div>`;
   }).join("");
 }
 
 async function quickProdToggle(id, st) {
+  if (!requireOwnerAuth()) return;
   const p = products.find(x => x.id === id);
   if (!p) return;
   p.upcoming = false;
@@ -2719,6 +2876,7 @@ async function quickProdToggle(id, st) {
 }
 
 async function quickProdFlag(id, key) {
+  if (!requireOwnerAuth()) return;
   const p = products.find(x => x.id === id);
   if (!p) return;
   p[key] = !p[key];
@@ -2728,12 +2886,14 @@ async function quickProdFlag(id, key) {
 }
 
 function openCtrlProdModal(id) {
+  if (!requireOwnerAuth()) return;
   editProdId = id;
   const p = id ? products.find(x => x.id === id) : null;
   document.getElementById("cpmTitle").textContent = p ? `Edit: ${p.enName}` : "Add New Product";
   document.getElementById("btnDelCtrlProd").classList.toggle("hidden", !p);
   document.getElementById("cpmEn").value = p ? p.enName : "";
   document.getElementById("cpmAs").value = p ? p.asName : "";
+  document.getElementById("cpmHi").value = p ? (p.hiName || HINDI_PRODUCT_NAMES[p.id] || "") : "";
   document.getElementById("cpmCat").value = p ? p.cat : "mfg";
   document.getElementById("cpmUnit").value = p ? (p.unit || "Pack") : "Pack";
   document.getElementById("cpmStatus").value = p ? (p.status || "in") : "in";
@@ -2762,9 +2922,9 @@ function openCtrlProdModal(id) {
 function renderModalVars() {
   document.getElementById("cpmVariantsList").innerHTML = editVars.map((v, i) => `
     <div class="var-edit-row">
-      <input type="text" value="${v.label}" oninput="editVars[${i}].label=this.value">
-      <input type="number" value="${v.price}" oninput="editVars[${i}].price=Number(this.value)">
-      <input type="text" value="${v.stock || "in"}" oninput="editVars[${i}].stock=this.value">
+      <input type="text" value="${escHtml(v.label)}" oninput="editVars[${i}].label=this.value">
+      <input type="number" value="${Number(v.price) || 0}" oninput="editVars[${i}].price=Number(this.value)">
+      <input type="text" value="${escHtml(v.stock || "in")}" oninput="editVars[${i}].stock=this.value">
       <button class="slab-del" style="width:28px;height:28px;" onclick="editVars.splice(${i},1);renderModalVars()">✕</button>
     </div>`).join("");
 }
@@ -2775,7 +2935,7 @@ function addModalVariant() {
 }
 
 function renderModalPhotos() {
-  document.getElementById("cpmPhotoSlots").innerHTML = editPhotos.map((src, i) => `<div class="pslot"><img src="${src}"><button class="pdel" onclick="event.stopPropagation();editPhotos.splice(${i},1);renderModalPhotos()">✕</button></div>`).join("") + `<div class="pslot" onclick="pickMoreProductPhotos()"><span style="font-size:17px;">＋</span><span>Add Photos</span></div>`;
+  document.getElementById("cpmPhotoSlots").innerHTML = editPhotos.map((src, i) => `<div class="pslot"><img src="${escHtml(safeUrl(src))}"><button class="pdel" onclick="event.stopPropagation();editPhotos.splice(${i},1);renderModalPhotos()">✕</button></div>`).join("") + `<div class="pslot" onclick="pickMoreProductPhotos()"><span style="font-size:17px;">＋</span><span>Add Photos</span></div>`;
 }
 
 function pickMoreProductPhotos() { document.getElementById("hiddenMultiPhotoPicker").click(); }
@@ -2785,8 +2945,8 @@ async function handlePickedMultiplePhotos(e) {
   renderModalPhotos();
 }
 
-function pickAdPhoto() { photoPickCtx = { kind: "ad" }; document.getElementById("hiddenPhotoPicker").click(); }
-function pickCustomLogo() { photoPickCtx = { kind: "logo" }; document.getElementById("hiddenPhotoPicker").click(); }
+function pickAdPhoto() { if (!requireOwnerAuth()) return; photoPickCtx = { kind: "ad" }; document.getElementById("hiddenPhotoPicker").click(); }
+function pickCustomLogo() { if (!requireOwnerAuth()) return; photoPickCtx = { kind: "logo" }; document.getElementById("hiddenPhotoPicker").click(); }
 
 function compressImage(file) {
   return new Promise(res => {
@@ -2811,6 +2971,7 @@ function compressImage(file) {
 }
 
 async function handlePickedPhoto(e) {
+  if (!requireOwnerAuth()) return;
   const f = e.target.files && e.target.files[0];
   e.target.value = "";
   if (!f || !photoPickCtx) return;
@@ -2821,11 +2982,13 @@ async function handlePickedPhoto(e) {
 }
 
 async function saveCtrlProdModal() {
+  if (!requireOwnerAuth()) return;
   const enName = document.getElementById("cpmEn").value.trim();
   if (!enName) { showToast("⚠️ Enter English Name"); return; }
   const obj = {
     id: editProdId || ("custom_" + Date.now()),
     enName,
+    hiName: document.getElementById("cpmHi").value.trim() || enName,
     asName: document.getElementById("cpmAs").value.trim() || enName,
     cat: document.getElementById("cpmCat").value,
     unit: document.getElementById("cpmUnit").value,
@@ -2857,6 +3020,7 @@ async function saveCtrlProdModal() {
 }
 
 async function deleteCtrlProdModal() {
+  if (!requireOwnerAuth()) return;
   if (!editProdId) return;
   products = products.filter(x => x.id !== editProdId);
   closeModal("ctrlProdModal");
@@ -2879,6 +3043,7 @@ function addSlabRow(k) {
   renderSlabsEditor();
 }
 async function saveMinRules() {
+  if (!requireOwnerAuth()) return;
   cfg.minAmt = Number(document.getElementById("cfgMinAmt").value) || 0;
   cfg.minPacks = Number(document.getElementById("cfgMinPacks").value) || 0;
   cfg.enforceMin = document.getElementById("cfgEnforceMin").checked;
@@ -2887,11 +3052,13 @@ async function saveMinRules() {
   showToast("💾 Minimum Wholesale Order Rules saved!");
 }
 async function saveWholesaleSlabs() {
+  if (!requireOwnerAuth()) return;
   renderAllStorefront();
   await saveAndBroadcast(true);
   showToast("💾 Wholesale Discount Slabs saved!");
 }
 async function saveGstSettings() {
+  if (!requireOwnerAuth()) return;
   cfg.sellerGstin = document.getElementById("cfgSellerGstin").value.trim().toUpperCase();
   cfg.defaultGst = Number(document.getElementById("cfgDefaultGst").value) || 0;
   cfg.upiId = document.getElementById("cfgUpiId").value.trim();
@@ -2918,6 +3085,7 @@ function runGstCalc() {
 
 /* EVENTS & ADS */
 async function saveAnnouncement() {
+  if (!requireOwnerAuth()) return;
   cfg.tickerEnabled = document.getElementById("cfgTickerOn").checked;
   cfg.announcement = document.getElementById("cfgAnnouncement").value.trim();
   renderAllStorefront();
@@ -2925,6 +3093,7 @@ async function saveAnnouncement() {
   showToast("📣 Announcement updated!");
 }
 async function addNewAd() {
+  if (!requireOwnerAuth()) return;
   const title = document.getElementById("newAdTitle").value.trim();
   if (!title) { showToast("⚠️ Enter title"); return; }
   const u = document.getElementById("newAdUrl").value.trim();
@@ -2938,13 +3107,27 @@ async function addNewAd() {
   await saveAndBroadcast(true);
   showToast("📢 Published live!");
 }
+async function toggleAdActive(i) {
+  if (!requireOwnerAuth() || !ads[i]) return;
+  ads[i].active = (ads[i].active === false);
+  renderCtrlAds();
+  renderAllStorefront();
+  await saveAndBroadcast(true);
+}
+async function deleteAdItem(i) {
+  if (!requireOwnerAuth() || !ads[i]) return;
+  ads.splice(i, 1);
+  renderCtrlAds();
+  renderAllStorefront();
+  await saveAndBroadcast(true);
+}
 function renderCtrlAds() {
   document.getElementById("ctrlAdsList").innerHTML = ads.map((a, i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
-      <div><b>${a.title}</b><div style="font-size:10.5px;color:var(--muted);">${a.type.toUpperCase()} • ${a.active !== false ? "Active" : "Hidden"}</div></div>
+      <div><b>${escHtml(a.title)}</b><div style="font-size:10.5px;color:var(--muted);">${escHtml((a.type || "event").toUpperCase())} • ${a.active !== false ? "Active" : "Hidden"}</div></div>
       <div style="display:flex;gap:5px;">
-        <button class="btn-soft" style="padding:4px 8px;border-radius:7px;font-size:10.5px;" onclick="ads[${i}].active=(ads[${i}].active===false);renderCtrlAds();renderAllStorefront();saveAndBroadcast(true)">${a.active !== false ? "Hide" : "Show"}</button>
-        <button class="slab-del" onclick="ads.splice(${i},1);renderCtrlAds();renderAllStorefront();saveAndBroadcast(true)">✕</button>
+        <button class="btn-soft" style="padding:4px 8px;border-radius:7px;font-size:10.5px;" onclick="toggleAdActive(${i})">${a.active !== false ? "Hide" : "Show"}</button>
+        <button class="slab-del" onclick="deleteAdItem(${i})">✕</button>
       </div>
     </div>`).join("");
 }
@@ -2965,21 +3148,27 @@ function addDeletedChatIds(ids) {
 }
 
 async function loadChatInbox() {
+  if (!requireOwnerAuth()) return;
+  const box = document.getElementById("ctrlChatInbox");
+  if (!fbDb) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px;">Firebase offline — connect to load private customer chats.</div>`;
+    return;
+  }
   const deletedSet = new Set(getDeletedChatIds());
   let list = [];
-  try { list = JSON.parse(localStorage.getItem("sazok_all_chats_v1") || "[]"); } catch (_) {}
-  if (fbDb) {
-    try {
-      const snap = await fbDb.collection("sazok_chats").orderBy("updatedAt", "desc").limit(30).get();
-      const remote = [];
-      snap.forEach(d => remote.push(d.data()));
-      if (remote.length) list = remote;
-    } catch (_) {}
+  try {
+    const snap = await fbDb.collection("sazok_chats").orderBy("updatedAt", "desc").limit(30).get();
+    snap.forEach(d => {
+      const data = d.data() || {};
+      list.push(Object.assign({}, data, { _docId: d.id, sessionId: data.sessionId || d.id }));
+    });
+  } catch (err) {
+    console.error("Failed to load owner chat inbox:", err);
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--red);font-size:12px;">Could not load chats. Verify Firestore Rules &amp; Owner sign-in.</div>`;
+    return;
   }
-  inboxThreads = list.filter(th => th && !deletedSet.has(th.sessionId));
-  try { localStorage.setItem("sazok_all_chats_v1", JSON.stringify(inboxThreads)); } catch (_) {}
 
-  const box = document.getElementById("ctrlChatInbox");
+  inboxThreads = list.filter(th => th && !deletedSet.has(th._docId || th.sessionId));
   if (!inboxThreads.length) {
     box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px;">No AI chat messages yet.</div>`;
     return;
@@ -2989,13 +3178,13 @@ async function loadChatInbox() {
     <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:9px;background:var(--cream);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
         <div style="font-size:11.5px;font-weight:900;color:var(--maroon);">
-          <span>🏪 ${th.shopName || "Visitor"} ${th.phoneNo ? `(${th.phoneNo})` : ""}</span>
-          <span style="font-size:10px;color:var(--muted);font-weight:600;margin-left:6px;">${new Date(th.updatedAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+          <span>🏪 ${escHtml(th.shopName || "Visitor")} ${th.phoneNo ? `(${escHtml(th.phoneNo)})` : ""}</span>
+          <span style="font-size:10px;color:var(--muted);font-weight:600;margin-left:6px;">${escHtml(new Date(th.updatedAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }))}</span>
         </div>
         <button onclick="deleteSingleChatThread(${i})" style="background:var(--red-bg);color:var(--red);border:1px solid #fca5a5;padding:3px 8px;border-radius:7px;font-size:10.5px;font-weight:900;">🗑️ Delete</button>
       </div>
       <div style="max-height:150px;overflow-y:auto;margin:6px 0;font-size:11.5px;">
-        ${(th.messages || []).map(m => `<div style="margin-bottom:4px;padding:5px 8px;border-radius:8px;background:${m.sender === "owner" ? "var(--green-bg)" : "#fff"};border:1px solid var(--border);"><b>${m.sender === "user" ? "Customer" : m.sender === "owner" ? "You" : "AI"}:</b> ${m.text}</div>`).join("")}
+        ${(th.messages || []).map(m => `<div style="margin-bottom:4px;padding:5px 8px;border-radius:8px;background:${m.sender === "owner" ? "var(--green-bg)" : "#fff"};border:1px solid var(--border);"><b>${m.sender === "user" ? "Customer" : m.sender === "owner" ? "You" : "AI"}:</b> ${escHtml(m.text)}</div>`).join("")}
       </div>
       <div style="display:flex;gap:6px;">
         <input type="text" id="ownerRep_${i}" placeholder="Send direct Owner reply..." style="flex:1;padding:7px 9px;border:1px solid var(--border);border-radius:8px;font-size:11.5px;">
@@ -3005,28 +3194,31 @@ async function loadChatInbox() {
 }
 
 async function deleteSingleChatThread(idx) {
+  if (!requireOwnerAuth()) return;
   const th = inboxThreads[idx];
   if (!th) return;
-  const sid = th.sessionId;
+  const docId = th._docId || th.sessionId;
   inboxThreads.splice(idx, 1);
-  if (sid) addDeletedChatIds([sid]);
-  try { localStorage.setItem("sazok_all_chats_v1", JSON.stringify(inboxThreads)); } catch (_) {}
-  if (fbDb && sid) {
-    try { await fbDb.collection("sazok_chats").doc(sid).delete(); } catch (_) {}
+  if (docId) addDeletedChatIds([docId]);
+  if (fbDb && docId) {
+    try { await fbDb.collection("sazok_chats").doc(docId).delete(); } catch (err) {
+      showToast("⚠️ Failed to delete chat from Firestore");
+      return;
+    }
   }
   loadChatInbox();
   showToast("🗑️ Chat thread deleted!");
 }
 
 async function deleteAllChatThreads() {
+  if (!requireOwnerAuth()) return;
   if (!inboxThreads.length) { showToast("ℹ️ Inbox is already empty"); return; }
-  const sids = inboxThreads.map(th => th.sessionId).filter(Boolean);
-  addDeletedChatIds(sids);
+  const docIds = inboxThreads.map(th => th._docId || th.sessionId).filter(Boolean);
+  addDeletedChatIds(docIds);
   inboxThreads = [];
-  try { localStorage.setItem("sazok_all_chats_v1", "[]"); } catch (_) {}
   if (fbDb) {
-    for (const sid of sids) {
-      try { await fbDb.collection("sazok_chats").doc(sid).delete(); } catch (_) {}
+    for (const docId of docIds) {
+      try { await fbDb.collection("sazok_chats").doc(docId).delete(); } catch (_) {}
     }
   }
   loadChatInbox();
@@ -3034,17 +3226,25 @@ async function deleteAllChatThreads() {
 }
 
 async function sendInboxReply(i) {
+  if (!requireOwnerAuth()) return;
   const th = inboxThreads[i];
   const inp = document.getElementById("ownerRep_" + i);
-  const txt = (inp && inp.value || "").trim();
+  const txt = (inp && inp.value || "").trim().slice(0, 1500);
   if (!th || !txt) return;
+  const docId = th._docId || th.sessionId;
   inp.value = "";
-  th.messages = th.messages || [];
-  th.messages.push({ sender: "owner", text: txt, ts: Date.now() });
-  th.updatedAt = Date.now();
-  try { localStorage.setItem("sazok_all_chats_v1", JSON.stringify(inboxThreads)); } catch (_) {}
-  if (fbDb && th.sessionId) {
-    try { await fbDb.collection("sazok_chats").doc(th.sessionId).set(th, { merge: true }); } catch (_) {}
+  const updatedMsgs = (Array.isArray(th.messages) ? th.messages.slice(-99) : []).concat([{ sender: "owner", text: txt, ts: Date.now() }]);
+  const nowTs = Date.now();
+  const patch = { messages: updatedMsgs, updatedAt: nowTs };
+  if (fbDb && docId) {
+    try {
+      await fbDb.collection("sazok_chats").doc(docId).set(patch, { merge: true });
+      th.messages = updatedMsgs;
+      th.updatedAt = nowTs;
+    } catch (err) {
+      showToast("⚠️ Reply failed — check Firestore Rules");
+      return;
+    }
   }
   loadChatInbox();
   showToast("💬 Owner reply sent!");
@@ -3080,18 +3280,21 @@ function updateOrderStatusUI() {
   if(ctrl) ctrl.textContent=`Current status: ${open?"OPEN — customer orders accepted":"CLOSED — checkout blocked"}${cfg.orderMode==="schedule"?` • ${cfg.orderOpenTime||"09:00"} to ${cfg.orderCloseTime||"18:00"}`:""}`;
 }
 async function toggleOrderQuick() {
+  if (!requireOwnerAuth()) return;
   cfg.orderMode = isOrderingOpen() ? "off" : "on";
   document.getElementById("cfgOrderMode").value = cfg.orderMode;
   updateOrderStatusUI(); await saveAndBroadcast(true);
   showToast(cfg.orderMode === "on" ? "🟢 Orders turned ON" : "🔴 Orders turned OFF");
 }
 async function saveOrderControls() {
+  if (!requireOwnerAuth()) return;
   cfg.orderMode=document.getElementById("cfgOrderMode").value;
   cfg.orderOpenTime=document.getElementById("cfgOrderOpen").value||"09:00";
   cfg.orderCloseTime=document.getElementById("cfgOrderClose").value||"18:00";
   renderAllStorefront(); updateOrderStatusUI(); await saveAndBroadcast(true); showToast("🛒 Order mode and timer saved!");
 }
 async function savePublicPages() {
+  if (!requireOwnerAuth()) return;
   cfg.aboutUs=document.getElementById("cfgAboutUs").value.trim();
   cfg.privacyPolicy=document.getElementById("cfgPrivacy").value.trim();
   cfg.paymentProcess=document.getElementById("cfgPayment").value.trim();
@@ -3120,10 +3323,8 @@ function setHoldDurationPreset(msVal) {
 
 function updateTriggerConfigUI() {
   const logoMode = document.getElementById("cfgLogoOpenMode").value;
-  const footMode = document.getElementById("cfgFooterVaultMode").value;
   document.getElementById("fgTapCountWrap").classList.toggle("hidden", logoMode !== "multitap");
-  document.getElementById("fgHoldDurationWrap").classList.toggle("hidden", logoMode !== "hold" && footMode !== "hold");
-  document.getElementById("fgVaultBtnLabelWrap").classList.toggle("hidden", footMode !== "tap" && footMode !== "hold");
+  document.getElementById("fgHoldDurationWrap").classList.toggle("hidden", logoMode !== "hold");
   updateRulePreviewText();
 }
 
@@ -3133,8 +3334,7 @@ function updateRulePreviewText() {
   const secStr = (ms / 1000).toFixed(1) + "s";
   const taps = document.getElementById("cfgLogoTapCount").value;
   const footMode = document.getElementById("cfgFooterVaultMode").value;
-  const btnLbl = document.getElementById("cfgVaultBtnLabel").value.trim() || "🔐 Owner Vault";
-  let h = (document.getElementById("cfgCustomHash").value || "#admin").trim();
+  let h = (document.getElementById("cfgCustomHash").value || "#sazok-owner").trim();
   if (h && !h.startsWith("#")) h = "#" + h;
 
   const p1 = logoMode === "hold" ? `Hold top-left logo for ${secStr}`
@@ -3142,23 +3342,20 @@ function updateRulePreviewText() {
     : logoMode === "doubletap" ? `Double-tap top-left logo`
     : `Top-left logo off`;
 
-  const p2 = footMode === "tap" ? `Single-tap "${btnLbl}"`
-    : footMode === "hold" ? `Hold "${btnLbl}" for ${secStr}`
-    : footMode === "copyright5" ? `5-tap "© SAZOK" copyright`
-    : `Footer trigger hidden`;
+  const p2 = footMode === "copyright5" ? `5-tap "© SAZOK" copyright` : `Footer trigger hidden`;
 
-  document.getElementById("rulePreviewBadge").textContent = `Active Rule: ${p1} • ${p2} • Direct URL: ${h || "#admin"}`;
+  document.getElementById("rulePreviewBadge").textContent = `Active Rule: ${p1} • ${p2} • Direct URL: ${h || "#sazok-owner"}`;
 }
 
 async function saveTriggerCustomization() {
+  if (!requireOwnerAuth()) return;
   cfg.logoOpenMode = document.getElementById("cfgLogoOpenMode").value;
   cfg.holdDurationMs = Math.max(400, Math.min(4000, Number(document.getElementById("cfgHoldRange").value) || 1400));
   cfg.logoTapCount = Number(document.getElementById("cfgLogoTapCount").value) || 5;
-  cfg.footerVaultMode = document.getElementById("cfgFooterVaultMode").value;
-  cfg.vaultBtnLabel = document.getElementById("cfgVaultBtnLabel").value.trim() || "🔐 Owner Vault";
-  let h = (document.getElementById("cfgCustomHash").value || "#admin").trim();
+  cfg.footerVaultMode = document.getElementById("cfgFooterVaultMode").value === "copyright5" ? "copyright5" : "off";
+  let h = (document.getElementById("cfgCustomHash").value || "#sazok-owner").trim();
   if (h && !h.startsWith("#")) h = "#" + h;
-  cfg.customHash = h || "#admin";
+  cfg.customHash = h || "#sazok-owner";
 
   normalizeConfig(cfg);
   renderAllStorefront();
@@ -3181,15 +3378,14 @@ function selectCtrlTheme(themeId) {
 }
 
 async function saveControllerCustomization() {
+  if (!requireOwnerAuth()) return;
   cfg.ctrlDefaultTab = document.getElementById("cfgCtrlDefaultTab").value;
   cfg.ctrlDensity = document.getElementById("cfgCtrlDensity").value;
-  cfg.maxWrongAttempts = Number(document.getElementById("cfgMaxWrongAttempts").value) || 3;
-  cfg.lockoutSeconds = Number(document.getElementById("cfgLockoutSeconds").value) || 60;
 
   applyControllerTheme();
   renderAllStorefront();
   await saveAndBroadcast(true);
-  showToast("🎨 Theme & Lockout settings saved!");
+  showToast("🎨 Theme & Layout settings saved!");
 }
 
 function populateCtrlForms() {
@@ -3213,17 +3409,15 @@ function populateCtrlForms() {
 
   document.getElementById("cfgLogoOpenMode").value = cfg.logoOpenMode || "hold";
   document.getElementById("cfgLogoTapCount").value = String(cfg.logoTapCount || 5);
-  document.getElementById("cfgFooterVaultMode").value = cfg.footerVaultMode || "tap";
-  document.getElementById("cfgVaultBtnLabel").value = cfg.vaultBtnLabel || "🔐 Owner Vault";
-  document.getElementById("cfgCustomHash").value = cfg.customHash || "#admin";
+  document.getElementById("cfgFooterVaultMode").value = cfg.footerVaultMode === "copyright5" ? "copyright5" : "off";
+  document.getElementById("cfgCustomHash").value = cfg.customHash || "#sazok-owner";
   setHoldDurationPreset(cfg.holdDurationMs || 1400);
   updateTriggerConfigUI();
 
   renderCtrlThemeSwatches();
   document.getElementById("cfgCtrlDefaultTab").value = cfg.ctrlDefaultTab || "inv";
   document.getElementById("cfgCtrlDensity").value = cfg.ctrlDensity || "comfortable";
-  document.getElementById("cfgMaxWrongAttempts").value = String(cfg.maxWrongAttempts || 3);
-  document.getElementById("cfgLockoutSeconds").value = String(cfg.lockoutSeconds || 60);
+  updateOwnerAuthInfoUI();
 
   document.getElementById("cfgStoreName").value = cfg.storeName;
   document.getElementById("cfgTagline").value = cfg.tagline;
@@ -3240,6 +3434,7 @@ function populateCtrlForms() {
 }
 
 async function saveStorefrontSettings() {
+  if (!requireOwnerAuth()) return;
   cfg.storeName = document.getElementById("cfgStoreName").value.trim() || "SAZOK FOODS & SPICES";
   cfg.tagline = document.getElementById("cfgTagline").value.trim();
   cfg.location = document.getElementById("cfgLocation").value.trim();
@@ -3253,6 +3448,7 @@ async function saveStorefrontSettings() {
 }
 
 async function resetCustomLogo() {
+  if (!requireOwnerAuth()) return;
   cfg.customLogo = "";
   renderAllStorefront();
   await saveAndBroadcast(true);
@@ -3260,6 +3456,7 @@ async function resetCustomLogo() {
 }
 
 async function saveMeaningSettings() {
+  if (!requireOwnerAuth()) return;
   cfg.showMeaning = document.getElementById("cfgShowMeaning").checked;
   cfg.meaning = { en: document.getElementById("cfgMeanEn").value.trim(), hi: document.getElementById("cfgMeanHi").value.trim(), as: document.getElementById("cfgMeanAs").value.trim() };
   renderAllStorefront();
@@ -3267,8 +3464,9 @@ async function saveMeaningSettings() {
   showToast("✨ Meaning of SAZOK saved!");
 }
 
-async function pushToFirebase() { await saveAndBroadcast(true); showToast("☁️ Pushed all 83 items & settings to Firebase!"); }
+async function pushToFirebase() { if (!requireOwnerAuth()) return; await saveAndBroadcast(true); showToast(`☁️ Pushed ${products.length} items & settings to Firebase!`); }
 async function pullFromFirebase() {
+  if (!requireOwnerAuth()) return;
   if (!fbDb) { showToast("⚠️ Firebase offline"); return; }
   try {
     const doc = await fbDb.collection("sazok_store").doc("catalog").get();
@@ -3285,6 +3483,7 @@ function exportJsonBackup() {
 }
 
 function handlePickedBackup(e) {
+  if (!requireOwnerAuth()) return;
   const f = e.target.files && e.target.files[0];
   e.target.value = "";
   if (!f) return;
@@ -3296,58 +3495,88 @@ function handlePickedBackup(e) {
   r.readAsText(f);
 }
 
-function updateVaultPin() {
-  const v = document.getElementById("newPinInp").value.trim();
-  if (!/^\d{8}$/.test(v)) { showToast("⚠️ Enter exactly 8 digits"); return; }
-  secCreds.pin = v;
-  localStorage.setItem(SEC_KEY, JSON.stringify(secCreds));
-  document.getElementById("newPinInp").value = "";
-  showToast("🔐 New 8-Digit PIN saved!");
-}
-
-function saveNewVaultPattern() {
-  if (!capturedNewPattern || capturedNewPattern.split("-").length < 4) { showToast("⚠️ Draw 4+ dots first"); return; }
-  secCreds.pattern = capturedNewPattern;
-  localStorage.setItem(SEC_KEY, JSON.stringify(secCreds));
-  showToast("⚡ New 3×3 Pattern saved!");
-}
+// Client-side PIN and pattern lock functions intentionally removed.
+// Authentication is managed strictly by Firebase Email/Password Auth.
 
 /* ==================== BACKGROUND FIREBASE SDK LOADER ==================== */
-function loadFirebaseInBackground() {
-  const s1 = document.createElement("script");
-  s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
-  s1.onload = () => {
-    const s2 = document.createElement("script");
-    s2.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
-    s2.onload = () => {
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        fbDb = firebase.firestore();
-        document.getElementById("liveSyncBadge").textContent = "Live Cloud ●";
-        fbDb.collection("sazok_store").doc("catalog").onSnapshot(doc => {
-          if (doc.exists) {
-            const rem = doc.data();
-            const loc = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-            if ((rem.updatedAt || 0) > (loc.updatedAt || 0)) {
-              applyFullState(rem);
-              renderAllStorefront();
-              applyControllerTheme();
-              if (!document.getElementById("ctrlShell").classList.contains("hidden")) renderCtrlAll();
-            }
+function loadScriptAsync(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) { resolve(); return; }
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = e => reject(e);
+    document.body.appendChild(s);
+  });
+}
+
+async function loadFirebaseInBackground() {
+  if (fbDb && fbAuth) return;
+  if (fbSdkLoading) return;
+  fbSdkLoading = true;
+  try {
+    await loadScriptAsync("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+    await Promise.all([
+      loadScriptAsync("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"),
+      loadScriptAsync("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js")
+    ]);
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    try { await fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch (_) {}
+
+    document.getElementById("liveSyncBadge").textContent = "Live Cloud ●";
+
+    if (!catalogUnsub) {
+      catalogUnsub = fbDb.collection("sazok_store").doc("catalog").onSnapshot(doc => {
+        if (doc.exists) {
+          const rem = doc.data();
+          let loc = {};
+          try { loc = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
+          if ((rem.updatedAt || 0) > (loc.updatedAt || 0)) {
+            applyFullState(rem);
+            renderAllStorefront();
+            applyControllerTheme();
+            if (!document.getElementById("ctrlShell").classList.contains("hidden") && isOwnerAuthenticated()) renderCtrlAll();
           }
-        });
-        fbDb.collection("sazok_chats").doc(CHAT_SESSION_ID).onSnapshot(doc => {
-          const deletedSet = new Set(getDeletedChatIds());
-          if (doc.exists && !deletedSet.has(CHAT_SESSION_ID) && Array.isArray(doc.data().messages)) {
-            chatMessages = doc.data().messages;
-            if (!document.getElementById("aiModal").classList.contains("hidden")) renderChatFeed();
+        }
+      }, err => {
+        console.warn("Catalog snapshot error:", err && err.code ? err.code : err);
+        document.getElementById("liveSyncBadge").textContent = "Offline Mode";
+      });
+    }
+
+    fbAuth.onAuthStateChanged(user => {
+      fbAuthReady = true;
+      if (isOwnerUser(user)) {
+        updateOwnerAuthInfoUI();
+        if (!document.getElementById("vaultOverlay").classList.contains("hidden")) {
+          showOwnerDashboardIfAuthorized();
+        }
+      } else {
+        clearPrivateOwnerMemory();
+        document.getElementById("ctrlShell").classList.add("hidden");
+        if (user && !user.isAnonymous) {
+          fbAuth.signOut().catch(() => {});
+          if (!document.getElementById("vaultOverlay").classList.contains("hidden")) {
+            document.getElementById("vaultGate").classList.remove("hidden");
+            setVaultMessage("❌ Access denied: Unauthorized account.", "#fca5a5");
           }
-        });
-      } catch (_) {}
-    };
-    document.body.appendChild(s2);
-  };
-  document.body.appendChild(s1);
+        } else if (user && user.isAnonymous) {
+          subscribeVisitorChat(user.uid);
+        }
+      }
+    });
+
+    if (!document.getElementById("vaultOverlay").classList.contains("hidden") && !isOwnerAuthenticated()) {
+      setVaultMessage("", "#fca5a5");
+    }
+  } catch (err) {
+    console.warn("Firebase load error:", err);
+  } finally {
+    fbSdkLoading = false;
+  }
 }
 
 /* ==================== INITIALIZATION (<20ms SYNCHRONOUS RENDER) ==================== */
@@ -3358,6 +3587,7 @@ function loadFirebaseInBackground() {
     if (localStorage.getItem("sazok_pwa_dismissed") === "1") document.getElementById("pwaBanner").classList.add("hidden");
   } catch (_) {}
 
+  try { localStorage.removeItem("sazok_all_chats_v1"); } catch (_) {}
   normalizeConfig(cfg);
   initPwaSupport();
   renderAllStorefront();
