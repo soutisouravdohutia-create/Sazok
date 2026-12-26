@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SAZOK">
-<title>SAZOK FOODS &amp; SPICES — B2B Wholesale Store</title>
+<title>SAZOK — Store &amp; Services</title>
 <link id="pwaIconLink" rel="icon" type="image/png" href="">
 <link id="pwaAppleLink" rel="apple-touch-icon" href="">
 <link id="pwaManifestLink" rel="manifest" href="">
@@ -192,6 +192,17 @@ button{cursor:pointer;border:none;background:none;}
 .rib{padding:2px 6px;border-radius:6px;font-size:8.6px;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,0.22);}
 .rib-best{background:linear-gradient(135deg,#991b1b,#d97706);color:#fff;}
 .rib-up{background:var(--purple);color:#fff;}
+.rib-srv{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;}
+.cat-mgr-card{border:1.5px solid var(--border);border-radius:13px;padding:10px;margin-bottom:9px;background:var(--cream);}
+.cat-mgr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;}
+.subcat-tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.subcat-chip-edit{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:10.5px;font-weight:800;color:var(--ink);}
+.subcat-chip-edit button{font-size:10px;font-weight:900;padding:0 2px;}
+.empty-cat-box{grid-column:1/-1;background:#fff;border:1.5px dashed var(--gold-bright);border-radius:16px;padding:26px 16px;text-align:center;color:var(--muted);}
+.btn-srv{width:100%;padding:7.5px 6px;border-radius:9px;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border:1.5px solid #99f6e4;font-size:10.5px;font-weight:900;line-height:1.2;}
+.chip-foodgrp{background:#fff7ed;color:#9a3412;border-color:#fed7aa;}
+.chip-foodgrp.active{background:#9a3412;color:#fff;border-color:#9a3412;}
+.p-srv-note{font-size:9.8px;font-weight:800;color:#0f766e;background:#ccfbf1;padding:2px 6px;border-radius:6px;display:inline-block;margin-top:2px;}
 .st-pill{position:absolute;top:5px;right:5px;padding:2px 6px;border-radius:999px;font-size:8.6px;font-weight:900;z-index:2;}
 .st-in{background:var(--green-bg);color:var(--green);}
 .st-low{background:var(--amber-bg);color:var(--amber);}
@@ -376,7 +387,7 @@ button{cursor:pointer;border:none;background:none;}
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-wrap">
-      <div class="monogram-hold" id="monogramHold" title="SAZOK FOODS &amp; SPICES">
+      <div class="monogram-hold" id="monogramHold" title="SAZOK">
         <svg class="hold-ring-svg" viewBox="0 0 48 48"><circle class="hold-ring-circle" id="holdRingCircle" cx="24" cy="24" r="22"/></svg>
         <div class="monogram-box" id="topMonogramBox">
           <svg viewBox="0 0 40 40" width="32" height="32">
@@ -386,7 +397,7 @@ button{cursor:pointer;border:none;background:none;}
         </div>
       </div>
       <div class="brand-titles">
-        <h1 id="topBrandTitle">SAZOK FOODS &amp; SPICES</h1>
+        <h1 id="topBrandTitle">SAZOK</h1>
         <p id="topTagline">Quality Jo Dikhe, Swad Jo Yaad Rahe</p>
       </div>
     </div>
@@ -432,7 +443,7 @@ button{cursor:pointer;border:none;background:none;}
     <span class="corner-orn c-bl"></span><span class="corner-orn c-br"></span>
     <div class="hero-inner">
       <div class="hero-svg" id="heroLogoContainer">
-        <svg viewBox="0 0 320 116" width="100%" height="auto" aria-label="SAZOK FOODS &amp; SPICES">
+        <svg viewBox="0 0 320 116" width="100%" height="auto" aria-label="SAZOK">
           <ellipse cx="141" cy="14" rx="8" ry="3.2" transform="rotate(-18 141 14)" fill="#d97706"/>
           <polygon points="160,4 170,14 160,24 150,14" fill="none" stroke="#d97706" stroke-width="2.5"/>
           <circle cx="160" cy="14" r="2.8" fill="#6b0f1a"/>
@@ -441,12 +452,12 @@ button{cursor:pointer;border:none;background:none;}
           <polygon points="52,71 66,71 66,89 52,89 59,80" fill="#42060e"/>
           <polygon points="268,71 254,71 254,89 268,89 261,80" fill="#42060e"/>
           <rect x="64" y="67" width="192" height="22" rx="4" fill="#6b0f1a" stroke="#d97706" stroke-width="1.3"/>
-          <text x="160" y="81.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" letter-spacing="2.3" fill="#fde68a">FOODS &amp; SPICES</text>
+          <text x="160" y="81.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10.5" letter-spacing="2" fill="#fde68a" id="svgSubtitle">STORE &amp; SERVICES</text>
           <text x="160" y="106" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="11" fill="#42060e" id="svgTagline">Quality Jo Dikhe, Swad Jo Yaad Rahe</text>
         </svg>
       </div>
       <div class="hero-details-col">
-        <div class="hero-loc" id="heroLocText">Tinsukia, Assam • Wholesale &amp; Bulk Supply</div>
+        <div class="hero-loc" id="heroLocText">Tinsukia, Assam • Products, Wholesale &amp; Services</div>
         <div class="hero-pills">
           <span class="hpill hp-del" id="heroDelPill">🚚 Delivery: Only Nearest Area</span>
           <span class="hpill hp-gst" id="heroGstPill">✓ With / Without GST — Same Rate (₹0 Extra)</span>
@@ -502,13 +513,14 @@ button{cursor:pointer;border:none;background:none;}
   <!-- SEARCH, 2-GRID / 1-LIST TOGGLE, CATEGORY & STOCK CHIPS -->
   <section class="filter-box" id="catalogFilterAnchor">
     <div class="search-row">
-      <input type="search" class="search-inp" id="searchInput" placeholder="Search English, Hindi or Assamese item..." oninput="renderCatalog()">
+      <input type="search" class="search-inp" id="searchInput" placeholder="Search product, jewellery, clothes, electric kit or service..." oninput="renderCatalog()">
       <div class="grid-tog">
         <button class="gtbtn active" id="gt-2" onclick="setGridMode(2)">2-Grid</button>
         <button class="gtbtn" id="gt-1" onclick="setGridMode(1)">1-List</button>
       </div>
     </div>
     <div class="chip-row" id="catChipsRow" style="margin-bottom:6px;"></div>
+    <div class="chip-row hidden" id="foodGrpChipsRow" style="margin-bottom:6px;"></div>
     <div class="chip-row" id="subCatChipsRow" style="margin-bottom:6px;"></div>
     <div class="chip-row" id="stockChipsRow"></div>
   </section>
@@ -518,8 +530,8 @@ button{cursor:pointer;border:none;background:none;}
 
   <!-- FOOTER WITH CUSTOMIZABLE OWNER VAULT TRIGGER -->
   <footer class="footer">
-    <div class="footer-brand" id="footerBrandText" onclick="handleCopyrightTap()">© SAZOK FOODS &amp; SPICES</div>
-    <div id="footerLocText" style="margin-top:3px;">Tinsukia, Assam • Wholesale &amp; Bulk Supply</div>
+    <div class="footer-brand" id="footerBrandText" onclick="handleCopyrightTap()">© SAZOK</div>
+    <div id="footerLocText" style="margin-top:3px;">Tinsukia, Assam • Products, Wholesale &amp; Services</div>
     <div id="footerDelText" style="margin-top:3px;color:var(--blue);font-weight:800;">🚚 Delivery: Only Nearest Area</div>
     <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11.5px;">
       <a href="#" onclick="openPolicy('about');return false;">About Us</a>
@@ -624,7 +636,7 @@ button{cursor:pointer;border:none;background:none;}
     <div class="modal-body">
       <div style="text-align:center;margin-bottom:10px;">
         <img id="pwaGuideIcon" src="" alt="SAZOK" style="width:64px;height:64px;border-radius:16px;border:2px solid var(--gold-bright);margin-bottom:6px;">
-        <div style="font-size:13.5px;font-weight:900;color:var(--maroon-dark);">SAZOK FOODS &amp; SPICES</div>
+        <div style="font-size:13.5px;font-weight:900;color:var(--maroon-dark);">SAZOK</div>
       </div>
       <div class="pwa-step"><div class="pwa-num">1</div><div style="font-size:12px;"><b>Android (Chrome):</b> Tap the <b>⋮ (3 dots)</b> menu at top-right → tap <b>"Install app"</b> or <b>"Add to Home screen"</b> → tap <b>Install</b>.</div></div>
       <div class="pwa-step"><div class="pwa-num">2</div><div style="font-size:12px;"><b>iPhone / iPad (Safari):</b> Tap the <b>Share (□↑)</b> button at bottom → scroll down and tap <b>"Add to Home Screen"</b> → tap <b>Add</b>.</div></div>
@@ -662,7 +674,7 @@ button{cursor:pointer;border:none;background:none;}
         <polygon points="150,3 159,12 150,21 141,12" fill="#f59e0b"/>
         <text x="150" y="52" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="34" letter-spacing="3" fill="#fde68a" stroke="#d97706" stroke-width="1">SAZOK</text>
         <rect x="58" y="59" width="184" height="19" rx="4" fill="#6b0f1a" stroke="#f59e0b" stroke-width="1.2"/>
-        <text x="150" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10" letter-spacing="2" fill="#fde68a">FOODS &amp; SPICES</text>
+        <text x="150" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10" letter-spacing="2" fill="#fde68a">OWNER PAGE</text>
       </svg>
       <div class="vault-badge">🔐 AUTHORIZED OWNER SIGN-IN</div>
 
@@ -694,7 +706,7 @@ button{cursor:pointer;border:none;background:none;}
     <div class="ctrl-top">
       <div class="ctop-row">
         <div>
-          <div style="font-size:14.5px;font-weight:900;color:#fde68a;">🛡️ SAZOK Owner Vault Controller</div>
+          <div style="font-size:14.5px;font-weight:900;color:#fde68a;">🛡️ SAZOK Owner Page</div>
           <div style="font-size:10px;color:#fce7f3;" id="ctrlSyncLabel">Firebase Auth + Cloud Live Sync</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
@@ -704,7 +716,8 @@ button{cursor:pointer;border:none;background:none;}
         </div>
       </div>
       <div class="tabs-bar">
-        <button class="ctab active" id="ctab-inv" onclick="switchCtrlTab('inv')">📦 Inventory &amp; Photos</button>
+        <button class="ctab active" id="ctab-inv" onclick="switchCtrlTab('inv')">📦 Products &amp; Services</button>
+        <button class="ctab" id="ctab-cat" onclick="switchCtrlTab('cat')">🗂️ Categories</button>
         <button class="ctab" id="ctab-off" onclick="switchCtrlTab('off')">🏷️ Offers, Min &amp; GST</button>
         <button class="ctab" id="ctab-ads" onclick="switchCtrlTab('ads')">📢 Events &amp; Ads</button>
         <button class="ctab" id="ctab-ai" onclick="switchCtrlTab('ai')">🤖 AI Inbox</button>
@@ -718,13 +731,25 @@ button{cursor:pointer;border:none;background:none;}
       <div id="cview-inv">
         <div class="ccard">
           <div style="display:flex;gap:6px;margin-bottom:8px;">
-            <input type="search" id="ctrlSearch" placeholder="Search English, Hindi or Assamese item..." oninput="renderCtrlInventory()" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;">
-            <button onclick="openCtrlProdModal(null)" style="background:var(--maroon);color:#fde68a;border:1px solid var(--gold-bright);padding:8px 13px;border-radius:9px;font-size:11.5px;font-weight:900;">+ Add Product</button>
+            <input type="search" id="ctrlSearch" placeholder="Search product, category, Hindi, Assamese or service..." oninput="renderCtrlInventory()" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;">
+            <button onclick="openCtrlProdModal(null)" style="background:var(--maroon);color:#fde68a;border:1px solid var(--gold-bright);padding:8px 13px;border-radius:9px;font-size:11.5px;font-weight:900;">+ Add Product / Service</button>
           </div>
           <div class="chip-row" id="ctrlCatChips" style="margin-bottom:5px;"></div>
           <div class="chip-row" id="ctrlStockChips"></div>
         </div>
         <div class="inv-grid" id="ctrlInvList"></div>
+      </div>
+
+      <!-- TAB 2: CATEGORY & SUBCATEGORY MANAGER (OWNER ONLY) -->
+      <div id="cview-cat" class="hidden">
+        <div class="ccard">
+          <h3>
+            <span>🗂️ Main Categories &amp; Subcategories (Owner Only)</span>
+            <button type="button" onclick="openCatModal(null)" style="background:var(--maroon);color:#fde68a;border:1px solid var(--gold-bright);padding:6px 12px;border-radius:9px;font-size:11px;font-weight:900;">+ Add Category</button>
+          </h3>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Manage Foods &amp; Spices, Jewellery, Clothes, Electric Kit, Services, or create new categories. All changes sync live to customers after saving.</div>
+          <div id="ctrlCategoriesList"></div>
+        </div>
       </div>
 
       <!-- TAB 2: OFFERS, MIN & GST -->
@@ -914,7 +939,8 @@ button{cursor:pointer;border:none;background:none;}
           <div class="grid2">
             <div class="fg"><label>Default Opening Tab</label>
               <select id="cfgCtrlDefaultTab">
-                <option value="inv">📦 Inventory &amp; Photos</option>
+                <option value="inv">📦 Products &amp; Services</option>
+                <option value="cat">🗂️ Categories</option>
                 <option value="off">🏷️ Offers, Min &amp; GST</option>
                 <option value="ads">📢 Events &amp; Ads</option>
                 <option value="ai">🤖 AI Inbox</option>
@@ -935,9 +961,10 @@ button{cursor:pointer;border:none;background:none;}
         <div class="ccard">
           <h3>🏪 Storefront, Location &amp; Delivery Editor</h3>
           <div class="grid2">
-            <div class="fg"><label>Brand Name</label><input type="text" id="cfgStoreName"></div>
-            <div class="fg"><label>Tagline</label><input type="text" id="cfgTagline"></div>
+            <div class="fg"><label>Website / Brand Name</label><input type="text" id="cfgStoreName" placeholder="SAZOK"></div>
+            <div class="fg"><label>Hero Badge Subtitle</label><input type="text" id="cfgBrandSubtitle" placeholder="STORE & SERVICES"></div>
           </div>
+          <div class="fg"><label>Tagline</label><input type="text" id="cfgTagline"></div>
           <div class="grid2">
             <div class="fg"><label>Location Subtitle</label><input type="text" id="cfgLocation"></div>
             <div class="fg"><label>Full Shop Address</label><input type="text" id="cfgAddress"></div>
@@ -1005,25 +1032,39 @@ button{cursor:pointer;border:none;background:none;}
         <div class="fg"><label>Assamese Name (অসমীয়া)</label><input type="text" id="cpmAs"></div>
       </div>
       <div class="fg"><label>Hindi Name (हिन्दी)</label><input type="text" id="cpmHi" placeholder="e.g. कुरकुरी मसाला निमकी"></div>
-      <div class="grid3">
-        <div class="fg"><label>Category</label><select id="cpmCat"><option value="mfg">Manufacturing</option><option value="rep">Repacking</option></select></div>
-        <div class="fg"><label>Unit</label><select id="cpmUnit"><option value="Pack">Pack</option><option value="Jar">Jar</option><option value="Kg">Kg</option><option value="Box">Box</option><option value="Sack">Sack</option></select></div>
-        <div class="fg"><label>Stock Status</label><select id="cpmStatus"><option value="in">In Stock</option><option value="low">Low Stock</option><option value="out">Out of Stock</option></select></div>
+      <div class="grid2">
+        <div class="fg"><label>Listing Type</label><select id="cpmItemType" onchange="onProdTypeOrCatChange()"><option value="product">📦 Product</option><option value="service">🛠️ Service</option></select></div>
+        <div class="fg"><label>Main Category</label><select id="cpmCat" onchange="onProdTypeOrCatChange()"></select></div>
       </div>
-      <div class="fg"><label>Funny Name / Tagline (shown on product card)</label><input type="text" id="cpmDetails" placeholder="e.g. Chai Kahan?"></div>
+      <div class="grid2">
+        <div class="fg" id="cpmSubCatWrap"><label>Subcategory</label><select id="cpmSubCat"></select></div>
+        <div class="fg hidden" id="cpmFoodGroupWrap"><label>Food Type (Foods &amp; Spices)</label><select id="cpmFoodGroup" onchange="populateModalSubCats()"><option value="mfg">Manufacturing</option><option value="rep">Repacking</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="fg"><label>Unit</label><select id="cpmUnit">
+          <option value="Pack">Pack</option><option value="Piece">Piece</option><option value="Set">Set</option><option value="Pair">Pair</option><option value="Kit">Kit</option><option value="Box">Box</option><option value="Jar">Jar</option><option value="Kg">Kg</option><option value="Gram">Gram</option><option value="Meter">Meter</option><option value="Sack">Sack</option><option value="Service">Service</option><option value="Visit">Visit</option><option value="Hour">Hour</option><option value="Day">Day</option><option value="Job">Job</option>
+        </select></div>
+        <div class="fg"><label id="cpmStatusLbl">Stock Status</label><select id="cpmStatus"><option value="in">In Stock / Available</option><option value="low">Low Stock / Limited</option><option value="out">Out of Stock / Unavailable</option></select></div>
+      </div>
+      <div class="fg"><label>Tagline / Short Description (shown on card)</label><input type="text" id="cpmDetails" placeholder="e.g. Chai Kahan? / Gold-plated festive set / Home wiring"></div>
       <div class="grid3">
-        <div class="fg"><label>Base Rate (₹)</label><input type="number" id="cpmPrice" min="0"></div>
+        <div class="fg"><label id="cpmPriceLbl">Base Rate (₹)</label><input type="number" id="cpmPrice" min="0" oninput="updatePackMathPreview()"></div>
         <div class="fg"><label>GST %</label><select id="cpmGst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
-        <div class="fg"><label>HSN Code</label><input type="text" id="cpmHsn"></div>
+        <div class="fg"><label>HSN / SAC Code</label><input type="text" id="cpmHsn"></div>
       </div>
-      <div style="background:#f7f2e8;border:1px solid var(--gold-bright);border-radius:11px;padding:10px;margin:9px 0;">
-        <b style="font-size:12px;color:var(--maroon-dark);">📦 Carton / Packet / Piece Details</b>
+      <div id="cpmPackMathWrap" style="background:#f7f2e8;border:1px solid var(--gold-bright);border-radius:11px;padding:10px;margin:9px 0;">
+        <b style="font-size:12px;color:var(--maroon-dark);">📦 Carton / Packet / Piece Details (Optional)</b>
         <div class="grid2" style="margin-top:7px;">
           <div class="fg"><label>Packets in 1 Carton</label><input type="number" id="cpmCartonPacks" min="0" step="1" placeholder="e.g. 20" oninput="updatePackMathPreview()"></div>
-          <div class="fg"><label>Snack Pieces in 1 Packet</label><input type="number" id="cpmPiecesPerPack" min="0" step="1" placeholder="e.g. 10" oninput="updatePackMathPreview()"></div>
+          <div class="fg"><label>Pieces in 1 Packet</label><input type="number" id="cpmPiecesPerPack" min="0" step="1" placeholder="e.g. 10" oninput="updatePackMathPreview()"></div>
         </div>
         <div id="cpmPackMathPreview" style="font-size:11px;font-weight:800;line-height:1.7;color:var(--maroon);">Enter quantities and a pack price to see automatic calculation.</div>
         <div style="font-size:10px;color:var(--muted);margin-top:4px;">Calculation uses the selected variant price as the price of one packet/unit.</div>
+      </div>
+      <div id="cpmServiceInfoWrap" class="hidden" style="background:#f0fdfa;border:1px solid #5eead4;border-radius:11px;padding:10px;margin:9px 0;">
+        <b style="font-size:12px;color:#0f766e;">🛠️ Service Details</b>
+        <div class="fg" style="margin-top:7px;margin-bottom:0;"><label>Service Timing / Area Note</label><input type="text" id="cpmServiceNote" placeholder="e.g. Same-day visit • Tinsukia &amp; nearest area"></div>
+        <div style="font-size:10px;color:#0f766e;margin-top:4px;">Tip: Base Rate ₹0 par customer card par "Rate on Enquiry" aur WhatsApp Booking button dikhega.</div>
       </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:9px;">
         <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;cursor:pointer;"><input type="checkbox" id="cpmBest" style="width:16px;height:16px;accent-color:var(--maroon);"> 🔥 Best Seller</label>
@@ -1033,7 +1074,7 @@ button{cursor:pointer;border:none;background:none;}
 
       <div style="background:var(--cream);border:1px solid var(--border);border-radius:11px;padding:8px;margin-bottom:9px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <b style="font-size:11px;color:var(--maroon-dark);">⚖️ Pack Weight Variants (Label | Price ₹ | Stock)</b>
+          <b style="font-size:11px;color:var(--maroon-dark);">⚖️ Variants / Sizes / Plans (Label | Price ₹ | Stock)</b>
           <button class="btn-soft" style="padding:3px 8px;border-radius:7px;font-size:10px;font-weight:800;" onclick="addModalVariant()">+ Add Size</button>
         </div>
         <div id="cpmVariantsList"></div>
@@ -1049,6 +1090,52 @@ button{cursor:pointer;border:none;background:none;}
       <div style="display:flex;gap:7px;">
         <button class="btn-block btn-bos" onclick="saveCtrlProdModal()">💾 Save Product &amp; Sync</button>
         <button id="btnDelCtrlProd" class="hidden" style="background:var(--red-bg);color:var(--red);border:1px solid #fca5a5;padding:0 14px;border-radius:11px;font-weight:900;font-size:12px;" onclick="deleteCtrlProdModal()">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- OWNER-ONLY ADD/EDIT MAIN CATEGORY MODAL -->
+<div class="modal-bg hidden" id="ctrlCatModal" onclick="if(event.target===this)closeModal('ctrlCatModal')">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="ccmTitle">Add Category</h3><button class="close-x" onclick="closeModal('ctrlCatModal')">×</button></div>
+    <div class="modal-body">
+      <div class="grid2">
+        <div class="fg"><label>English Name *</label><input type="text" id="ccmEn" placeholder="e.g. Cosmetics"></div>
+        <div class="fg"><label>Icon / Emoji</label><input type="text" id="ccmIcon" maxlength="4" placeholder="e.g. 💄"></div>
+      </div>
+      <div class="grid2">
+        <div class="fg"><label>Hindi Name (हिन्दी)</label><input type="text" id="ccmHi" placeholder="e.g. कॉस्मेटिक्स"></div>
+        <div class="fg"><label>Assamese Name (অসমীয়া)</label><input type="text" id="ccmAs" placeholder="e.g. প্ৰসাধন সামগ্ৰী"></div>
+      </div>
+      <div class="fg"><label>Category Type</label><select id="ccmKind"><option value="product">📦 Products</option><option value="service">🛠️ Services</option></select></div>
+      <div style="display:flex;gap:7px;margin-top:8px;">
+        <button class="btn-block btn-bos" onclick="saveCatModal()">💾 Save Category</button>
+        <button id="btnDelCtrlCat" class="hidden" style="background:var(--red-bg);color:var(--red);border:1px solid #fca5a5;padding:0 14px;border-radius:11px;font-weight:900;font-size:12px;" onclick="deleteCatModal()">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER-ONLY ADD/EDIT SUBCATEGORY MODAL -->
+<div class="modal-bg hidden" id="ctrlSubCatModal" onclick="if(event.target===this)closeModal('ctrlSubCatModal')">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="csmTitle">Add Subcategory</h3><button class="close-x" onclick="closeModal('ctrlSubCatModal')">×</button></div>
+    <div class="modal-body">
+      <div class="fg"><label>Main Category</label><select id="csmMainCat" onchange="toggleSubCatFoodGroupField()"></select></div>
+      <div class="fg hidden" id="csmFoodGroupWrap"><label>Food Type</label><select id="csmFoodGroup"><option value="mfg">Manufacturing</option><option value="rep">Repacking</option></select></div>
+      <div class="grid2">
+        <div class="fg"><label>English Name *</label><input type="text" id="csmEn" placeholder="e.g. Earrings"></div>
+        <div class="fg"><label>Icon / Emoji</label><input type="text" id="csmIcon" maxlength="4" placeholder="e.g. ✨"></div>
+      </div>
+      <div class="grid2">
+        <div class="fg"><label>Hindi Name (हिन्दी)</label><input type="text" id="csmHi" placeholder="e.g. झुमके"></div>
+        <div class="fg"><label>Assamese Name (অসমীয়া)</label><input type="text" id="csmAs" placeholder="e.g. কাণফুলি"></div>
+      </div>
+      <div style="display:flex;gap:7px;margin-top:8px;">
+        <button class="btn-block btn-bos" onclick="saveSubCatModal()">💾 Save Subcategory</button>
+        <button id="btnDelCtrlSubCat" class="hidden" style="background:var(--red-bg);color:var(--red);border:1px solid #fca5a5;padding:0 14px;border-radius:11px;font-weight:900;font-size:12px;" onclick="deleteSubCatModal()">🗑️</button>
       </div>
     </div>
   </div>
@@ -1113,12 +1200,15 @@ const I18N = {
     meaningBtn: "✨ Meaning of SAZOK", eventsTitle: "📢 Live Events & Wholesale Offers",
     offersBar: "🏷️ Wholesale Offers — Buy More, Save More", details: "Details ▾", hide: "Hide ▴",
     bestShowcase: "🔥 Best Sellers — Fast Moving Wholesale", upShowcase: "🚀 Upcoming Items — Pre-Book Launch",
-    viewAll: "View All →", searchPh: "Search English, Hindi or Assamese item...",
-    allSubcats: "All Subcategories", allStatus: "All Status", tapHint: "Tap photo for 4-angle gallery", packSizesLbl: "Available Wholesale Pack Sizes:",
+    viewAll: "View All →", searchPh: "Search product, jewellery, clothes, electric kit or service...",
+    allSubcats: "All Subcategories", allStatus: "All Status", tapHint: "Tap photo for gallery & details", packSizesLbl: "Available Options / Pack Sizes:",
     all: "All", bestSellers: "🔥 Best Sellers", upcoming: "🚀 Upcoming",
-    mfg: "Manufacturing", rep: "Repacking",
+    mfg: "Manufacturing", rep: "Repacking", allFoods: "All Foods",
     inStock: "In Stock", lowStock: "Low Stock", outStock: "Out of Stock", upcomingTag: "Upcoming",
-    addBtn: "+ Add", outWaBtn: "📲 स्टॉक आने पर WhatsApp करें", preBookBtn: "🔔 Pre-Book / Notify",
+    srvAvail: "Available", srvLimited: "Limited Slots", srvUnavail: "Unavailable",
+    srvTag: "SERVICE", rateOnEnquiry: "Rate on Enquiry", bookSrvBtn: "🛠️ Book / Enquire on WhatsApp",
+    emptyCatMsg: "No listings in this category yet. Ask us on WhatsApp for availability!", emptyCatBtn: "💬 Enquire on WhatsApp",
+    addBtn: "+ Add", outWaBtn: "📲 Notify on WhatsApp", preBookBtn: "🔔 Pre-Book / Notify",
     incGst: "Incl. GST", aiChat: "AI Chat", sameRate: "With / Without GST — Same Rate (₹0 Extra)",
     minOrder: "Minimum Order"
   },
@@ -1129,11 +1219,14 @@ const I18N = {
     meaningBtn: "✨ SAZOK का अर्थ", eventsTitle: "📢 लाइव इवेंट और होलसेल ऑफ़र",
     offersBar: "🏷️ होलसेल ऑफ़र — ज़्यादा खरीदें, ज़्यादा बचाएं", details: "विवरण ▾", hide: "छुपाएं ▴",
     bestShowcase: "🔥 बेस्ट सेलर्स — सबसे ज़्यादा बिकने वाले", upShowcase: "🚀 आने वाले आइटम (Upcoming)",
-    viewAll: "सभी देखें →", searchPh: "अंग्रेज़ी, हिंदी या असमिया नाम खोजें...",
-    allSubcats: "सभी सब-कैटेगरी", allStatus: "सभी स्टेटस", tapHint: "4-फोटो गैलरी के लिए फोटो पर टैप करें", packSizesLbl: "उपलब्ध होलसेल पैक साइज:",
+    viewAll: "सभी देखें →", searchPh: "प्रोडक्ट, ज्वेलरी, कपड़े, इलेक्ट्रिक किट या सर्विस खोजें...",
+    allSubcats: "सभी सब-कैटेगरी", allStatus: "सभी स्टेटस", tapHint: "गैलरी और विवरण के लिए फोटो पर टैप करें", packSizesLbl: "उपलब्ध साइज / विकल्प:",
     all: "सभी", bestSellers: "🔥 बेस्ट सेलर्स", upcoming: "🚀 अपकमिंग",
-    mfg: "उत्पादन (Mfg)", rep: "रीपैकिंग (Repack)",
+    mfg: "उत्पादन (Mfg)", rep: "रीपैकिंग (Repack)", allFoods: "सभी फ़ूड आइटम",
     inStock: "उपलब्ध", lowStock: "कम स्टॉक", outStock: "स्टॉक खत्म", upcomingTag: "जल्द आ रहा है",
+    srvAvail: "उपलब्ध", srvLimited: "सीमित स्लॉट", srvUnavail: "बंद है",
+    srvTag: "सेवा (SERVICE)", rateOnEnquiry: "पूछताछ पर रेट", bookSrvBtn: "🛠️ सर्विस बुक / WhatsApp करें",
+    emptyCatMsg: "इस कैटेगरी में अभी कोई प्रोडक्ट या सर्विस नहीं है। जानकारी के लिए WhatsApp करें!", emptyCatBtn: "💬 WhatsApp पर पूछें",
     addBtn: "+ जोड़ें", outWaBtn: "📲 स्टॉक आने पर WhatsApp करें", preBookBtn: "🔔 प्री-बुक / सूचना पाएं",
     incGst: "GST सहित", aiChat: "AI चैट", sameRate: "GST के साथ / बिना — एक ही रेट (₹0 अतिरिक्त)",
     minOrder: "न्यूनतम ऑर्डर"
@@ -1145,35 +1238,85 @@ const I18N = {
     meaningBtn: "✨ SAZOK-ৰ অৰ্থ", eventsTitle: "📢 লাইভ ইভেণ্ট আৰু পাইকাৰী অফাৰ",
     offersBar: "🏷️ পাইকাৰী অফাৰ — বেছিকৈ কিনক, বেছিকৈ বচাওক", details: "বিৱৰণ ▾", hide: "লুকুৱাওক ▴",
     bestShowcase: "🔥 বেষ্ট চেলাৰ — সৰ্বাধিক বিক্ৰী হোৱা সামগ্ৰী", upShowcase: "🚀 আহিবলগীয়া সামগ্ৰী (Upcoming)",
-    viewAll: "সকলো চাওক →", searchPh: "ইংৰাজী, হিন্দী বা অসমীয়া নাম বিচাৰক...",
-    allSubcats: "সকলো ছাব-কেটেগৰী", allStatus: "সকলো ষ্টেটাছ", tapHint: "4-ফটো গেলাৰীৰ বাবে ফটোত টেপ কৰক", packSizesLbl: "উপলব্ধ পাইকাৰী পেক চাইজ:",
+    viewAll: "সকলো চাওক →", searchPh: "সামগ্ৰী, গহনা, কাপোৰ, ইলেক্ট্ৰিক কিট বা সেৱা বিচাৰক...",
+    allSubcats: "সকলো ছাব-কেটেগৰী", allStatus: "সকলো ষ্টেটাছ", tapHint: "গেলাৰী আৰু বিৱৰণৰ বাবে ফটোত টেপ কৰক", packSizesLbl: "উপলব্ধ চাইজ / বিকল্প:",
     all: "সকলো", bestSellers: "🔥 বেষ্ট চেলাৰ", upcoming: "🚀 আহিবলগীয়া",
-    mfg: "উৎপাদন সামগ্ৰী", rep: "পুনৰ পেকিং সামগ্ৰী",
+    mfg: "উৎপাদন সামগ্ৰী", rep: "পুনৰ পেকিং সামগ্ৰী", allFoods: "সকলো খাদ্য",
     inStock: "উপলব্ধ", lowStock: "কম ষ্টক", outStock: "ষ্টক শেষ", upcomingTag: "শীঘ্ৰেই আহি আছে",
+    srvAvail: "উপলব্ধ", srvLimited: "সীমিত শ্লট", srvUnavail: "বন্ধ আছে",
+    srvTag: "সেৱা (SERVICE)", rateOnEnquiry: "দাম জানিবলৈ যোগাযোগ কৰক", bookSrvBtn: "🛠️ সেৱা বুক / WhatsApp কৰক",
+    emptyCatMsg: "এই কেটেগৰীত এতিয়া কোনো তালিকা নাই। অধিক তথ্যৰ বাবে WhatsApp কৰক!", emptyCatBtn: "💬 WhatsApp-ত সোধক",
     addBtn: "+ যোগ কৰক", outWaBtn: "📲 ষ্টক আহিলে WhatsApp কৰক", preBookBtn: "🔔 প্ৰি-বুক / খবৰ লওক",
     incGst: "GST সহ", aiChat: "AI চেট", sameRate: "GST সহ / অবিহনে — একেটাই দাম (₹0 অতিৰিক্ত)",
     minOrder: "ন্যূনতম অৰ্ডাৰ"
   }
 };
 
+const DEFAULT_CATEGORIES = [
+  { id: "foods", en: "Foods & Spices", hi: "फ़ूड और मसाले", as: "খাদ্য আৰু মছলা", icon: "🌶️", kind: "product" },
+  { id: "jewellery", en: "Jewellery", hi: "ज्वेलरी / गहने", as: "গহনা", icon: "💍", kind: "product" },
+  { id: "clothes", en: "Clothes & Apparel", hi: "कपड़े / वस्त्र", as: "কাপোৰ", icon: "👕", kind: "product" },
+  { id: "electric", en: "Electric Kit & Tools", hi: "इलेक्ट्रिक किट", as: "ইলেক্ট্ৰিক কিট", icon: "⚡", kind: "product" },
+  { id: "services", en: "Services", hi: "सेवाएँ (Services)", as: "সেৱাসমূহ", icon: "🛠️", kind: "service" }
+];
+
+const DEFAULT_SUBCATEGORIES = {
+  snacks: { mainCat: "foods", label: "Namkeen & Snacks", hiLabel: "नमकीन और स्नैक्स", asLabel: "নমকিন আৰু স্নেকছ", icon: "🥨", group: "mfg" },
+  chips: { mainCat: "foods", label: "Chips & Crisps", hiLabel: "चिप्स और क्रिस्प्स", asLabel: "চিপছ আৰু ক্ৰিস্পছ", icon: "🍟", group: "mfg" },
+  sweets: { mainCat: "foods", label: "Sweets & Traditional Mithai", hiLabel: "मिठाइयाँ और पारंपरिक मिठाई", asLabel: "মিঠাই আৰু পৰম্পৰাগত", icon: "🍬", group: "mfg" },
+  spices: { mainCat: "foods", label: "Powders & Masalas", hiLabel: "पाउडर और पिसे मसाले", asLabel: "গুড়ি মছলা", icon: "🌶️", group: "mfg" },
+  traditional: { mainCat: "foods", label: "Pickle, Papad & Traditional", hiLabel: "अचार, पापड़ और पारंपरिक", asLabel: "আচাৰ আৰু পাপৰ", icon: "🥭", group: "mfg" },
+  bakery: { mainCat: "foods", label: "Cookies & Bakery", hiLabel: "कुकीज़ और बेकरी", asLabel: "কুকিজ আৰু বেকাৰী", icon: "🍪", group: "mfg" },
+  noodles: { mainCat: "foods", label: "Pasta & Noodles", hiLabel: "पास्ता और नूडल्स", asLabel: "পাস্তা আৰু নুডুলছ", icon: "🍜", group: "mfg" },
+  flour: { mainCat: "foods", label: "Flour & Atta", hiLabel: "आटा और मैदा", asLabel: "আটা আৰু ময়দা", icon: "🌾", group: "rep" },
+  wholeSpices: { mainCat: "foods", label: "Whole Spices & Seeds", hiLabel: "साबुत मसाले और बीज", asLabel: "গোটা মছলা আৰু গুটি", icon: "🌿", group: "rep" },
+  pulses: { mainCat: "foods", label: "Pulses & Legumes", hiLabel: "दालें और चने", asLabel: "দাইল আৰু চানা", icon: "🫘", group: "rep" },
+  grains: { mainCat: "foods", label: "Rice & Flattened Rice", hiLabel: "पोहा और मुरमुरा", asLabel: "চিৰা আৰু মুড়ি", icon: "🍚", group: "rep" },
+  dryfruits: { mainCat: "foods", label: "Dry Fruits & Nuts", hiLabel: "सूखे मेवे (ड्राई फ्रूट्स)", asLabel: "শুকান ফল আৰু বাদাম", icon: "🥜", group: "rep" },
+  grocery: { mainCat: "foods", label: "Tea, Sugar & Grocery", hiLabel: "चाय, चीनी और किराना", asLabel: "চাহ, চেনি আৰু গেলামাল", icon: "🛒", group: "rep" },
+  fryums: { mainCat: "foods", label: "Fryums & Frying Snacks", hiLabel: "फ्रायम्स और तलने वाले स्नैक्स", asLabel: "ফ্ৰাইমছ", icon: "🍥", group: "rep" },
+  j_necklace: { mainCat: "jewellery", label: "Necklace & Sets", hiLabel: "हार और सेट", asLabel: "নেকলেছ আৰু ছেট", icon: "📿" },
+  j_earrings: { mainCat: "jewellery", label: "Earrings & Jhumka", hiLabel: "झुमके और ईयररिंग्स", asLabel: "কাণফুলি", icon: "✨" },
+  j_bangles: { mainCat: "jewellery", label: "Bangles & Bracelets", hiLabel: "चूड़ियाँ और कंगन", asLabel: "খাৰু আৰু ব্ৰেচলেট", icon: "💫" },
+  j_rings: { mainCat: "jewellery", label: "Rings", hiLabel: "अंगूठियाँ", asLabel: "আঙঠি", icon: "💍" },
+  j_bridal: { mainCat: "jewellery", label: "Bridal & Traditional", hiLabel: "ब्राइडल और पारंपरिक", asLabel: "কইনা আৰু পৰম্পৰাগত", icon: "👑" },
+  c_men: { mainCat: "clothes", label: "Men's Wear", hiLabel: "पुरुषों के कपड़े", asLabel: "পুৰুষৰ কাপোৰ", icon: "👔" },
+  c_women: { mainCat: "clothes", label: "Women's Wear", hiLabel: "महिलाओं के कपड़े", asLabel: "মহিলাৰ কাপোৰ", icon: "👗" },
+  c_kids: { mainCat: "clothes", label: "Kids' Wear", hiLabel: "बच्चों के कपड़े", asLabel: "শিশুৰ কাপোৰ", icon: "🧒" },
+  c_ethnic: { mainCat: "clothes", label: "Ethnic & Traditional", hiLabel: "एथनिक और पारंपरिक", asLabel: "পৰম্পৰাগত সাজপাৰ", icon: "🥻" },
+  c_daily: { mainCat: "clothes", label: "Daily & Casual Wear", hiLabel: "डेली और कैजुअल", asLabel: "দৈনন্দিন কাপোৰ", icon: "👕" },
+  e_kits: { mainCat: "electric", label: "Electric & Wiring Kits", hiLabel: "वायरिंग और इलेक्ट्रिक किट", asLabel: "ৱায়াৰিং কিট", icon: "🧰" },
+  e_lights: { mainCat: "electric", label: "LED & Lighting", hiLabel: "एलईडी और लाइटिंग", asLabel: "এলইডি আৰু লাইটিং", icon: "💡" },
+  e_switches: { mainCat: "electric", label: "Switches & Sockets", hiLabel: "स्विच और सॉकेट", asLabel: "ছুইচ আৰু চকেট", icon: "🔌" },
+  e_tools: { mainCat: "electric", label: "Tools & Testers", hiLabel: "टूल्स और टेस्टर", asLabel: "সঁজুলি আৰু টেষ্টাৰ", icon: "🪛" },
+  e_parts: { mainCat: "electric", label: "Motors & Spare Parts", hiLabel: "मोटर और स्पेयर पार्ट्स", asLabel: "মটৰ আৰু পাৰ্টছ", icon: "⚙️" },
+  s_repair: { mainCat: "services", label: "Repair & Maintenance", hiLabel: "रिपेयर और मेंटेनेंस", asLabel: "মেৰামতি সেৱা", icon: "🔧" },
+  s_install: { mainCat: "services", label: "Installation & Fitting", hiLabel: "इंस्टॉलेशन और फिटिंग", asLabel: "ইনষ্টলেশ্বন সেৱা", icon: "⚡" },
+  s_custom: { mainCat: "services", label: "Custom Order & Packing", hiLabel: "कस्टम ऑर्डर और पैकिंग", asLabel: "কাষ্টম অৰ্ডাৰ আৰু পেকিং", icon: "📦" },
+  s_other: { mainCat: "services", label: "Other Local Services", hiLabel: "अन्य सेवाएँ", asLabel: "অন্যান্য সেৱা", icon: "🤝" }
+};
+
+function cloneDefaults(obj) { return JSON.parse(JSON.stringify(obj)); }
+
 const DEFAULT_CFG = {
-  storeName: "SAZOK FOODS & SPICES",
+  storeName: "SAZOK",
+  brandSubtitle: "STORE & SERVICES",
   tagline: "Quality Jo Dikhe, Swad Jo Yaad Rahe",
-  location: "Tinsukia, Assam • Wholesale & Bulk Supply",
+  location: "Tinsukia, Assam • Products, Wholesale & Services",
   address: "Tinsukia, Assam - 786125",
   deliveryNotice: "Delivery: Only Nearest Area",
   tickerEnabled: true,
-  announcement: "🚚 Wholesale Dispatch Active • Same-Rate GST Inclusive Billing • Direct Factory Rates",
+  announcement: "🚚 Wholesale & Retail Active • Foods, Jewellery, Clothes, Electric Kits & Services • Same-Rate GST Billing",
   whatsapp: "916026509939",
-  waPrefix: "Wholesale WhatsApp Order:",
+  waPrefix: "WhatsApp Order / Enquiry:",
   upiId: "6026509939@ybl",
   sellerGstin: "18AABCS1429B1Z5",
   defaultGst: 5,
-  footerCopy: "© SAZOK FOODS & SPICES",
+  footerCopy: "© SAZOK",
   customLogo: "",
   showMeaning: true,
   orderMode: "on", orderOpenTime: "09:00", orderCloseTime: "18:00",
-  aboutUs: "SAZOK FOODS & SPICES supplies wholesale food and spice products.",
+  aboutUs: "SAZOK offers quality products and services across Foods & Spices, Jewellery, Clothes, Electric Kits, and local services.",
   privacyPolicy: "We use customer details only to process orders and communicate about delivery. We do not sell customer information.",
   paymentProcess: "Payment options: UPI / Online, Cash on Delivery (where available), and approved wholesale credit. Confirm payment details with us before transfer.",
   deliveryProcess: "Delivery is currently available in the nearest service areas. Delivery timing and charges are confirmed after order review.",
@@ -1193,10 +1336,12 @@ const DEFAULT_CFG = {
   customHash: "#sazok-owner",
   bulkSlabs: [{ min: 10, pct: 5 }, { min: 25, pct: 10 }, { min: 50, pct: 15 }],
   billSlabs: [{ min: 5000, pct: 3 }, { min: 10000, pct: 6 }, { min: 25000, pct: 10 }],
+  categories: cloneDefaults(DEFAULT_CATEGORIES),
+  subcategories: cloneDefaults(DEFAULT_SUBCATEGORIES),
   meaning: {
-    en: "SAZOK is a newly coined modern brand name (like Zomato or Swiggy), crafted by combining the feel of two words:\n• Sa (Swad / Saaf) — Great taste and clean, hygienic quality.\n• Zok (Zayka / Shauk) — Authentic culinary flavour and passion for good food.\n• Foods & Spices — Manufacturing & packing clean, pure, flavourful food products.",
-    hi: "SAZOK कोई पुराना डिक्शनरी शब्द नहीं है—यह एक नया बनाया गया (coined) आधुनिक ब्रांड नाम है, जिसे दो शब्दों के भाव को मिलाकर बनाया गया है:\n• Sa (स्वाद / साफ़) — अच्छा स्वाद और साफ़-सुथरी शुद्ध क्वालिटी।\n• Zok (ज़ायका / शौक़) — खाने का असली ज़ायका और शौक़।\n• Foods & Spices — साफ़, शुद्ध और ज़ायकेदार फ़ूड प्रोडक्ट्स का उत्पादन।",
-    as: "SAZOK কোনো পুৰণি অভিধানৰ শব্দ নহয়—ই এটা নতুনকৈ সৃষ্টি কৰা আধুনিক ব্ৰেণ্ড নাম, যাক দুটা শব্দৰ অনুভৱ মিলাই তৈয়াৰ কৰা হৈছে:\n• Sa (স্বাদ / চাফা) — উৎকৃষ্ট স্বাদ আৰু পৰিষ্কাৰ-পৰিচ্ছন্ন গুণগত মান।\n• Zok (জায়কা / চখ) — খাদ্যৰ প্ৰকৃত সোৱাদ আৰু চখ।\n• Foods & Spices — চাফা, বিশুদ্ধ আৰু সোৱাদযুক্ত খাদ্য সামগ্ৰীৰ উৎপাদন।"
+    en: "SAZOK is a newly coined modern brand name (like Zomato or Swiggy), crafted by combining the feel of two words:\n• Sa (Swad / Saaf) — Clean quality, trust, and great taste.\n• Zok (Zayka / Shauk) — Passion for great products & lifestyle.\n• SAZOK — Bringing Foods & Spices, Jewellery, Clothes, Electric Kits & local Services together under one name.",
+    hi: "SAZOK कोई पुराना डिक्शनरी शब्द नहीं है—यह एक नया बनाया गया आधुनिक ब्रांड नाम है, जिसे दो शब्दों के भाव को मिलाकर बनाया गया है:\n• Sa (स्वाद / साफ़) — साफ़-सुथरी शुद्ध क्वालिटी और भरोसा।\n• Zok (ज़ायका / शौक़) — अच्छे प्रोडक्ट्स और पसंद का असली ज़ायका व शौक़।\n• SAZOK — फ़ूड और मसाले, ज्वेलरी, कपड़े, इलेक्ट्रिक किट और सेवाएँ एक ही भरोसेमंद नाम के तहत।",
+    as: "SAZOK কোনো পুৰণি অভিধানৰ শব্দ নহয়—ই এটা নতুনকৈ সৃষ্টি কৰা আধুনিক ব্ৰেণ্ড নাম, যাক দুটা শব্দৰ অনুভৱ মিলাই তৈয়াৰ কৰা হৈছে:\n• Sa (স্বাদ / চাফা) — পৰিষ্কাৰ গুণগত মান আৰু বিশ্বাস।\n• Zok (জায়কা / চখ) — ভাল সামগ্ৰী আৰু পছন্দৰ প্ৰকৃত চখ।\n• SAZOK — খাদ্য আৰু মছলা, গহনা, কাপোৰ, ইলেক্ট্ৰিক কিট আৰু সেৱাসমূহ এটা বিশ্বাসযোগ্য নামৰ অধীনত।"
   }
 };
 
@@ -1341,11 +1486,30 @@ const HINDI_PRODUCT_NAMES = {
   r31: "देसी / काला चना"
 };
 
+const PRODUCT_SUBCATEGORY = {
+  m1:"snacks",m11:"snacks",m3:"snacks",m7:"snacks",m14:"snacks",m16:"snacks",m17:"snacks",m24:"snacks",m25:"snacks",m30:"snacks",m31:"snacks",m32:"snacks",
+  m4:"chips",m5:"chips",m35:"chips",
+  m8:"sweets",m9:"sweets",m26:"sweets",m34:"sweets",m36:"sweets",
+  m6:"spices",m10:"spices",m13:"spices",m19:"spices",m20:"spices",m21:"spices",m27:"spices",
+  m2:"traditional",m12:"traditional",m15:"traditional",m18:"traditional",m33:"traditional",
+  m28:"bakery",m29:"bakery",
+  m22:"noodles",m23:"noodles",
+  r1:"flour",r2:"flour",
+  r4:"wholeSpices",r5:"wholeSpices",r6:"wholeSpices",r7:"wholeSpices",r8:"wholeSpices",r9:"wholeSpices",r10:"wholeSpices",r16:"wholeSpices",r17:"wholeSpices",r18:"wholeSpices",r19:"wholeSpices",r20:"wholeSpices",r21:"wholeSpices",r24:"wholeSpices",
+  r12:"pulses",r13:"pulses",r14:"pulses",r22:"pulses",r23:"pulses",r25:"pulses",r26:"pulses",r31:"pulses",
+  r11:"grains",r28:"grains",
+  r27:"dryfruits",r29:"dryfruits",
+  r3:"grocery",r15:"grocery",
+  r30:"fryums"
+};
+
 function buildDefaultProducts() {
   return RAW_ITEMS.map(r => ({
-    id: r[0], cat: r[1], enName: r[2], hiName: HINDI_PRODUCT_NAMES[r[0]] || r[2], asName: r[3], price: 0, mrp: 0,
+    id: r[0], cat: r[1], mainCat: "foods", itemType: "product",
+    subCat: PRODUCT_SUBCATEGORY[r[0]] || (r[1] === "mfg" ? "snacks" : "grocery"),
+    enName: r[2], hiName: HINDI_PRODUCT_NAMES[r[0]] || r[2], asName: r[3], price: 0, mrp: 0,
     gst: 0, hsn: "", emoji: r[7], bestseller: false, upcoming: false,
-    details: r[10], unit: "Pack", status: "in", upcomingNote: "",
+    details: r[10], unit: "Pack", status: "in", upcomingNote: "", serviceNote: "",
     images: [], videoUrl: "", variants: [{ label: "Pack", price: 0, stock: "in" }]
   }));
 }
@@ -1360,6 +1524,7 @@ let ads = [
 let lang = "en";
 let gridCols = 2;
 let catFilter = "all";
+let foodGroupFilter = "all";
 let subCatFilter = "all";
 let stockFilter = "all";
 let selectedVarIdx = {};
@@ -1412,7 +1577,7 @@ function initPwaSupport() {
     ctx.fillRect(76, 330, 360, 54);
     ctx.fillStyle = "#42060e";
     ctx.font = "900 28px Arial, sans-serif";
-    ctx.fillText("FOODS & SPICES", 256, 366);
+    ctx.fillText("STORE & SERVICES", 256, 366);
 
     pwaIconDataUrl = c.toDataURL("image/png");
     document.getElementById("pwaIconLink").href = pwaIconDataUrl;
@@ -1421,7 +1586,7 @@ function initPwaSupport() {
     document.getElementById("pwaGuideIcon").src = pwaIconDataUrl;
 
     const manifestObj = {
-      name: "SAZOK FOODS & SPICES — Wholesale Store",
+      name: "SAZOK — Store & Services",
       short_name: "SAZOK",
       start_url: "./",
       display: "standalone",
@@ -1505,6 +1670,10 @@ async function idbSet(key, val) {
 }
 
 function normalizeConfig(c) {
+  if (!c.storeName || c.storeName === "SAZOK FOODS & SPICES") c.storeName = "SAZOK";
+  if (!c.footerCopy || c.footerCopy === "© SAZOK FOODS & SPICES") c.footerCopy = "© SAZOK";
+  if (!c.brandSubtitle) c.brandSubtitle = "STORE & SERVICES";
+  if (!c.location || c.location === "Tinsukia, Assam • Wholesale & Bulk Supply") c.location = "Tinsukia, Assam • Products, Wholesale & Services";
   if (!c.invoicePrefix || c.invoicePrefix === "SAZOK-") c.invoicePrefix = "S-";
   if (!c.nextInvoiceNum || c.nextInvoiceNum < 1) c.nextInvoiceNum = 1;
   if (!c.logoOpenMode) c.logoOpenMode = c.enableHoldTrigger === false ? "off" : "hold";
@@ -1512,6 +1681,24 @@ function normalizeConfig(c) {
   if (!c.logoTapCount) c.logoTapCount = 5;
   if (!c.footerVaultMode || c.footerVaultMode === "tap" || c.footerVaultMode === "hold") c.footerVaultMode = "off";
   if (!c.customHash) c.customHash = "#sazok-owner";
+
+  // Ensure default multi-categories exist without removing any Owner-added categories
+  if (!Array.isArray(c.categories) || !c.categories.length) {
+    c.categories = cloneDefaults(DEFAULT_CATEGORIES);
+  } else {
+    const existingIds = new Set(c.categories.map(x => x && x.id).filter(Boolean));
+    DEFAULT_CATEGORIES.forEach(dc => {
+      if (!existingIds.has(dc.id)) c.categories.push(cloneDefaults(dc));
+    });
+  }
+  if (!c.subcategories || typeof c.subcategories !== "object") {
+    c.subcategories = cloneDefaults(DEFAULT_SUBCATEGORIES);
+  } else {
+    const deletedSubs = new Set(Array.isArray(c.deletedSubcats) ? c.deletedSubcats : []);
+    Object.entries(DEFAULT_SUBCATEGORIES).forEach(([k, v]) => {
+      if (!c.subcategories[k] && !deletedSubs.has(k)) c.subcategories[k] = cloneDefaults(v);
+    });
+  }
   document.documentElement.style.setProperty("--hold-ms", c.holdDurationMs + "ms");
 }
 
@@ -1524,6 +1711,9 @@ function mergeCatalog(savedList) {
       if (!map.has(item.id) && !String(item.id).startsWith("custom_")) return;
       const merged = Object.assign({}, base, item);
       if (!merged.hiName || !String(merged.hiName).trim()) merged.hiName = base.hiName || HINDI_PRODUCT_NAMES[item.id] || merged.enName || "";
+      if (!merged.mainCat) merged.mainCat = (merged.cat === "mfg" || merged.cat === "rep") ? "foods" : (merged.cat || "foods");
+      if (!merged.itemType) merged.itemType = merged.mainCat === "services" ? "service" : "product";
+      if (!merged.subCat) merged.subCat = base.subCat || PRODUCT_SUBCATEGORY[item.id] || "";
       if (item.badge === "bestseller") merged.bestseller = true;
       if (!Array.isArray(merged.variants) || !merged.variants.length) {
         merged.variants = base.variants || [{ label: merged.unit || "Pack", price: merged.price, stock: merged.status || "in" }];
@@ -1647,10 +1837,13 @@ function renderAllStorefront() {
   tk.classList.toggle("hidden", cfg.tickerEnabled === false || !cfg.announcement);
   tk.textContent = cfg.announcement;
 
+  document.title = `${cfg.storeName || "SAZOK"} — ${cfg.brandSubtitle || "Store & Services"}`;
   const safeCustomLogo = safeUrl(cfg.customLogo);
   if (safeCustomLogo) {
     document.getElementById("heroLogoContainer").innerHTML = `<img src="${escHtml(safeCustomLogo)}" alt="${escHtml(cfg.storeName)}" style="max-height:110px;border-radius:12px;margin:0 auto;">`;
   } else {
+    const svgSub = document.getElementById("svgSubtitle");
+    if (svgSub) svgSub.textContent = (cfg.brandSubtitle || "STORE & SERVICES").toUpperCase();
     const svgTl = document.getElementById("svgTagline");
     if (svgTl) svgTl.textContent = cfg.tagline;
   }
@@ -1761,11 +1954,14 @@ function buildProductCardHtml(p, isCompactShowcase) {
   const price = Number(curVar.price || p.price);
   const mrp = Math.round(price * 1.15);
   const imgs = Array.isArray(p.images) ? p.images : [];
+  const isSrv = isServiceItem(p);
   const isUp = !!p.upcoming;
   const isOut = !isUp && (p.status === "out" || curVar.stock === "out");
 
   const stCls = isUp ? "st-up" : isOut ? "st-out" : p.status === "low" ? "st-low" : "st-in";
-  const stTxt = isUp ? t.upcomingTag : isOut ? t.outStock : p.status === "low" ? t.lowStock : t.inStock;
+  const stTxt = isUp ? t.upcomingTag
+    : isSrv ? (isOut ? (t.srvUnavail || t.outStock) : p.status === "low" ? (t.srvLimited || t.lowStock) : (t.srvAvail || t.inStock))
+    : (isOut ? t.outStock : p.status === "low" ? t.lowStock : t.inStock);
 
   const key = `${p.id}::${curVar.label}`;
   const inCart = cart.find(c => c.key === key);
@@ -1777,12 +1973,16 @@ function buildProductCardHtml(p, isCompactShowcase) {
   let actionHtml = "";
   if (isUp) {
     actionHtml = `<button class="btn-prebook" onclick="preBookOrNotify('${safePid}',${vIdx},true)">${t.preBookBtn}</button>`;
+  } else if (isSrv && (isOut || price <= 0)) {
+    actionHtml = `<button class="btn-srv" onclick="bookServiceOnWa('${safePid}',${vIdx})">${t.bookSrvBtn || "🛠️ Book / Enquire on WhatsApp"}</button>`;
   } else if (isOut) {
     actionHtml = `<button class="btn-out-wa" onclick="preBookOrNotify('${safePid}',${vIdx},false)">${t.outWaBtn}</button>`;
   } else if (qty > 0) {
     actionHtml = `<div class="stepper"><button class="sbtn" onclick="changeQty('${safePid}',${vIdx},-1)">−</button><span class="snum">${qty}</span><button class="sbtn" onclick="changeQty('${safePid}',${vIdx},1)">+</button></div>`;
   } else {
-    actionHtml = `<button class="btn-add" onclick="changeQty('${safePid}',${vIdx},1)">${t.addBtn}</button>`;
+    actionHtml = isSrv
+      ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;"><button class="btn-add" onclick="changeQty('${safePid}',${vIdx},1)">${t.addBtn}</button><button class="btn-srv" onclick="bookServiceOnWa('${safePid}',${vIdx})">💬 Book</button></div>`
+      : `<button class="btn-add" onclick="changeQty('${safePid}',${vIdx},1)">${t.addBtn}</button>`;
   }
 
   const namesHtml = lang === "hi"
@@ -1793,6 +1993,7 @@ function buildProductCardHtml(p, isCompactShowcase) {
     <article class="${isCompactShowcase ? "sc-card" : "pcard"}">
       <div class="pmedia" onclick="openDetailModal('${safePid}')">
         <div class="p-ribbons">
+          ${isSrv ? `<span class="rib rib-srv">🛠️ ${t.srvTag || "SERVICE"}</span>` : ""}
           ${p.bestseller ? `<span class="rib rib-best">🔥 BEST SELLER</span>` : ""}
           ${isUp ? `<span class="rib rib-up">🚀 UPCOMING</span>` : ""}
         </div>
@@ -1804,6 +2005,7 @@ function buildProductCardHtml(p, isCompactShowcase) {
           ${namesHtml}
           ${!isCompactShowcase ? `<span class="p-subcat">${escHtml(getSubcategoryLabel(p))}</span>` : ""}
           ${p.details ? `<div class="p-tagline">💬 ${escHtml(p.details)}</div>` : ""}
+          ${isSrv && p.serviceNote ? `<div class="p-srv-note">📍 ${escHtml(p.serviceNote)}</div>` : ""}
           ${isUp && p.upcomingNote ? `<div class="p-upnote">⏳ ${escHtml(p.upcomingNote)}</div>` : ""}
           ${!isCompactShowcase ? `<div class="p-hint">${t.tapHint || "Tap photo for 4-angle gallery"}</div>` : ""}
         </div>
@@ -1811,11 +2013,11 @@ function buildProductCardHtml(p, isCompactShowcase) {
           <div class="var-row">
             ${vars.map((v, i) => `<button class="vpill ${i === vIdx ? "active" : ""}" onclick="selectVariant('${safePid}',${i})">${escHtml(v.label)}</button>`).join("")}
           </div>
-          ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="font-size:10px;color:var(--muted);font-weight:800;margin:2px 0 4px;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} ${lang === "hi" ? "पैकेट/कार्टन • कार्टन" : "packets/carton • Carton"} ₹${m.cartonPrice.toFixed(2)}` : ""}${m.cartonPacks > 0 && m.piecesPerPack > 0 ? " • " : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} ${lang === "hi" ? "पीस/पैकेट" : "pcs/packet"} • ₹${m.perPiece.toFixed(2)}/${lang === "hi" ? "पीस" : "piece"}` : ""}</div>` : ""; })()}
+          ${isSrv ? "" : (() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="font-size:10px;color:var(--muted);font-weight:800;margin:2px 0 4px;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} ${lang === "hi" ? "पैकेट/कार्टन • कार्टन" : "packets/carton • Carton"} ₹${m.cartonPrice.toFixed(2)}` : ""}${m.cartonPacks > 0 && m.piecesPerPack > 0 ? " • " : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} ${lang === "hi" ? "पीस/पैकेट" : "pcs/packet"} • ₹${m.perPiece.toFixed(2)}/${lang === "hi" ? "पीस" : "piece"}` : ""}</div>` : ""; })()}
           <div class="price-row" style="margin:4px 0 6px;">
-            <span class="p-price">₹${price.toLocaleString("en-IN")}</span>
-            <span class="p-mrp">₹${mrp.toLocaleString("en-IN")}</span>
-            <span class="p-gst-tag">${t.incGst} ${p.gst}%</span>
+            ${isSrv && price <= 0
+              ? `<span class="p-price" style="font-size:12px;color:#0f766e;">${escHtml(t.rateOnEnquiry || "Rate on Enquiry")}</span>`
+              : `<span class="p-price">₹${price.toLocaleString("en-IN")}</span>${price > 0 ? `<span class="p-mrp">₹${mrp.toLocaleString("en-IN")}</span>` : ""}${Number(p.gst) > 0 ? `<span class="p-gst-tag">${t.incGst} ${Number(p.gst)}%</span>` : ""}`}
           </div>
           ${actionHtml}
         </div>
@@ -1832,85 +2034,194 @@ function renderShowcases() {
   document.getElementById("upcomingTrack").innerHTML = upItems.map(p => buildProductCardHtml(p, true)).join("");
 }
 
-const SUBCATEGORY_META = {
-  snacks: { label: "Namkeen & Snacks", hiLabel: "नमकीन और स्नैक्स", icon: "🥨", group: "mfg" },
-  chips: { label: "Chips & Crisps", hiLabel: "चिप्स और क्रिस्प्स", icon: "🍟", group: "mfg" },
-  sweets: { label: "Sweets & Traditional Mithai", hiLabel: "मिठाइयाँ और पारंपरिक मिठाई", icon: "🍬", group: "mfg" },
-  spices: { label: "Powders & Masalas", hiLabel: "पाउडर और पिसे मसाले", icon: "🌶️", group: "mfg" },
-  traditional: { label: "Pickle, Papad & Traditional", hiLabel: "अचार, पापड़ और पारंपरिक", icon: "🥭", group: "mfg" },
-  bakery: { label: "Cookies & Bakery", hiLabel: "कुकीज़ और बेकरी", icon: "🍪", group: "mfg" },
-  noodles: { label: "Pasta & Noodles", hiLabel: "पास्ता और नूडल्स", icon: "🍜", group: "mfg" },
-  flour: { label: "Flour & Atta", hiLabel: "आटा और मैदा", icon: "🌾", group: "rep" },
-  wholeSpices: { label: "Whole Spices & Seeds", hiLabel: "साबुत मसाले और बीज", icon: "🌿", group: "rep" },
-  pulses: { label: "Pulses & Legumes", hiLabel: "दालें और चने", icon: "🫘", group: "rep" },
-  grains: { label: "Rice & Flattened Rice", hiLabel: "पोहा और मुरमुरा", icon: "🍚", group: "rep" },
-  dryfruits: { label: "Dry Fruits & Nuts", hiLabel: "सूखे मेवे (ड्राई फ्रूट्स)", icon: "🥜", group: "rep" },
-  grocery: { label: "Tea, Sugar & Grocery", hiLabel: "चाय, चीनी और किराना", icon: "🛒", group: "rep" },
-  fryums: { label: "Fryums & Frying Snacks", hiLabel: "फ्रायम्स और तलने वाले स्नैक्स", icon: "🍥", group: "rep" }
-};
-const PRODUCT_SUBCATEGORY = {
-  m1:"snacks",m11:"snacks",m3:"snacks",m7:"snacks",m14:"snacks",m16:"snacks",m17:"snacks",m24:"snacks",m25:"snacks",m30:"snacks",m31:"snacks",m32:"snacks",
-  m4:"chips",m5:"chips",m35:"chips",
-  m8:"sweets",m9:"sweets",m26:"sweets",m34:"sweets",m36:"sweets",
-  m6:"spices",m10:"spices",m13:"spices",m19:"spices",m20:"spices",m21:"spices",m27:"spices",
-  m2:"traditional",m12:"traditional",m15:"traditional",m18:"traditional",m33:"traditional",
-  m28:"bakery",m29:"bakery",
-  m22:"noodles",m23:"noodles",
-  r1:"flour",r2:"flour",
-  r4:"wholeSpices",r5:"wholeSpices",r6:"wholeSpices",r7:"wholeSpices",r8:"wholeSpices",r9:"wholeSpices",r10:"wholeSpices",r16:"wholeSpices",r17:"wholeSpices",r18:"wholeSpices",r19:"wholeSpices",r20:"wholeSpices",r21:"wholeSpices",r24:"wholeSpices",
-  r12:"pulses",r13:"pulses",r14:"pulses",r22:"pulses",r23:"pulses",r25:"pulses",r26:"pulses",r31:"pulses",
-  r11:"grains",r28:"grains",
-  r27:"dryfruits",r29:"dryfruits",
-  r3:"grocery",r15:"grocery",
-  r30:"fryums"
-};
-function getSubcategoryKey(p) { return PRODUCT_SUBCATEGORY[p.id] || (p.cat === "mfg" ? "snacks" : "grocery"); }
-function getSubcategoryLabel(p) { const m = SUBCATEGORY_META[getSubcategoryKey(p)]; return `${m.icon} ${lang === "hi" && m.hiLabel ? m.hiLabel : m.label}`; }
-function setMainCategoryFilter(id) { catFilter = id; subCatFilter = "all"; renderCatalog(); }
+
+function getCategories() {
+  return Array.isArray(cfg.categories) && cfg.categories.length ? cfg.categories : DEFAULT_CATEGORIES;
+}
+function getSubcategoriesObj() {
+  return (cfg.subcategories && typeof cfg.subcategories === "object") ? cfg.subcategories : DEFAULT_SUBCATEGORIES;
+}
+function getCatDisplayName(catObj) {
+  if (!catObj) return "";
+  if (lang === "hi") return catObj.hi || catObj.en || "";
+  if (lang === "as") return catObj.as || catObj.en || "";
+  return catObj.en || "";
+}
+function getSubCatDisplayName(meta) {
+  if (!meta) return "";
+  if (lang === "hi") return meta.hiLabel || meta.label || "";
+  if (lang === "as") return meta.asLabel || meta.label || "";
+  return meta.label || "";
+}
+function getMainCatKey(p) {
+  const cats = getCategories();
+  if (p.mainCat && cats.some(c => c.id === p.mainCat)) return p.mainCat;
+  if (p.cat === "mfg" || p.cat === "rep") return "foods";
+  if (p.cat && cats.some(c => c.id === p.cat)) return p.cat;
+  if (p.itemType === "service") return "services";
+  return cats[0] ? cats[0].id : "foods";
+}
+function getMainCatObj(p) {
+  const key = getMainCatKey(p);
+  return getCategories().find(c => c.id === key) || { id: key, en: key, hi: key, as: key, icon: "📦", kind: "product" };
+}
+function isServiceItem(p) {
+  if (!p) return false;
+  if (p.itemType === "service") return true;
+  if (p.itemType === "product") return false;
+  const mc = getMainCatObj(p);
+  return mc.kind === "service" || p.cat === "services";
+}
+function getSubcategoryKey(p) {
+  const subs = getSubcategoriesObj();
+  if (p.subCat && subs[p.subCat]) return p.subCat;
+  if (PRODUCT_SUBCATEGORY[p.id] && subs[PRODUCT_SUBCATEGORY[p.id]]) return PRODUCT_SUBCATEGORY[p.id];
+  const mc = getMainCatKey(p);
+  if (mc === "foods") return p.cat === "rep" ? "grocery" : "snacks";
+  const first = Object.entries(subs).find(([, m]) => m && m.mainCat === mc);
+  return first ? first[0] : "";
+}
+function getSubcategoryLabel(p) {
+  const subs = getSubcategoriesObj();
+  const sk = getSubcategoryKey(p);
+  const m = sk ? subs[sk] : null;
+  if (m) return `${m.icon || "📦"} ${getSubCatDisplayName(m)}`;
+  const mc = getMainCatObj(p);
+  return `${mc.icon || "📦"} ${getCatDisplayName(mc)}`;
+}
+function getCategoryBadgeText(p) {
+  const mc = getMainCatObj(p);
+  return `${mc.icon || "📦"} ${getCatDisplayName(mc)}`;
+}
+function setMainCategoryFilter(id) {
+  catFilter = id;
+  foodGroupFilter = "all";
+  subCatFilter = "all";
+  renderCatalog();
+}
+function setFoodGroupFilter(grp) {
+  foodGroupFilter = grp;
+  subCatFilter = "all";
+  renderCatalog();
+}
 function renderCatalog() {
   const t = I18N[lang] || I18N.en;
+  const cats = getCategories();
+  const subs = getSubcategoriesObj();
   const bestCnt = products.filter(p => p.bestseller).length;
   const upCnt = products.filter(p => p.upcoming).length;
-  const mfgCnt = products.filter(p => p.cat === "mfg").length;
-  const repCnt = products.filter(p => p.cat === "rep").length;
 
-  document.getElementById("catChipsRow").innerHTML = [
+  const chipItems = [
     { id: "all", lbl: `${t.all} (${products.length})` },
     { id: "bestsellers", lbl: `${t.bestSellers} (${bestCnt})` },
-    { id: "upcoming", lbl: `${t.upcoming} (${upCnt})` },
-    { id: "mfg", lbl: `${t.mfg} (${mfgCnt})` },
-    { id: "rep", lbl: `${t.rep} (${repCnt})` }
-  ].map(c => `<button class="chip ${catFilter === c.id ? "active" : ""}" onclick="setMainCategoryFilter('${c.id}')">${c.lbl}</button>`).join("");
+    { id: "upcoming", lbl: `${t.upcoming} (${upCnt})` }
+  ];
+  cats.forEach(c => {
+    const cnt = products.filter(p => getMainCatKey(p) === c.id).length;
+    chipItems.push({ id: "cat:" + c.id, lbl: `${c.icon || "📦"} ${getCatDisplayName(c)} (${cnt})` });
+  });
 
-  const availableSubcats = Object.entries(SUBCATEGORY_META).filter(([key, meta]) => catFilter === "mfg" || catFilter === "rep" ? meta.group === catFilter : true);
+  document.getElementById("catChipsRow").innerHTML = chipItems
+    .map(c => `<button class="chip ${catFilter === c.id ? "active" : ""}" onclick="setMainCategoryFilter('${escHtml(c.id)}')">${escHtml(c.lbl)}</button>`).join("");
+
+  const activeMainId = catFilter.startsWith("cat:") ? catFilter.slice(4) : null;
+
+  // Optional Manufacturing / Repacking quick toggle inside Foods & Spices
+  const foodGrpRow = document.getElementById("foodGrpChipsRow");
+  if (foodGrpRow) {
+    if (activeMainId === "foods") {
+      const fProds = products.filter(p => getMainCatKey(p) === "foods");
+      const mfgCnt = fProds.filter(p => p.cat === "mfg").length;
+      const repCnt = fProds.filter(p => p.cat === "rep").length;
+      foodGrpRow.classList.remove("hidden");
+      foodGrpRow.innerHTML = [
+        { id: "all", lbl: `${t.allFoods || "All Foods"} (${fProds.length})` },
+        { id: "mfg", lbl: `${t.mfg} (${mfgCnt})` },
+        { id: "rep", lbl: `${t.rep} (${repCnt})` }
+      ].map(g => `<button class="chip chip-foodgrp ${foodGroupFilter === g.id ? "active" : ""}" onclick="setFoodGroupFilter('${g.id}')">${escHtml(g.lbl)}</button>`).join("");
+    } else {
+      foodGrpRow.classList.add("hidden");
+      foodGrpRow.innerHTML = "";
+    }
+  }
+
+  // Contextual Subcategory chips
+  const availableSubcats = Object.entries(subs).filter(([key, meta]) => {
+    if (!meta) return false;
+    const mc = meta.mainCat || "foods";
+    if (activeMainId) {
+      if (mc !== activeMainId) return false;
+      if (activeMainId === "foods" && foodGroupFilter !== "all" && meta.group && meta.group !== foodGroupFilter) return false;
+      return true;
+    }
+    return products.some(p => getSubcategoryKey(p) === key);
+  });
+
   const subRow = document.getElementById("subCatChipsRow");
-  subRow.innerHTML = `<button class="chip ${subCatFilter === "all" ? "active" : ""}" onclick="subCatFilter='all';renderCatalog()">${t.allSubcats || "All Subcategories"}</button>` + availableSubcats.map(([key, meta]) => {
-    const count = products.filter(p => getSubcategoryKey(p) === key && (catFilter === "mfg" || catFilter === "rep" ? p.cat === catFilter : true)).length;
-    return `<button class="chip ${subCatFilter === key ? "active" : ""}" onclick="subCatFilter='${key}';renderCatalog()">${meta.icon} ${lang === "hi" && meta.hiLabel ? meta.hiLabel : meta.label} (${count})</button>`;
-  }).join("");
+  if (availableSubcats.length) {
+    subRow.classList.remove("hidden");
+    subRow.innerHTML = `<button class="chip ${subCatFilter === "all" ? "active" : ""}" onclick="subCatFilter='all';renderCatalog()">${escHtml(t.allSubcats || "All Subcategories")}</button>` + availableSubcats.map(([key, meta]) => {
+      const count = products.filter(p => {
+        if (getSubcategoryKey(p) !== key) return false;
+        if (activeMainId && getMainCatKey(p) !== activeMainId) return false;
+        if (activeMainId === "foods" && foodGroupFilter !== "all" && p.cat !== foodGroupFilter) return false;
+        return true;
+      }).length;
+      return `<button class="chip ${subCatFilter === key ? "active" : ""}" onclick="subCatFilter='${escHtml(key)}';renderCatalog()">${escHtml(meta.icon || "📦")} ${escHtml(getSubCatDisplayName(meta))} (${count})</button>`;
+    }).join("");
+  } else {
+    subRow.classList.add("hidden");
+    subRow.innerHTML = "";
+  }
 
   document.getElementById("stockChipsRow").innerHTML = [
     { id: "all", lbl: t.allStatus || "All Status" },
-    { id: "in", lbl: t.inStock },
-    { id: "low", lbl: t.lowStock },
-    { id: "out", lbl: t.outStock }
-  ].map(s => `<button class="chip ${stockFilter === s.id ? "gold" : ""}" onclick="stockFilter='${s.id}';renderCatalog()">${s.lbl}</button>`).join("");
+    { id: "in", lbl: activeMainId && (cats.find(c => c.id === activeMainId)?.kind === "service") ? (t.srvAvail || t.inStock) : t.inStock },
+    { id: "low", lbl: activeMainId && (cats.find(c => c.id === activeMainId)?.kind === "service") ? (t.srvLimited || t.lowStock) : t.lowStock },
+    { id: "out", lbl: activeMainId && (cats.find(c => c.id === activeMainId)?.kind === "service") ? (t.srvUnavail || t.outStock) : t.outStock }
+  ].map(s => `<button class="chip ${stockFilter === s.id ? "gold" : ""}" onclick="stockFilter='${s.id}';renderCatalog()">${escHtml(s.lbl)}</button>`).join("");
 
   const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
   const filtered = products.filter(p => {
+    const mc = getMainCatKey(p);
+    const mcObj = getMainCatObj(p);
     if (catFilter === "bestsellers" && !p.bestseller) return false;
     if (catFilter === "upcoming" && !p.upcoming) return false;
     if (catFilter === "mfg" && p.cat !== "mfg") return false;
     if (catFilter === "rep" && p.cat !== "rep") return false;
+    if (activeMainId && mc !== activeMainId) return false;
+    if (activeMainId === "foods" && foodGroupFilter !== "all" && p.cat !== foodGroupFilter) return false;
     if (subCatFilter !== "all" && getSubcategoryKey(p) !== subCatFilter) return false;
     if (stockFilter !== "all" && p.status !== stockFilter) return false;
-    if (q && !(p.enName.toLowerCase().includes(q) || (p.hiName || HINDI_PRODUCT_NAMES[p.id] || "").toLowerCase().includes(q) || p.asName.toLowerCase().includes(q) || (p.details || "").toLowerCase().includes(q) || getSubcategoryLabel(p).toLowerCase().includes(q) || (SUBCATEGORY_META[getSubcategoryKey(p)]?.label || "").toLowerCase().includes(q))) return false;
+    if (q) {
+      const sk = getSubcategoryKey(p);
+      const subObj = sk ? subs[sk] : null;
+      const hay = [
+        p.enName, p.hiName || HINDI_PRODUCT_NAMES[p.id] || "", p.asName,
+        p.details || "", p.serviceNote || "",
+        mcObj.en || "", mcObj.hi || "", mcObj.as || "",
+        subObj ? subObj.label : "", subObj ? (subObj.hiLabel || "") : "", subObj ? (subObj.asLabel || "") : ""
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
 
-  document.getElementById("catalogGrid").innerHTML = filtered.length
-    ? filtered.map(p => buildProductCardHtml(p, false)).join("")
-    : `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);font-weight:700;">No matching products found.</div>`;
+  if (filtered.length) {
+    document.getElementById("catalogGrid").innerHTML = filtered.map(p => buildProductCardHtml(p, false)).join("");
+  } else {
+    const activeCatObj = activeMainId ? cats.find(c => c.id === activeMainId) : null;
+    const catLabel = activeCatObj ? `${activeCatObj.icon || "📦"} ${getCatDisplayName(activeCatObj)}` : "";
+    const waClean = String(cfg.whatsapp || "916026509939").replace(/\D/g, "");
+    const enqText = encodeURIComponent(`Hello ${cfg.storeName}, I want details about ${activeCatObj ? activeCatObj.en : "products and services"}.`);
+    document.getElementById("catalogGrid").innerHTML = `
+      <div class="empty-cat-box">
+        <div style="font-size:34px;margin-bottom:6px;">${escHtml(activeCatObj ? (activeCatObj.icon || "📦") : "🔍")}</div>
+        <div style="font-size:13.5px;font-weight:900;color:var(--maroon-dark);margin-bottom:4px;">${escHtml(catLabel || "No matching items")}</div>
+        <div style="font-size:12px;margin-bottom:12px;">${escHtml(t.emptyCatMsg || "No listings in this category yet. Ask us on WhatsApp for availability!")}</div>
+        <a href="https://wa.me/${waClean}?text=${enqText}" target="_blank" rel="noopener" class="hbtn hbtn-wa" style="display:inline-flex;">${escHtml(t.emptyCatBtn || "💬 Enquire on WhatsApp")}</a>
+      </div>`;
+  }
 }
 
 function selectVariant(prodId, idx) {
@@ -1930,6 +2241,19 @@ function preBookOrNotify(prodId, sizeOrIdx, isUpcoming) {
   const msg = isUpcoming
     ? `Hello ${cfg.storeName}, I want to Pre-Book / get launch alert for UPCOMING item:\n• ${fullName} — Pack: ${sizeLbl}\nPlease notify me as soon as it is ready for wholesale order!`
     : `Hello ${cfg.storeName}, please notify me on WhatsApp when this item is back in stock:\n• ${fullName} — Pack: ${sizeLbl}`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function bookServiceOnWa(prodId, vIdx) {
+  const p = products.find(x => x.id === prodId);
+  if (!p) return;
+  const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ label: p.unit || "Service", price: p.price }];
+  const v = vars[vIdx] || vars[0];
+  const hiLabel = p.hiName || HINDI_PRODUCT_NAMES[p.id] || "";
+  const fullName = `${p.enName}${hiLabel ? " / " + hiLabel : ""} (${p.asName})`;
+  const wa = String(cfg.whatsapp || "916026509939").replace(/\D/g, "");
+  const rateLine = Number(v.price || p.price) > 0 ? `Rate: ₹${Number(v.price || p.price)}` : "Rate: Please share quote";
+  const msg = `Hello ${cfg.storeName}, I want to book / enquire about this SERVICE:\n• ${fullName}\n• Option: ${v.label}\n• ${rateLine}${p.serviceNote ? "\n• Note: " + p.serviceNote : ""}`;
   window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
@@ -1963,21 +2287,26 @@ function openDetailModal(prodId) {
       <div><b>অসমীয়া:</b> ${escHtml(p.asName)}</div>
     </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+      ${isServiceItem(p) ? `<span class="rib rib-srv">🛠️ ${t.srvTag || "SERVICE"}</span>` : ""}
+      <span class="p-subcat">${escHtml(getCategoryBadgeText(p))} • ${escHtml(getSubcategoryLabel(p))}</span>
       ${p.bestseller ? `<span class="rib rib-best">🔥 BEST SELLER</span>` : ""}
       ${isUp ? `<span class="rib rib-up">🚀 UPCOMING</span>` : ""}
-      <span class="p-gst-tag">HSN ${escHtml(p.hsn || "—")} • ${t.incGst} ${Number(p.gst) || 0}%</span>
+      <span class="p-gst-tag">${isServiceItem(p) ? "SAC" : "HSN"} ${escHtml(p.hsn || "—")} • ${t.incGst} ${Number(p.gst) || 0}%</span>
     </div>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${escHtml(p.details || "")}</p>
-    ${(() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px;margin:7px 0;font-size:11px;font-weight:800;line-height:1.7;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} ${lang === "hi" ? "पैकेट प्रति कार्टन • कार्टन रेट" : "packets per carton • Carton price"}: ₹${m.cartonPrice.toFixed(2)}<br>` : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} ${lang === "hi" ? "पीस प्रति पैकेट • प्रति पीस रेट" : "pieces per packet • Price per piece"}: ₹${m.perPiece.toFixed(2)}` : ""}</div>` : ""; })()}
-    <div style="font-size:11px;font-weight:800;margin-bottom:4px;">${t.packSizesLbl || "Available Wholesale Pack Sizes:"}</div>
+    ${isServiceItem(p) && p.serviceNote ? `<div class="p-srv-note" style="margin-bottom:8px;">📍 ${escHtml(p.serviceNote)}</div>` : ""}
+    ${isServiceItem(p) ? "" : (() => { const m = getPackMath(p, curVar); return (m.cartonPacks > 0 || m.piecesPerPack > 0) ? `<div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px;margin:7px 0;font-size:11px;font-weight:800;line-height:1.7;">${m.cartonPacks > 0 ? `📦 ${m.cartonPacks} ${lang === "hi" ? "पैकेट प्रति कार्टन • कार्टन रेट" : "packets per carton • Carton price"}: ₹${m.cartonPrice.toFixed(2)}<br>` : ""}${m.piecesPerPack > 0 ? `🥨 ${m.piecesPerPack} ${lang === "hi" ? "पीस प्रति पैकेट • प्रति पीस रेट" : "pieces per packet • Price per piece"}: ₹${m.perPiece.toFixed(2)}` : ""}</div>` : ""; })()}
+    <div style="font-size:11px;font-weight:800;margin-bottom:4px;">${t.packSizesLbl || "Available Options / Pack Sizes:"}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
-      ${vars.map((v, i) => `<div onclick="selectVariant('${safePid}',${i});openDetailModal('${safePid}')" style="padding:7px;border-radius:9px;border:1.5px solid ${i === vIdx ? "var(--maroon)" : "var(--border)"};background:${i === vIdx ? "var(--gold-pale)" : "#fff"};text-align:center;cursor:pointer;"><b>${escHtml(v.label)}</b><br><span style="color:var(--maroon);font-weight:900;">₹${Number(v.price) || 0}</span></div>`).join("")}
+      ${vars.map((v, i) => `<div onclick="selectVariant('${safePid}',${i});openDetailModal('${safePid}')" style="padding:7px;border-radius:9px;border:1.5px solid ${i === vIdx ? "var(--maroon)" : "var(--border)"};background:${i === vIdx ? "var(--gold-pale)" : "#fff"};text-align:center;cursor:pointer;"><b>${escHtml(v.label)}</b><br><span style="color:var(--maroon);font-weight:900;">${isServiceItem(p) && (Number(v.price) || 0) <= 0 ? escHtml(t.rateOnEnquiry || "Enquiry") : "₹" + (Number(v.price) || 0)}</span></div>`).join("")}
     </div>
     ${isUp
       ? `<button class="btn-block btn-bos" onclick="preBookOrNotify('${safePid}',${vIdx},true)">${t.preBookBtn}</button>`
+      : isServiceItem(p) && (isOut || (Number(curVar.price || p.price) || 0) <= 0)
+      ? `<button class="btn-block btn-wa" onclick="bookServiceOnWa('${safePid}',${vIdx})">${t.bookSrvBtn || "🛠️ Book / Enquire on WhatsApp"}</button>`
       : isOut
       ? `<button class="btn-block btn-wa" onclick="preBookOrNotify('${safePid}',${vIdx},false)">${t.outWaBtn}</button>`
-      : `<button class="btn-block btn-bos" onclick="changeQty('${safePid}',${vIdx},1);closeModal('detailModal');showToast('Added to cart')">+ Add ${escHtml(curVar.label)} to Wholesale Cart (₹${Number(curVar.price) || 0})</button>`}
+      : `<button class="btn-block btn-bos" onclick="changeQty('${safePid}',${vIdx},1);closeModal('detailModal');showToast('Added to cart')">+ Add ${escHtml(curVar.label)} to Cart (₹${Number(curVar.price) || 0})</button>`}
   `;
   document.getElementById("detailModal").classList.remove("hidden");
 }
@@ -1987,15 +2316,15 @@ function openMeaningModal() {
   document.getElementById("meaningBody").innerHTML = `
     <div style="background:var(--cream);border:1.5px solid var(--gold-bright);border-radius:12px;padding:11px;margin-bottom:9px;">
       <b style="color:var(--maroon);font-size:12px;">🇬🇧 English</b>
-      <p style="font-size:12px;white-space:pre-line;margin-top:4px;">${m.en}</p>
+      <p style="font-size:12px;white-space:pre-line;margin-top:4px;">${escHtml(m.en)}</p>
     </div>
     <div style="background:var(--cream);border:1.5px solid var(--gold-bright);border-radius:12px;padding:11px;margin-bottom:9px;">
       <b style="color:var(--maroon);font-size:12px;">🇮🇳 हिन्दी (Hindi)</b>
-      <p style="font-size:12px;white-space:pre-line;margin-top:4px;">${m.hi}</p>
+      <p style="font-size:12px;white-space:pre-line;margin-top:4px;">${escHtml(m.hi)}</p>
     </div>
     <div style="background:var(--cream);border:1.5px solid var(--gold-bright);border-radius:12px;padding:11px;">
       <b style="color:var(--maroon);font-size:12px;">🌿 অসমীয়া (Assamese)</b>
-      <p style="font-size:12px;white-space:pre-line;margin-top:4px;">${m.as}</p>
+      <p style="font-size:12px;white-space:pre-line;margin-top:4px;">${escHtml(m.as)}</p>
     </div>`;
   document.getElementById("meaningModal").classList.remove("hidden");
 }
@@ -2123,9 +2452,9 @@ function renderCartModal() {
         <input type="text" value="${escHtml(c.note || "")}" placeholder="Pack note (optional)..." oninput="cart[${i}].note=this.value" style="margin-top:4px;width:100%;padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:10.5px;">
       </div>
       <div class="stepper" style="width:84px;align-self:center;">
-        <button class="sbtn" onclick="changeQty('${c.id}',${Math.max(0,(products.find(x=>x.id===c.id)?.variants||[]).findIndex(v=>v.label===c.size))},-1)">−</button>
+        <button class="sbtn" onclick="changeQty('${escHtml(c.id)}',${Math.max(0,(products.find(x=>x.id===c.id)?.variants||[]).findIndex(v=>v.label===c.size))},-1)">−</button>
         <span class="snum">${c.qty}</span>
-        <button class="sbtn" onclick="changeQty('${c.id}',${Math.max(0,(products.find(x=>x.id===c.id)?.variants||[]).findIndex(v=>v.label===c.size))},1)">+</button>
+        <button class="sbtn" onclick="changeQty('${escHtml(c.id)}',${Math.max(0,(products.find(x=>x.id===c.id)?.variants||[]).findIndex(v=>v.label===c.size))},1)">+</button>
       </div>
     </div>`).join("");
 
@@ -2234,7 +2563,7 @@ function openBillOfSupply() {
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;">
         <div style="display:flex;align-items:center;gap:8px;">
           ${drawMiniQrSvg(upiUri)}
-          <div style="font-size:9.8px;"><b>Scan to Pay via UPI</b><br>UPI ID: ${cfg.upiId}<br>Same-Rate Inclusive Billing</div>
+          <div style="font-size:9.8px;"><b>Scan to Pay via UPI</b><br>UPI ID: ${escHtml(cfg.upiId)}<br>Same-Rate Inclusive Billing</div>
         </div>
         <div style="text-align:right;min-width:165px;">
           ${t.bulkDisc + t.billDisc > 0 ? `<div>Total Savings: <b>− ₹${(t.bulkDisc + t.billDisc).toFixed(2)}</b></div>` : ""}
@@ -2334,7 +2663,7 @@ let chatMessages = (() => {
     const saved = JSON.parse(localStorage.getItem(MY_CHAT_KEY) || "null");
     if (Array.isArray(saved) && saved.length) return saved.slice(-100);
   } catch (_) {}
-  return [{ sender: "bot", text: "Namaste! 🙏 Welcome to SAZOK FOODS & SPICES Wholesale Assistant. Ask me about product rates, Best Sellers, Upcoming items, Same-Rate GST billing, or delivery!" }];
+  return [{ sender: "bot", text: "Namaste! 🙏 Welcome to SAZOK Assistant. Ask me about Foods & Spices, Jewellery, Clothes, Electric Kits, Services, GST billing, or delivery!" }];
 })();
 
 function saveMyLocalChat() {
@@ -2394,7 +2723,7 @@ function askQuickAi(q) {
 function generateSafeAiReply(q) {
   const low = q.toLowerCase();
   if (/(fuck|shit|bitch|abuse|idiot|stupid)/.test(low)) {
-    return "Please keep our wholesale business chat polite. How can I help you with SAZOK FOODS & SPICES products?";
+    return "Please keep our business chat polite. How can I help you with SAZOK products or services?";
   }
   if (low.includes("gst")) {
     return `✅ Same-Rate GST Inclusive Billing: Whether you choose 'Without GST Bill' or 'With GST Bill', your final price stays 100% identical (₹0 extra tax). Seller GSTIN: ${cfg.sellerGstin}.`;
@@ -2416,7 +2745,8 @@ function generateSafeAiReply(q) {
     const vars = (hit.variants || []).map(v => `${v.label}: ₹${v.price}`).join(" | ");
     return `📦 *${hit.enName}*${hiLabel ? " • " + hiLabel : ""} (${hit.asName})\nStatus: ${hit.upcoming ? "Upcoming" : hit.status === "out" ? "Out of Stock (Tap WhatsApp Notify)" : "In Stock"}\nPack Rates: ${vars}\nGST ${hit.gst}% Included (Same Rate).`;
   }
-  return `We supply ${products.length} wholesale Manufacturing & Repacking items across Tinsukia & nearest areas. Tap any item for pack rates, or ask about GST, Minimum Order (₹${cfg.minAmt}), or Best Sellers!`;
+  const catNames = getCategories().map(c => c.en).join(", ");
+  return `We offer ${products.length} listings across ${catNames} in Tinsukia & nearest areas. Tap any item for details/rates, or ask about GST, Minimum Order (₹${cfg.minAmt}), or Best Sellers!`;
 }
 
 async function sendAiMsg() {
@@ -2794,66 +3124,93 @@ function applyControllerTheme() {
   shell.classList.toggle("compact-mode", cfg.ctrlDensity === "compact");
 }
 
-/* ==================== CONTROLLER 5-TAB FUNCTIONS ==================== */
+/* ==================== CONTROLLER OWNER PAGE FUNCTIONS ==================== */
 let ctrlCatF = "all", ctrlStockF = "all", editProdId = null, editVars = [], editPhotos = ["", "", "", ""], photoPickCtx = null, pendingAdImg = "";
 
 function switchCtrlTab(t) {
   if (!requireOwnerAuth()) return;
-  ["inv", "off", "ads", "ai", "pages", "sec"].forEach(k => {
-    document.getElementById("ctab-" + k).classList.toggle("active", k === t);
-    document.getElementById("cview-" + k).classList.toggle("hidden", k !== t);
+  ["inv", "cat", "off", "ads", "ai", "pages", "sec"].forEach(k => {
+    const tabEl = document.getElementById("ctab-" + k);
+    const viewEl = document.getElementById("cview-" + k);
+    if (tabEl) tabEl.classList.toggle("active", k === t);
+    if (viewEl) viewEl.classList.toggle("hidden", k !== t);
   });
+  if (t === "cat") renderCtrlCategories();
   if (t === "ai") loadChatInbox();
   if (t === "sec") updateOwnerAuthInfoUI();
 }
 
 function renderCtrlAll() {
   renderCtrlInventory();
+  renderCtrlCategories();
   populateCtrlForms();
   renderCtrlAds();
   runGstCalc();
 }
 
 function renderCtrlInventory() {
-  document.getElementById("ctrlCatChips").innerHTML = [
+  const cats = getCategories();
+  const chips = [
     { id: "all", lbl: `All (${products.length})` },
     { id: "bestsellers", lbl: `🔥 Best (${products.filter(p => p.bestseller).length})` },
-    { id: "upcoming", lbl: `🚀 Upcoming (${products.filter(p => p.upcoming).length})` },
-    { id: "mfg", lbl: `Manufacturing (${products.filter(p => p.cat === "mfg").length})` },
-    { id: "rep", lbl: `Repacking (${products.filter(p => p.cat === "rep").length})` }
-  ].map(c => `<button class="chip ${ctrlCatF === c.id ? "active" : ""}" onclick="ctrlCatF='${c.id}';renderCtrlInventory()">${c.lbl}</button>`).join("");
+    { id: "upcoming", lbl: `🚀 Upcoming (${products.filter(p => p.upcoming).length})` }
+  ];
+  cats.forEach(c => {
+    const cnt = products.filter(p => getMainCatKey(p) === c.id).length;
+    chips.push({ id: "cat:" + c.id, lbl: `${c.icon || "📦"} ${c.en} (${cnt})` });
+  });
+  chips.push({ id: "mfg", lbl: `Food Mfg (${products.filter(p => p.cat === "mfg").length})` });
+  chips.push({ id: "rep", lbl: `Food Repack (${products.filter(p => p.cat === "rep").length})` });
+
+  document.getElementById("ctrlCatChips").innerHTML = chips
+    .map(c => `<button class="chip ${ctrlCatF === c.id ? "active" : ""}" onclick="ctrlCatF='${escHtml(c.id)}';renderCtrlInventory()">${escHtml(c.lbl)}</button>`).join("");
 
   document.getElementById("ctrlStockChips").innerHTML = [
-    { id: "all", lbl: "All Status" }, { id: "in", lbl: "In Stock" }, { id: "low", lbl: "Low Stock" }, { id: "out", lbl: "Out of Stock" }
+    { id: "all", lbl: "All Status" }, { id: "in", lbl: "In Stock / Avail" }, { id: "low", lbl: "Low / Limited" }, { id: "out", lbl: "Out / Unavail" }
   ].map(s => `<button class="chip ${ctrlStockF === s.id ? "gold" : ""}" onclick="ctrlStockF='${s.id}';renderCtrlInventory()">${s.lbl}</button>`).join("");
 
   const q = (document.getElementById("ctrlSearch").value || "").trim().toLowerCase();
+  const subs = getSubcategoriesObj();
   const list = products.filter(p => {
+    const mc = getMainCatKey(p);
     if (ctrlCatF === "bestsellers" && !p.bestseller) return false;
     if (ctrlCatF === "upcoming" && !p.upcoming) return false;
     if (ctrlCatF === "mfg" && p.cat !== "mfg") return false;
     if (ctrlCatF === "rep" && p.cat !== "rep") return false;
+    if (ctrlCatF.startsWith("cat:") && mc !== ctrlCatF.slice(4)) return false;
     if (ctrlStockF !== "all" && p.status !== ctrlStockF) return false;
-    if (q && !(p.enName.toLowerCase().includes(q) || (p.hiName || HINDI_PRODUCT_NAMES[p.id] || "").toLowerCase().includes(q) || p.asName.toLowerCase().includes(q))) return false;
+    if (q) {
+      const mcObj = getMainCatObj(p);
+      const subObj = subs[getSubcategoryKey(p)];
+      const hay = [p.enName, p.hiName || HINDI_PRODUCT_NAMES[p.id] || "", p.asName, mcObj.en || "", mcObj.hi || "", subObj ? subObj.label : "", subObj ? (subObj.hiLabel || "") : ""].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
+
+  if (!list.length) {
+    document.getElementById("ctrlInvList").innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-weight:700;background:#fff;border:1px dashed var(--border);border-radius:12px;">No items in this filter yet. Click "+ Add Product / Service" to list one!</div>`;
+    return;
+  }
 
   document.getElementById("ctrlInvList").innerHTML = list.map(p => {
     const imgs = Array.isArray(p.images) ? p.images : [];
     const firstImg = imgs.length ? safeUrl(imgs[0]) : "";
     const safePid = escHtml(p.id);
     const hiLabel = p.hiName || HINDI_PRODUCT_NAMES[p.id] || "";
+    const isSrv = isServiceItem(p);
     return `
       <div class="inv-item">
-        <div class="inv-thumb">${firstImg ? `<img src="${escHtml(firstImg)}">` : escHtml(p.emoji || "📦")}</div>
+        <div class="inv-thumb">${firstImg ? `<img src="${escHtml(firstImg)}">` : escHtml(p.emoji || (isSrv ? "🛠️" : "📦"))}</div>
         <div style="flex:1;min-width:0;">
+          <div style="font-size:10px;font-weight:800;color:${isSrv ? "#0f766e" : "var(--gold)"};margin-bottom:1px;">${escHtml(getCategoryBadgeText(p))} • ${escHtml(getSubcategoryLabel(p))}</div>
           <div style="font-size:12px;font-weight:900;color:var(--maroon-dark);">${escHtml(p.asName)}</div>
           ${hiLabel ? `<div style="font-size:11px;font-weight:800;color:#7c2d12;">${escHtml(hiLabel)}</div>` : ""}
-          <div style="font-size:11px;font-weight:700;">${escHtml(p.enName)} • ₹${Number(p.price) || 0}</div>
+          <div style="font-size:11px;font-weight:700;">${escHtml(p.enName)} • ${isSrv && (Number(p.price) || 0) <= 0 ? "Enquiry" : "₹" + (Number(p.price) || 0)}</div>
           <div style="display:flex;gap:3px;margin-top:4px;flex-wrap:wrap;">
-            <button class="st-mini ${!p.upcoming && p.status === "in" ? "in" : ""}" onclick="quickProdToggle('${safePid}','in')">In</button>
-            <button class="st-mini ${!p.upcoming && p.status === "low" ? "low" : ""}" onclick="quickProdToggle('${safePid}','low')">Low</button>
-            <button class="st-mini ${!p.upcoming && p.status === "out" ? "out" : ""}" onclick="quickProdToggle('${safePid}','out')">Out</button>
+            <button class="st-mini ${!p.upcoming && p.status === "in" ? "in" : ""}" onclick="quickProdToggle('${safePid}','in')">${isSrv ? "Avail" : "In"}</button>
+            <button class="st-mini ${!p.upcoming && p.status === "low" ? "low" : ""}" onclick="quickProdToggle('${safePid}','low')">${isSrv ? "Ltd" : "Low"}</button>
+            <button class="st-mini ${!p.upcoming && p.status === "out" ? "out" : ""}" onclick="quickProdToggle('${safePid}','out')">${isSrv ? "Off" : "Out"}</button>
             <button class="st-mini ${p.bestseller ? "low" : ""}" onclick="quickProdFlag('${safePid}','bestseller')">🔥Best</button>
             <button class="st-mini ${p.upcoming ? "up" : ""}" onclick="quickProdFlag('${safePid}','upcoming')">🚀Up</button>
           </div>
@@ -2861,6 +3218,191 @@ function renderCtrlInventory() {
         <button class="btn-soft" style="padding:6px 9px;border-radius:9px;font-size:11px;font-weight:800;" onclick="openCtrlProdModal('${safePid}')">✏️ Edit</button>
       </div>`;
   }).join("");
+}
+
+/* ==================== OWNER-ONLY CATEGORY & SUBCATEGORY MANAGER ==================== */
+let editCatId = null;
+let editSubCatKey = null;
+
+function slugifyId(text, prefix) {
+  const s = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 22);
+  return s || (prefix + "_" + Date.now());
+}
+
+function renderCtrlCategories() {
+  const box = document.getElementById("ctrlCategoriesList");
+  if (!box) return;
+  const cats = getCategories();
+  const subs = getSubcategoriesObj();
+  box.innerHTML = cats.map(c => {
+    const cCount = products.filter(p => getMainCatKey(p) === c.id).length;
+    const mySubs = Object.entries(subs).filter(([, m]) => m && (m.mainCat || "foods") === c.id);
+    const cid = escHtml(c.id);
+    return `
+      <div class="cat-mgr-card">
+        <div class="cat-mgr-head">
+          <div>
+            <div style="font-size:13px;font-weight:900;color:var(--maroon-dark);">${escHtml(c.icon || "📦")} ${escHtml(c.en)} <span style="font-size:10px;padding:2px 7px;border-radius:999px;background:${c.kind === "service" ? "#ccfbf1;color:#0f766e" : "var(--gold-pale);color:var(--maroon-dark)"};">${c.kind === "service" ? "SERVICE" : "PRODUCT"}</span> <span style="font-size:10.5px;color:var(--muted);font-weight:700;">(${cCount} items)</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">हिन्दी: ${escHtml(c.hi || "—")} • অসমীয়া: ${escHtml(c.as || "—")}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn-soft" style="padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:800;" onclick="openSubCatModal('${cid}',null)">+ Subcategory</button>
+            <button type="button" class="btn-soft" style="padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:800;" onclick="openCatModal('${cid}')">✏️ Edit</button>
+            ${c.id === "foods" ? "" : `<button type="button" class="slab-del" style="width:28px;height:28px;font-size:11px;" onclick="deleteCategoryById('${cid}')">✕</button>`}
+          </div>
+        </div>
+        <div class="subcat-tag-row">
+          ${mySubs.length ? mySubs.map(([sk, m]) => `
+            <span class="subcat-chip-edit">
+              <span>${escHtml(m.icon || "📦")} ${escHtml(m.label)}${m.group ? ` (${m.group.toUpperCase()})` : ""}</span>
+              <button type="button" title="Edit subcategory" onclick="openSubCatModal('${cid}','${escHtml(sk)}')">✏️</button>
+              <button type="button" style="color:var(--red);" title="Delete subcategory" onclick="deleteSubCatByKey('${escHtml(sk)}')">×</button>
+            </span>`).join("") : `<span style="font-size:10.5px;color:var(--muted);">No subcategories yet — click "+ Subcategory".</span>`}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function openCatModal(catId) {
+  if (!requireOwnerAuth()) return;
+  editCatId = catId;
+  const c = catId ? getCategories().find(x => x.id === catId) : null;
+  document.getElementById("ccmTitle").textContent = c ? `Edit Category: ${c.en}` : "Add New Category";
+  document.getElementById("btnDelCtrlCat").classList.toggle("hidden", !c || c.id === "foods");
+  document.getElementById("ccmEn").value = c ? c.en : "";
+  document.getElementById("ccmHi").value = c ? (c.hi || "") : "";
+  document.getElementById("ccmAs").value = c ? (c.as || "") : "";
+  document.getElementById("ccmIcon").value = c ? (c.icon || "📦") : "📦";
+  document.getElementById("ccmKind").value = c ? (c.kind || "product") : "product";
+  document.getElementById("ctrlCatModal").classList.remove("hidden");
+}
+
+async function saveCatModal() {
+  if (!requireOwnerAuth()) return;
+  const en = document.getElementById("ccmEn").value.trim();
+  if (!en) { showToast("⚠️ Enter English category name"); return; }
+  const hi = document.getElementById("ccmHi").value.trim() || en;
+  const as = document.getElementById("ccmAs").value.trim() || en;
+  const icon = document.getElementById("ccmIcon").value.trim() || "📦";
+  const kind = document.getElementById("ccmKind").value === "service" ? "service" : "product";
+
+  if (!Array.isArray(cfg.categories)) cfg.categories = cloneDefaults(DEFAULT_CATEGORIES);
+  if (editCatId) {
+    const idx = cfg.categories.findIndex(x => x.id === editCatId);
+    if (idx >= 0) cfg.categories[idx] = Object.assign({}, cfg.categories[idx], { en, hi, as, icon, kind });
+  } else {
+    let newId = slugifyId(en, "cat");
+    if (cfg.categories.some(x => x.id === newId) || newId === "mfg" || newId === "rep") newId = newId + "_" + Math.floor(100 + Math.random() * 900);
+    cfg.categories.push({ id: newId, en, hi, as, icon, kind });
+  }
+  closeModal("ctrlCatModal");
+  renderCtrlCategories();
+  renderCtrlInventory();
+  renderAllStorefront();
+  await saveAndBroadcast(true);
+  showToast("🗂️ Category saved & synced!");
+}
+
+async function deleteCatModal() {
+  if (!requireOwnerAuth() || !editCatId) return;
+  await deleteCategoryById(editCatId);
+  closeModal("ctrlCatModal");
+}
+
+async function deleteCategoryById(catId) {
+  if (!requireOwnerAuth()) return;
+  if (catId === "foods") { showToast("⚠️ Foods & Spices (67 core items) cannot be deleted"); return; }
+  const usedCnt = products.filter(p => getMainCatKey(p) === catId).length;
+  if (usedCnt > 0) {
+    showToast(`⚠️ Move or delete ${usedCnt} item(s) in this category first`);
+    return;
+  }
+  cfg.categories = getCategories().filter(c => c.id !== catId);
+  if (cfg.subcategories) {
+    Object.keys(cfg.subcategories).forEach(k => {
+      if (cfg.subcategories[k] && cfg.subcategories[k].mainCat === catId) {
+        delete cfg.subcategories[k];
+      }
+    });
+  }
+  if (catFilter === "cat:" + catId) catFilter = "all";
+  if (ctrlCatF === "cat:" + catId) ctrlCatF = "all";
+  renderCtrlCategories();
+  renderCtrlInventory();
+  renderAllStorefront();
+  await saveAndBroadcast(true);
+  showToast("🗑️ Category removed");
+}
+
+function toggleSubCatFoodGroupField() {
+  const mc = document.getElementById("csmMainCat").value;
+  document.getElementById("csmFoodGroupWrap").classList.toggle("hidden", mc !== "foods");
+}
+
+function openSubCatModal(mainCatId, subKey) {
+  if (!requireOwnerAuth()) return;
+  editSubCatKey = subKey;
+  const cats = getCategories();
+  document.getElementById("csmMainCat").innerHTML = cats.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.icon || "📦")} ${escHtml(c.en)}</option>`).join("");
+  const sub = subKey ? getSubcategoriesObj()[subKey] : null;
+  document.getElementById("csmTitle").textContent = sub ? `Edit Subcategory: ${sub.label}` : "Add New Subcategory";
+  document.getElementById("btnDelCtrlSubCat").classList.toggle("hidden", !sub);
+  document.getElementById("csmMainCat").value = (sub && sub.mainCat) || mainCatId || (cats[0] && cats[0].id) || "foods";
+  document.getElementById("csmFoodGroup").value = (sub && sub.group) || "mfg";
+  document.getElementById("csmEn").value = sub ? (sub.label || "") : "";
+  document.getElementById("csmHi").value = sub ? (sub.hiLabel || "") : "";
+  document.getElementById("csmAs").value = sub ? (sub.asLabel || "") : "";
+  document.getElementById("csmIcon").value = sub ? (sub.icon || "📦") : "📦";
+  toggleSubCatFoodGroupField();
+  document.getElementById("ctrlSubCatModal").classList.remove("hidden");
+}
+
+async function saveSubCatModal() {
+  if (!requireOwnerAuth()) return;
+  const label = document.getElementById("csmEn").value.trim();
+  if (!label) { showToast("⚠️ Enter English subcategory name"); return; }
+  const mainCat = document.getElementById("csmMainCat").value || "foods";
+  const hiLabel = document.getElementById("csmHi").value.trim() || label;
+  const asLabel = document.getElementById("csmAs").value.trim() || label;
+  const icon = document.getElementById("csmIcon").value.trim() || "📦";
+  const entry = { mainCat, label, hiLabel, asLabel, icon };
+  if (mainCat === "foods") entry.group = document.getElementById("csmFoodGroup").value === "rep" ? "rep" : "mfg";
+
+  if (!cfg.subcategories || typeof cfg.subcategories !== "object") cfg.subcategories = cloneDefaults(DEFAULT_SUBCATEGORIES);
+  let key = editSubCatKey;
+  if (!key) {
+    key = slugifyId(mainCat + "_" + label, "sub");
+    if (cfg.subcategories[key]) key = key + "_" + Math.floor(100 + Math.random() * 900);
+  }
+  cfg.subcategories[key] = entry;
+  if (Array.isArray(cfg.deletedSubcats)) cfg.deletedSubcats = cfg.deletedSubcats.filter(x => x !== key);
+
+  closeModal("ctrlSubCatModal");
+  renderCtrlCategories();
+  renderCtrlInventory();
+  renderAllStorefront();
+  await saveAndBroadcast(true);
+  showToast("🏷️ Subcategory saved & synced!");
+}
+
+async function deleteSubCatModal() {
+  if (!requireOwnerAuth() || !editSubCatKey) return;
+  await deleteSubCatByKey(editSubCatKey);
+  closeModal("ctrlSubCatModal");
+}
+
+async function deleteSubCatByKey(subKey) {
+  if (!requireOwnerAuth()) return;
+  if (!cfg.subcategories || !cfg.subcategories[subKey]) return;
+  delete cfg.subcategories[subKey];
+  if (!Array.isArray(cfg.deletedSubcats)) cfg.deletedSubcats = [];
+  if (!cfg.deletedSubcats.includes(subKey)) cfg.deletedSubcats.push(subKey);
+  if (subCatFilter === subKey) subCatFilter = "all";
+  renderCtrlCategories();
+  renderCtrlInventory();
+  renderAllStorefront();
+  await saveAndBroadcast(true);
+  showToast("🗑️ Subcategory deleted");
 }
 
 async function quickProdToggle(id, st) {
@@ -2885,22 +3427,76 @@ async function quickProdFlag(id, key) {
   await saveAndBroadcast(true);
 }
 
+function populateModalSubCats(selectedSubKey) {
+  const mainCatId = document.getElementById("cpmCat").value || "foods";
+  const foodGrp = document.getElementById("cpmFoodGroup").value || "mfg";
+  const subs = getSubcategoriesObj();
+  let matching = Object.entries(subs).filter(([, m]) => {
+    if (!m || (m.mainCat || "foods") !== mainCatId) return false;
+    if (mainCatId === "foods" && m.group && m.group !== foodGrp) return false;
+    return true;
+  });
+  if (!matching.length) {
+    matching = Object.entries(subs).filter(([, m]) => m && (m.mainCat || "foods") === mainCatId);
+  }
+  const sel = document.getElementById("cpmSubCat");
+  sel.innerHTML = matching.length
+    ? matching.map(([k, m]) => `<option value="${escHtml(k)}">${escHtml(m.icon || "📦")} ${escHtml(m.label)}</option>`).join("")
+    : `<option value="">General</option>`;
+  if (selectedSubKey && matching.some(([k]) => k === selectedSubKey)) sel.value = selectedSubKey;
+}
+
+function onProdTypeOrCatChange(preferredSubKey) {
+  const catSel = document.getElementById("cpmCat");
+  const mainCatId = catSel.value || "foods";
+  const catObj = getCategories().find(c => c.id === mainCatId);
+  const typeSel = document.getElementById("cpmItemType");
+  if (catObj && catObj.kind === "service" && !preferredSubKey && !editProdId) typeSel.value = "service";
+  const isSrv = typeSel.value === "service";
+
+  document.getElementById("cpmFoodGroupWrap").classList.toggle("hidden", mainCatId !== "foods");
+  document.getElementById("cpmPackMathWrap").classList.toggle("hidden", isSrv);
+  document.getElementById("cpmServiceInfoWrap").classList.toggle("hidden", !isSrv);
+  document.getElementById("cpmStatusLbl").textContent = isSrv ? "Availability Status" : "Stock Status";
+  document.getElementById("cpmPriceLbl").textContent = isSrv ? "Service Fee (₹, 0 = Enquiry)" : "Base Rate (₹)";
+  populateModalSubCats(preferredSubKey);
+}
+
 function openCtrlProdModal(id) {
   if (!requireOwnerAuth()) return;
   editProdId = id;
   const p = id ? products.find(x => x.id === id) : null;
-  document.getElementById("cpmTitle").textContent = p ? `Edit: ${p.enName}` : "Add New Product";
+  const cats = getCategories();
+  const catSel = document.getElementById("cpmCat");
+  catSel.innerHTML = cats.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.icon || "📦")} ${escHtml(c.en)}</option>`).join("");
+
+  const initMainCat = p ? getMainCatKey(p) : (ctrlCatF.startsWith("cat:") ? ctrlCatF.slice(4) : (cats[0] ? cats[0].id : "foods"));
+  const initCatObj = cats.find(c => c.id === initMainCat);
+  const initIsSrv = p ? isServiceItem(p) : (initCatObj && initCatObj.kind === "service");
+
+  document.getElementById("cpmTitle").textContent = p ? `Edit: ${p.enName}` : (initIsSrv ? "Add New Service" : "Add New Product / Service");
   document.getElementById("btnDelCtrlProd").classList.toggle("hidden", !p);
   document.getElementById("cpmEn").value = p ? p.enName : "";
   document.getElementById("cpmAs").value = p ? p.asName : "";
   document.getElementById("cpmHi").value = p ? (p.hiName || HINDI_PRODUCT_NAMES[p.id] || "") : "";
-  document.getElementById("cpmCat").value = p ? p.cat : "mfg";
-  document.getElementById("cpmUnit").value = p ? (p.unit || "Pack") : "Pack";
+  document.getElementById("cpmItemType").value = initIsSrv ? "service" : "product";
+  catSel.value = initMainCat;
+  document.getElementById("cpmFoodGroup").value = (p && (p.cat === "mfg" || p.cat === "rep")) ? p.cat : "mfg";
+  onProdTypeOrCatChange(p ? getSubcategoryKey(p) : "");
+
+  const unitSel = document.getElementById("cpmUnit");
+  const targetUnit = p ? (p.unit || "Pack") : (initIsSrv ? "Service" : (initMainCat === "foods" ? "Pack" : "Piece"));
+  if (![...unitSel.options].some(o => o.value === targetUnit)) {
+    const opt = document.createElement("option"); opt.value = targetUnit; opt.textContent = targetUnit; unitSel.appendChild(opt);
+  }
+  unitSel.value = targetUnit;
+
   document.getElementById("cpmStatus").value = p ? (p.status || "in") : "in";
   document.getElementById("cpmDetails").value = p ? (p.details || "") : "";
-  document.getElementById("cpmPrice").value = p ? p.price : 100;
+  document.getElementById("cpmPrice").value = p ? p.price : (initIsSrv ? 0 : 100);
   document.getElementById("cpmCartonPacks").value = p ? (p.cartonPacks || "") : "";
   document.getElementById("cpmPiecesPerPack").value = p ? (p.piecesPerPack || "") : "";
+  document.getElementById("cpmServiceNote").value = p ? (p.serviceNote || "") : "";
   document.getElementById("cpmGst").value = String(p ? (p.gst || 0) : (cfg.defaultGst || 5));
   document.getElementById("cpmHsn").value = p ? (p.hsn || "") : "";
   document.getElementById("cpmBest").checked = !!(p && p.bestseller);
@@ -2909,7 +3505,9 @@ function openCtrlProdModal(id) {
   document.getElementById("cpmUpNoteWrap").classList.toggle("hidden", !(p && p.upcoming));
   document.getElementById("cpmUp").onchange = e => document.getElementById("cpmUpNoteWrap").classList.toggle("hidden", !e.target.checked);
 
-  editVars = p && Array.isArray(p.variants) && p.variants.length ? p.variants.map(v => Object.assign({}, v)) : [{ label: "500g", price: 100, stock: "in" }];
+  editVars = p && Array.isArray(p.variants) && p.variants.length
+    ? p.variants.map(v => Object.assign({}, v))
+    : [{ label: initIsSrv ? "Standard" : (initMainCat === "foods" ? "500g" : "Standard"), price: initIsSrv ? 0 : 100, stock: "in" }];
   const imgs = p && Array.isArray(p.images) ? p.images : [];
   editPhotos = imgs.filter(Boolean);
   document.getElementById("cpmVideoUrl").value = p ? (p.videoUrl || "") : "";
@@ -2930,6 +3528,7 @@ function renderModalVars() {
 }
 
 function addModalVariant() {
+  if (!requireOwnerAuth()) return;
   editVars.push({ label: "1kg", price: Number(document.getElementById("cpmPrice").value) || 100, stock: "in" });
   renderModalVars();
 }
@@ -2938,8 +3537,9 @@ function renderModalPhotos() {
   document.getElementById("cpmPhotoSlots").innerHTML = editPhotos.map((src, i) => `<div class="pslot"><img src="${escHtml(safeUrl(src))}"><button class="pdel" onclick="event.stopPropagation();editPhotos.splice(${i},1);renderModalPhotos()">✕</button></div>`).join("") + `<div class="pslot" onclick="pickMoreProductPhotos()"><span style="font-size:17px;">＋</span><span>Add Photos</span></div>`;
 }
 
-function pickMoreProductPhotos() { document.getElementById("hiddenMultiPhotoPicker").click(); }
+function pickMoreProductPhotos() { if (!requireOwnerAuth()) return; document.getElementById("hiddenMultiPhotoPicker").click(); }
 async function handlePickedMultiplePhotos(e) {
+  if (!requireOwnerAuth()) return;
   const files = Array.from(e.target.files || []); e.target.value = "";
   for (const file of files) { if (!file.type.startsWith("image/")) continue; editPhotos.push(await compressImage(file)); }
   renderModalPhotos();
@@ -2985,27 +3585,39 @@ async function saveCtrlProdModal() {
   if (!requireOwnerAuth()) return;
   const enName = document.getElementById("cpmEn").value.trim();
   if (!enName) { showToast("⚠️ Enter English Name"); return; }
+  const mainCat = document.getElementById("cpmCat").value || "foods";
+  const foodGroup = document.getElementById("cpmFoodGroup").value === "rep" ? "rep" : "mfg";
+  const itemType = document.getElementById("cpmItemType").value === "service" ? "service" : "product";
+  const subCat = document.getElementById("cpmSubCat").value || "";
+  const catObj = getCategories().find(c => c.id === mainCat);
+  const basePrice = Number(document.getElementById("cpmPrice").value) || 0;
+  const cleanVars = editVars.filter(v => v && String(v.label || "").trim());
+  const finalVars = cleanVars.length ? cleanVars : [{ label: document.getElementById("cpmUnit").value || "Standard", price: basePrice, stock: document.getElementById("cpmStatus").value || "in" }];
   const obj = {
     id: editProdId || ("custom_" + Date.now()),
     enName,
     hiName: document.getElementById("cpmHi").value.trim() || enName,
     asName: document.getElementById("cpmAs").value.trim() || enName,
-    cat: document.getElementById("cpmCat").value,
+    mainCat,
+    cat: mainCat === "foods" ? foodGroup : mainCat,
+    subCat,
+    itemType,
     unit: document.getElementById("cpmUnit").value,
     status: document.getElementById("cpmStatus").value,
     details: document.getElementById("cpmDetails").value.trim(),
-    price: Number(document.getElementById("cpmPrice").value) || 0,
-    cartonPacks: Math.max(0, Math.floor(Number(document.getElementById("cpmCartonPacks").value) || 0)),
-    piecesPerPack: Math.max(0, Math.floor(Number(document.getElementById("cpmPiecesPerPack").value) || 0)),
+    price: basePrice,
+    cartonPacks: itemType === "service" ? 0 : Math.max(0, Math.floor(Number(document.getElementById("cpmCartonPacks").value) || 0)),
+    piecesPerPack: itemType === "service" ? 0 : Math.max(0, Math.floor(Number(document.getElementById("cpmPiecesPerPack").value) || 0)),
+    serviceNote: itemType === "service" ? document.getElementById("cpmServiceNote").value.trim() : "",
     gst: Number(document.getElementById("cpmGst").value) || 0,
     hsn: document.getElementById("cpmHsn").value.trim(),
     bestseller: document.getElementById("cpmBest").checked,
     upcoming: document.getElementById("cpmUp").checked,
     upcomingNote: document.getElementById("cpmUpNote").value.trim(),
-    variants: editVars.filter(v => v.label.trim()),
+    variants: finalVars,
     images: editPhotos.filter(Boolean),
-    videoUrl: document.getElementById("cpmVideoUrl").value.trim(),
-    emoji: "📦"
+    videoUrl: safeUrl(document.getElementById("cpmVideoUrl").value.trim()),
+    emoji: (catObj && catObj.icon) || (itemType === "service" ? "🛠️" : "📦")
   };
   if (editProdId) {
     const idx = products.findIndex(x => x.id === editProdId);
@@ -3016,7 +3628,8 @@ async function saveCtrlProdModal() {
   renderCtrlInventory();
   renderAllStorefront();
   await saveAndBroadcast(true);
-  showToast("💾 Product saved & synced live!");
+  renderCtrlCategories();
+  showToast(itemType === "service" ? "💾 Service saved & synced live!" : "💾 Product saved & synced live!");
 }
 
 async function deleteCtrlProdModal() {
@@ -3025,9 +3638,10 @@ async function deleteCtrlProdModal() {
   products = products.filter(x => x.id !== editProdId);
   closeModal("ctrlProdModal");
   renderCtrlInventory();
+  renderCtrlCategories();
   renderAllStorefront();
   await saveAndBroadcast(true);
-  showToast("🗑️ Product deleted");
+  showToast("🗑️ Item deleted");
 }
 
 /* CLASSIC 3-CARD OFFERS, MIN & GST */
@@ -3372,6 +3986,7 @@ function renderCtrlThemeSwatches() {
 }
 
 function selectCtrlTheme(themeId) {
+  if (!requireOwnerAuth()) return;
   cfg.ctrlTheme = themeId;
   applyControllerTheme();
   renderCtrlThemeSwatches();
@@ -3420,6 +4035,7 @@ function populateCtrlForms() {
   updateOwnerAuthInfoUI();
 
   document.getElementById("cfgStoreName").value = cfg.storeName;
+  document.getElementById("cfgBrandSubtitle").value = cfg.brandSubtitle || "STORE & SERVICES";
   document.getElementById("cfgTagline").value = cfg.tagline;
   document.getElementById("cfgLocation").value = cfg.location;
   document.getElementById("cfgAddress").value = cfg.address;
@@ -3435,7 +4051,8 @@ function populateCtrlForms() {
 
 async function saveStorefrontSettings() {
   if (!requireOwnerAuth()) return;
-  cfg.storeName = document.getElementById("cfgStoreName").value.trim() || "SAZOK FOODS & SPICES";
+  cfg.storeName = document.getElementById("cfgStoreName").value.trim() || "SAZOK";
+  cfg.brandSubtitle = document.getElementById("cfgBrandSubtitle").value.trim() || "STORE & SERVICES";
   cfg.tagline = document.getElementById("cfgTagline").value.trim();
   cfg.location = document.getElementById("cfgLocation").value.trim();
   cfg.address = document.getElementById("cfgAddress").value.trim();
@@ -3475,6 +4092,7 @@ async function pullFromFirebase() {
 }
 
 function exportJsonBackup() {
+  if (!requireOwnerAuth()) return;
   const b = new Blob([JSON.stringify({ cfg, products, ads }, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(b);
